@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://dsamphaolk2ur"]
+
+[ext_resource type="Script" uid="uid://dv7obe1357845" path="res://RESOURCES/material_info.gd" id="1_43tju"]
+[ext_resource type="Script" uid="uid://cy8jm1sqi6nnc" path="res://RESOURCES/sand_material_info.gd" id="2_dnrbb"]
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="3_1plbw"]
+[ext_resource type="SpriteFrames" uid="uid://nxpy0i85gqdn" path="res://RESOURCES/CUSTOMERS/customer_8_sprite_frames.tres" id="4_43tju"]
+
+[sub_resource type="Resource" id="Resource_omapo"]
+script = ExtResource("2_dnrbb")
+colors = Array[int]([1])
+metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
+
+[resource]
+script = ExtResource("3_1plbw")
+name = "Doris"
+sprite_frames = ExtResource("4_43tju")
+materials = Array[ExtResource("1_43tju")]([SubResource("Resource_omapo")])
+effect = Dictionary[int, int]({
+0: 2,
+1: 0,
+2: 0
+})
+metadata/_custom_type_script = "uid://cq1koymfkeadf"

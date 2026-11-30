@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://dv7rkf4r74yqs"]
+
+[ext_resource type="Script" uid="uid://dv7obe1357845" path="res://RESOURCES/material_info.gd" id="1_1bxl1"]
+[ext_resource type="Script" uid="uid://cm33vxylxpkwp" path="res://RESOURCES/special_material_info.gd" id="2_1bxl1"]
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="3_vhmo3"]
+[ext_resource type="SpriteFrames" uid="uid://hhpwft4va4m4" path="res://RESOURCES/CUSTOMERS/customer_10_sprite_frames.tres" id="4_66qjk"]
+
+[sub_resource type="Resource" id="Resource_oabb8"]
+script = ExtResource("2_1bxl1")
+type = 1
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[resource]
+script = ExtResource("3_vhmo3")
+name = "Janet"
+sprite_frames = ExtResource("4_66qjk")
+materials = Array[ExtResource("1_1bxl1")]([SubResource("Resource_oabb8")])
+effect = Dictionary[int, int]({
+0: 0,
+1: 2,
+2: 0
+})
+metadata/_custom_type_script = "uid://cq1koymfkeadf"
