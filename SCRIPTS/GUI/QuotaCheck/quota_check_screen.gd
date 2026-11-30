@@ -47,7 +47,7 @@ func _on_next_button_pressed() -> void:
 		new_quota.quota = 2 * RunEvents.get_quota()
 		if RunEvents.set_new_quota(new_quota, true):
 			await get_tree().create_timer(1.0).timeout
-			ScreenEvents.request_screen(ScreenEvents.Screen.SHOP)
+			ScreenEvents.request_screen(ScreenEvents.Screen.CUSTOMER_SELECT)
 		else:
 			print("Non-infinite game won!")
 	elif RunEvents.check_quota():

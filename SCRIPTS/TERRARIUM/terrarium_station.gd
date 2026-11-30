@@ -54,7 +54,7 @@ func _on_next_button_pressed() -> void:
 	if bead_scorer.is_scoring_complete():
 		if not RunEvents.is_final_round():
 			RunEvents.increment_round()
-			ScreenEvents.request_screen(ScreenEvents.Screen.SHOP)
+			ScreenEvents.request_screen(ScreenEvents.Screen.CUSTOMER_SELECT)
 		else:
 			ScreenEvents.request_screen(ScreenEvents.Screen.QUOTA)
 	else:

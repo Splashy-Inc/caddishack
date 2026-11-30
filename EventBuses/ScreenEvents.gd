@@ -16,6 +16,7 @@ var screen_scenes := {
 	Screen.DECK: preload("uid://dtqncf6ynnxln"),
 	Screen.TERRARIUM: preload("uid://2tvle0b4ckdc"),
 	Screen.QUOTA: preload("uid://cnqifj8hy44qk"),
+	Screen.CUSTOMER_SELECT: preload("uid://10xhbpq8pg24"),
 }
 
 # Called when the node enters the scene tree for the first time.

@@ -11,6 +11,7 @@ func _ready() -> void:
 		if not customer_select.selected.is_connected(_on_customer_selected):
 			customer_select.selected.connect(_on_customer_selected)
 	generate_customers()
+	run_progress_grid.load_run_info()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -24,5 +25,9 @@ func generate_customers():
 		customer_select.load_customer_info(customer)
 
 func _on_customer_selected(customer_info: CustomerInfo):
-	RunEvents.increment_round(customer_info)
+	for customer_select in customer_selects:
+		customer_select.disable()
+	RunEvents.run_info.get_current_round_info().customer = customer_info
 	run_progress_grid.load_run_info()
+	ScreenEvents.request_screen(ScreenEvents.Screen.SHOP)
+	

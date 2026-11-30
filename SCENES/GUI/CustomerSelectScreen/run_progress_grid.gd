@@ -55,5 +55,5 @@ func load_run_info(new_run_info: RunInfo = null):
 	for i in new_run_info.get_current_quota_info().rounds.size():
 		if checkboxes[i] is CheckBox:
 			checkboxes[i].disabled = false
-			if i < new_run_info.get_current_quota_info().rounds.size() - 1:
+			if new_run_info.get_current_quota_info().rounds[i].bracelet != null:
 				checkboxes[i].button_pressed = true
