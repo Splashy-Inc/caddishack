@@ -12,6 +12,7 @@ metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
 
 [resource]
 script = ExtResource("3_v4p2a")
+name = "Sareen"
 sprite_frames = ExtResource("4_g7vvu")
 materials = Array[ExtResource("1_g7vvu")]([SubResource("Resource_omapo")])
 effect = Dictionary[int, int]({

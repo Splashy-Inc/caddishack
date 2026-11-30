@@ -63,6 +63,7 @@ animations = [{
 
 [resource]
 script = ExtResource("3_8akg0")
+name = "Thursday"
 sprite_frames = SubResource("SpriteFrames_ccv1r")
 materials = Array[ExtResource("2_gwefc")]([SubResource("Resource_vlhjw")])
 effect = Dictionary[int, int]({

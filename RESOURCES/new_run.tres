@@ -51,6 +51,7 @@
 [ext_resource type="Resource" uid="uid://c4hv0ggmu1bwy" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/long_lived_larva_ability.tres" id="37_d58e5"]
 [ext_resource type="Script" uid="uid://cbuh3mbii1m2m" path="res://RESOURCES/round_info.gd" id="37_npgts"]
 [ext_resource type="Resource" uid="uid://c7u24lvgdwck" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/points_please_bead_ability.tres" id="38_oce3l"]
+[ext_resource type="Script" uid="uid://crss3ncuuw8n6" path="res://RESOURCES/ABILITIES/ability_info.gd" id="39_kgshp"]
 [ext_resource type="Resource" uid="uid://5878tyywqm83" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/even_steven_bead_ability.tres" id="39_v5ylv"]
 [ext_resource type="Resource" uid="uid://oiu4b8v21yhr" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/odd_todd_bead_ability.tres" id="40_ahkpx"]
 [ext_resource type="Resource" uid="uid://dfnqv318f6dtl" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/lone_wolf_color_bead_ability.tres" id="41_1yt1a"]
@@ -72,6 +73,13 @@
 [ext_resource type="Resource" uid="uid://delk3mfckbdh5" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/charm_excavator_jimmie_larva_ability.tres" id="69_yych1"]
 [ext_resource type="Resource" uid="uid://d3k2847karyb5" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/charm_excavator_shell_larva_ability.tres" id="70_jl662"]
 [ext_resource type="Resource" uid="uid://cicaa6td8pnq" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/charm_excavator_spade_larva_ability.tres" id="71_skov4"]
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="73_5cfvm"]
+[ext_resource type="Resource" uid="uid://bs141hf4npn7k" path="res://RESOURCES/CUSTOMERS/customer_1.tres" id="74_yxgww"]
+[ext_resource type="Resource" uid="uid://wiyxns6722ku" path="res://RESOURCES/CUSTOMERS/customer_2.tres" id="75_ux0m3"]
+[ext_resource type="Resource" uid="uid://dxion03rhi3bp" path="res://RESOURCES/CUSTOMERS/customer_3.tres" id="76_npgts"]
+[ext_resource type="Resource" uid="uid://dm7mupwaal2xt" path="res://RESOURCES/CUSTOMERS/customer_4.tres" id="77_ogxiq"]
+[ext_resource type="Resource" uid="uid://d27of2se835m0" path="res://RESOURCES/CUSTOMERS/customer_5.tres" id="78_jxwq1"]
+[ext_resource type="Resource" uid="uid://dhhvdkm0g4j3" path="res://RESOURCES/CUSTOMERS/customer_6.tres" id="79_ec7xq"]
 
 [sub_resource type="Resource" id="Resource_5mdan"]
 script = ExtResource("36_ux0m3")
@@ -81,3 +89,4 @@ metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 script = ExtResource("2_c0gfi")
 deck = ExtResource("1_ldded")
 quotas = Array[ExtResource("36_ux0m3")]([SubResource("Resource_5mdan")])
+max_quotas = 7

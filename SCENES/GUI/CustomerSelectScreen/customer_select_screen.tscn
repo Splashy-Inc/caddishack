@@ -6,20 +6,21 @@
 [ext_resource type="LabelSettings" uid="uid://bksphet7qdqp" path="res://RESOURCES/text_minor_title.tres" id="3_thk4r"]
 [ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="5_n5sim"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="6_08p4v"]
-[ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="7_s4x6n"]
-[ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="9_vujma"]
+[ext_resource type="Script" uid="uid://dxx0suutqvrfm" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_grid.gd" id="6_m73nm"]
+[ext_resource type="PackedScene" uid="uid://d1tpckigankoa" path="res://SCENES/GUI/CustomerSelectScreen/customer_select.tscn" id="7_thk4r"]
 [ext_resource type="Texture2D" uid="uid://cyhd76hr4yeiy" path="res://ASSETS/Art/SHOP/Coin.png" id="16_25ehe"]
 [ext_resource type="Material" uid="uid://b4ewnxlowpn1d" path="res://pass_particle.tres" id="17_6fthh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1msou"]
 
-[node name="CustomerSelect" type="PanelContainer" unique_id=2107446891]
+[node name="CustomerSelect" type="PanelContainer" unique_id=2107446891 node_paths=PackedStringArray("customer_selects")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m73nm")
+customer_selects = [NodePath("PanelContainer/VBoxContainer/Customers/Customer1"), NodePath("PanelContainer/VBoxContainer/Customers/Customer2"), NodePath("PanelContainer/VBoxContainer/Customers/Customer3")]
 
 [node name="StationBackgroun" parent="." unique_id=650297141 instance=ExtResource("2_8effs")]
 
@@ -73,6 +74,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
+script = ExtResource("6_m73nm")
 
 [node name="Day" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=990735359]
 layout_mode = 2
@@ -85,12 +87,12 @@ layout_mode = 2
 [node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=919980093]
 layout_mode = 2
 mouse_filter = 2
+button_pressed = true
 button_mask = 0
 
 [node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=1447492810]
 layout_mode = 2
 mouse_filter = 2
-disabled = true
 button_mask = 0
 
 [node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=282731587]
@@ -123,12 +125,6 @@ mouse_filter = 2
 disabled = true
 button_mask = 0
 
-[node name="Days" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=856830503]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 0
-alignment = 1
-
 [node name="Customer" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=237192651]
 layout_mode = 2
 text = "Customer "
@@ -140,25 +136,19 @@ layout_mode = 2
 [node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=2035200286]
 layout_mode = 2
 mouse_filter = 2
+button_pressed = true
 button_mask = 0
 
 [node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=858258189]
 layout_mode = 2
 mouse_filter = 2
-disabled = true
+button_pressed = true
 button_mask = 0
 
 [node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=1401307362]
 layout_mode = 2
 mouse_filter = 2
-disabled = true
 button_mask = 0
-
-[node name="Customers" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=1648371949]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
 
 [node name="Spacer2" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1555073186]
 layout_mode = 2
@@ -175,95 +165,14 @@ size_flags_vertical = 6
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Customer1" type="PanelContainer" parent="PanelContainer/VBoxContainer/Customers" unique_id=694638044]
-custom_minimum_size = Vector2(0, 412)
-custom_maximum_size = Vector2(-1, 412)
+[node name="Customer1" parent="PanelContainer/VBoxContainer/Customers" unique_id=2118282199 instance=ExtResource("7_thk4r")]
 layout_mode = 2
-size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Customers/Customer1" unique_id=1687001540]
+[node name="Customer2" parent="PanelContainer/VBoxContainer/Customers" unique_id=1106117777 instance=ExtResource("7_thk4r")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 16
 
-[node name="CustomerDisplay" parent="PanelContainer/VBoxContainer/Customers/Customer1/HBoxContainer" unique_id=2068681764 instance=ExtResource("9_vujma")]
+[node name="Customer3" parent="PanelContainer/VBoxContainer/Customers" unique_id=1692488978 instance=ExtResource("7_thk4r")]
 layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Description" type="Label" parent="PanelContainer/VBoxContainer/Customers/Customer1/HBoxContainer" unique_id=366303405]
-layout_mode = 2
-text = "Jade will give +3 mult to each bead with a spade charm."
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="SelectButton" type="Button" parent="PanelContainer/VBoxContainer/Customers/Customer1/HBoxContainer" unique_id=937992736]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-theme_override_font_sizes/font_size = 64
-text = "Select"
-script = ExtResource("7_s4x6n")
-
-[node name="Customer2" type="PanelContainer" parent="PanelContainer/VBoxContainer/Customers" unique_id=632247834]
-custom_minimum_size = Vector2(0, 412)
-custom_maximum_size = Vector2(-1, 412)
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Customers/Customer2" unique_id=1683313399]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 16
-
-[node name="CustomerDisplay" parent="PanelContainer/VBoxContainer/Customers/Customer2/HBoxContainer" unique_id=773820240 instance=ExtResource("9_vujma")]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Description" type="Label" parent="PanelContainer/VBoxContainer/Customers/Customer2/HBoxContainer" unique_id=972717391]
-layout_mode = 2
-text = "Jade will give +3 mult to each bead with a spade charm."
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="SelectButton" type="Button" parent="PanelContainer/VBoxContainer/Customers/Customer2/HBoxContainer" unique_id=1068924568]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-theme_override_font_sizes/font_size = 64
-text = "Select"
-script = ExtResource("7_s4x6n")
-
-[node name="Customer3" type="PanelContainer" parent="PanelContainer/VBoxContainer/Customers" unique_id=1259231326]
-custom_minimum_size = Vector2(0, 412)
-custom_maximum_size = Vector2(-1, 412)
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Customers/Customer3" unique_id=1410357739]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 16
-
-[node name="CustomerDisplay" parent="PanelContainer/VBoxContainer/Customers/Customer3/HBoxContainer" unique_id=1854195886 instance=ExtResource("9_vujma")]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Description" type="Label" parent="PanelContainer/VBoxContainer/Customers/Customer3/HBoxContainer" unique_id=777900292]
-layout_mode = 2
-text = "Jade will give +3 mult to each bead with a spade charm."
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="SelectButton" type="Button" parent="PanelContainer/VBoxContainer/Customers/Customer3/HBoxContainer" unique_id=2138472400]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
-theme_override_font_sizes/font_size = 64
-text = "Select"
-script = ExtResource("7_s4x6n")
 
 [node name="PassParticles" type="GPUParticles2D" parent="." unique_id=1318256973]
 position = Vector2(640, 207)

@@ -78,6 +78,10 @@
 [ext_resource type="Resource" uid="uid://d3k2847karyb5" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/charm_excavator_shell_larva_ability.tres" id="70_se6xh"]
 [ext_resource type="Resource" uid="uid://cicaa6td8pnq" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/charm_excavator_spade_larva_ability.tres" id="71_m6chr"]
 [ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="77_6wjcc"]
+[ext_resource type="Resource" uid="uid://dxion03rhi3bp" path="res://RESOURCES/CUSTOMERS/customer_3.tres" id="78_vgisv"]
+[ext_resource type="Resource" uid="uid://dm7mupwaal2xt" path="res://RESOURCES/CUSTOMERS/customer_4.tres" id="79_hb3b5"]
+[ext_resource type="Resource" uid="uid://d27of2se835m0" path="res://RESOURCES/CUSTOMERS/customer_5.tres" id="80_mq5cx"]
+[ext_resource type="Resource" uid="uid://dhhvdkm0g4j3" path="res://RESOURCES/CUSTOMERS/customer_6.tres" id="81_5u8yd"]
 
 [sub_resource type="Resource" id="Resource_oce3l"]
 script = ExtResource("37_mq5cx")
@@ -109,3 +113,4 @@ score = 400
 vouchers = 1000
 deck = ExtResource("1_oirf4")
 quotas = Array[ExtResource("36_hb3b5")]([SubResource("Resource_jtchj")])
+max_quotas = 7
