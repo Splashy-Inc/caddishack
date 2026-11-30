@@ -30,16 +30,17 @@ func generate_beads():
 	for bead_info in beads:
 		var new_bead = bead_scene.instantiate() as Bead
 		new_bead.initialize(bead_info)
-		add_bead(new_bead)
+		add_bead(new_bead, false)
 
-func add_bead(new_bead: Bead) -> bool:
+func add_bead(new_bead: Bead, is_animated: bool = true) -> bool:
 	if is_bead_in_container(new_bead):
 		print("Bead already in container!", new_bead, " ", self)
 		return false
 	
 	if set_bead_parent(new_bead):
 		update_bead_array_info()
-		position_bead(new_bead)
+		if is_animated:
+			position_bead(new_bead)
 		return true
 	else:
 		return false
