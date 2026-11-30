@@ -7,6 +7,9 @@ class_name CustomerSelectScreen
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for customer_select in customer_selects:
+		if not customer_select.selected.is_connected(_on_customer_selected):
+			customer_select.selected.connect(_on_customer_selected)
 	generate_customers()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,3 +22,7 @@ func generate_customers():
 		var customer = possible_customers.pick_random()
 		possible_customers.erase(customer)
 		customer_select.load_customer_info(customer)
+
+func _on_customer_selected(customer_info: CustomerInfo):
+	RunEvents.increment_round(customer_info)
+	run_progress_grid.load_run_info()

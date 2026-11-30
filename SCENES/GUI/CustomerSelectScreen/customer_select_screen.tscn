@@ -148,7 +148,6 @@ button_mask = 0
 [node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=1401307362]
 layout_mode = 2
 mouse_filter = 2
-button_mask = 0
 
 [node name="Spacer2" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1555073186]
 layout_mode = 2

@@ -37,9 +37,12 @@ func get_max_rounds() -> int:
 func get_round() -> int:
 	return run_info.get_current_round_number()
 
-func increment_round() -> bool:
+func increment_round(new_customer: CustomerInfo = null) -> bool:
 	if run_info.get_current_quota_info().increment_round():
-		run_info.get_current_round_info().customer = run_info.unlocked_customers.pick_random().duplicate(true)
+		if new_customer == null:
+			run_info.get_current_round_info().customer = run_info.unlocked_customers.pick_random().duplicate(true)
+		else:
+			run_info.get_current_round_info().customer = new_customer.duplicate(true)
 		return true
 	else:
 		round_max_reached.emit()
@@ -86,6 +89,7 @@ func reset_run():
 		RunEvents.increment_round()
 
 func load_run_info(loaded_run_info: RunInfo):
+	run_info = loaded_run_info.duplicate(true)
 	set_quota(loaded_run_info.get_current_quota_info(), true)
 	set_score(loaded_run_info.score, true)
 	set_vouchers(loaded_run_info.vouchers, true)
