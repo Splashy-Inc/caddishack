@@ -74,6 +74,30 @@ region = Rect2(512, 0, 128, 128)
 atlas = ExtResource("1_0dyhf")
 region = Rect2(640, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dyhf"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtysv"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejav5"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grqsi"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs08k"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3ctd"]
+atlas = ExtResource("1_0dyhf")
+region = Rect2(640, 0, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_uqb34"]
 atlas = ExtResource("1_0dyhf")
 region = Rect2(0, 128, 128, 128)
@@ -164,6 +188,24 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_54hgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dyhf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtysv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejav5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grqsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs08k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3ctd")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uqb34")

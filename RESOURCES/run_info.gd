@@ -84,7 +84,11 @@ class_name RunInfo
 									preload("uid://dcg14pv3ii5uj"), 
 									preload("uid://dv7rkf4r74yqs"), 
 									preload("uid://ys1t0ehi5crp"), 
-									preload("uid://dyv4xq1sg5t5u"),] as Array[CustomerInfo]
+									preload("uid://dyv4xq1sg5t5u"),
+									preload("uid://bmtgj3prs6i6p"), 
+									preload("uid://cnvwfutydpowa"), 
+									preload("uid://3osvy2wcrwwb"), 
+									preload("uid://y86l01exxd56")] as Array[CustomerInfo]
 @export var quotas := [QuotaInfo.new()]
 ## Max number of quotas that can be played. 0 or lower is infinite play.
 @export var max_quotas := 0

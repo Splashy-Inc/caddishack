@@ -56,10 +56,9 @@ func get_description() -> String:
 				if sand_material != SandMaterialInfo.SandColor.COLORLESS:
 					text = "a " + str(SandMaterialInfo.SandColor.keys()[sand_material]) + " sand"
 				
-				if text != "":
-					text += ", and "
-				
 				if special_material != SpecialMaterialInfo.SpecialType.BASIC:
+					if text != "":
+						text += ", and "
 					text += "a " + str(SpecialMaterialInfo.SpecialType.keys()[special_material]) + " charm"
 		description = regex.sub(description, text, true)
 	
