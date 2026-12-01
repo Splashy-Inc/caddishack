@@ -4,7 +4,8 @@ class_name CustomerInfo
 
 @export var name : String
 @export var sprite_frames : SpriteFrames
-@export var materials : Array[MaterialInfo]
+@export var sand_material : SandMaterialInfo.SandColor
+@export var special_material : SpecialMaterialInfo.SpecialType
 @export var effect := {
 	EffectType.POINTS: 0,
 	EffectType.MULT: 0,
@@ -24,16 +25,10 @@ const STRING_VARIABLES := ["{effect_amount}", "{effect_type}", "{effect_material
 func calculate_bonus(bead_info: BeadInfo, effect_type: EffectType) -> int:
 	var bonus := 0
 	var is_match := true
-	for material in materials:
-		if material is SandMaterialInfo:
-			for color in material.colors:
-				if not color in bead_info.sand.colors:
-					is_match = false
-					break
-		elif material is SpecialMaterialInfo:
-			if material.type != bead_info.special.type:
-				is_match = false
-				break
+	if sand_material != SandMaterialInfo.SandColor.COLORLESS and not sand_material in bead_info.sand.colors:
+		is_match = false
+	if special_material != SpecialMaterialInfo.SpecialType.BASIC and not special_material == bead_info.special.type:
+		is_match = false
 	
 	if is_match:
 		bonus += effect[effect_type]
@@ -48,7 +43,6 @@ func get_description() -> String:
 		var text := ""
 		match variable:
 			"{effect_amount}":
-				var bonus = 0
 				for type in EffectType.values():
 					if effect[type] > 0:
 						text = "+" + str(effect[type])
@@ -59,17 +53,14 @@ func get_description() -> String:
 					if effect[type] != 0:
 						text = str(EffectType.keys()[type])
 			"{effect_materials}":
-				for material in materials:
-					var new_text = ""
-					if material is SandMaterialInfo:
-						new_text = "a " + str(SandMaterialInfo.SandColor.keys()[material.colors.front()]) + " sand"
-					elif material is SpecialMaterialInfo:
-						new_text = "a " + str(SpecialMaterialInfo.SpecialType.keys()[material.type]) + " charm"
-					
-					if text == "":
-						text = new_text
-					else:
-						text += ", and " + new_text
+				if sand_material != SandMaterialInfo.SandColor.COLORLESS:
+					text = "a " + str(SandMaterialInfo.SandColor.keys()[sand_material]) + " sand"
+				
+				if text != "":
+					text += ", and "
+				
+				if special_material != SpecialMaterialInfo.SpecialType.BASIC:
+					text += "a " + str(SpecialMaterialInfo.SpecialType.keys()[special_material]) + " charm"
 		description = regex.sub(description, text, true)
 	
 	return description

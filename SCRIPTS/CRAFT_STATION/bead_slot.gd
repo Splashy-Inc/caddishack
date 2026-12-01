@@ -248,15 +248,12 @@ func calculate_value_animated(bead_array_info: BeadArrayInfo, customer_display: 
 					for customer_effect in CustomerInfo.EffectType.values():
 						var customer_bonus := customer_display.customer_info.calculate_bonus(bead_info, customer_effect)
 						if customer_bonus > 0:
-							for material_info in customer_display.customer_info.materials:
-								if material_info is SandMaterialInfo:
-									bead.toggle_color_highlight(true)
-									customer_display.toggle_highlight(true)
-									customer_display.set_happy()
-								elif material_info is SpecialMaterialInfo:
-									bead.toggle_charm_highlight(true)
-									customer_display.toggle_highlight(true)
-									customer_display.set_happy()
+							if customer_display.customer_info.sand_material != SandMaterialInfo.SandColor.COLORLESS:
+								bead.toggle_color_highlight(true)
+							if customer_display.customer_info.special_material != SpecialMaterialInfo.SpecialType.BASIC:
+								bead.toggle_charm_highlight(true)
+							customer_display.toggle_highlight(true)
+							customer_display.set_happy()
 							match customer_effect:
 								CustomerInfo.EffectType.POINTS:
 									set_points(points + customer_bonus)

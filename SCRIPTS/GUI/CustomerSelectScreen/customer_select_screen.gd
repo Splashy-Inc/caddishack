@@ -18,10 +18,18 @@ func _process(delta: float) -> void:
 	pass
 
 func generate_customers():
-	var possible_customers := RunEvents.run_info.unlocked_customers.duplicate()
+	var possible_customers := RunEvents.run_info.unlocked_customers.duplicate() as Array[CustomerInfo]
+	var current_customers : Array[CustomerInfo]
 	for customer_select in customer_selects:
-		var customer = possible_customers.pick_random()
-		possible_customers.erase(customer)
+		var customer : CustomerInfo
+		while customer == null and not possible_customers.is_empty():
+			customer = possible_customers.pick_random() as CustomerInfo
+			possible_customers.erase(customer)
+			for current in current_customers:
+				if current.sand_material == customer.sand_material and current.special_material == customer.special_material:
+					customer = null
+					break
+		current_customers.append(customer)
 		customer_select.load_customer_info(customer)
 
 func _on_customer_selected(customer_info: CustomerInfo):
