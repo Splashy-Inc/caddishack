@@ -19,6 +19,7 @@
 [ext_resource type="LabelSettings" uid="uid://tly00ucli80b" path="res://ASSETS/Font/gui_sublabel.tres" id="13_klhbm"]
 [ext_resource type="StyleBox" uid="uid://b4xhb3lg2t0al" path="res://RESOURCES/shop_button_normal.tres" id="13_uayd7"]
 [ext_resource type="StyleBox" uid="uid://kl3kibnqkknj" path="res://RESOURCES/shop_button_pressed.tres" id="14_1t5sf"]
+[ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="14_2fqp4"]
 [ext_resource type="Resource" uid="uid://bn2rfcir2bjdr" path="res://RESOURCES/ABILITIES/SHOP/ITEMS/example_shop_item_4.tres" id="15_gkgmp"]
 [ext_resource type="StyleBox" uid="uid://dhodbg0qaumgd" path="res://RESOURCES/shop_button_hover.tres" id="15_xn1ka"]
 [ext_resource type="StyleBox" uid="uid://ckqkgqr7o6hy2" path="res://RESOURCES/shop_button_disabled.tres" id="16_v2i7w"]
@@ -353,6 +354,22 @@ info = ExtResource("15_gkgmp")
 layout_mode = 2
 alignment = 1
 
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection" unique_id=1739488245]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer" unique_id=1017083185]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="VoucherLabel" type="Label" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer" unique_id=352553200]
+layout_mode = 2
+text = "Vouchers:"
+
+[node name="VoucherNumber" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer" unique_id=2067468411 instance=ExtResource("14_2fqp4")]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
 [node name="RerollButton" type="Button" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection" unique_id=1897749597]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
@@ -362,7 +379,7 @@ theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = ExtResource("4_wresu")
 theme_override_styles/hover = ExtResource("5_r8xvt")
 disabled = true
-text = "Reroll Everything - 1V"
+text = "Reroll Shop - 1V"
 script = ExtResource("24_imspv")
 press_sound_scene = ExtResource("17_td8h1")
 
