@@ -11,6 +11,7 @@ signal number_change_complete
 @onready var score_number: NumberLabel = $VBoxContainer/Score/ScoreNumber
 @onready var voucher_number: NumberLabel = $VBoxContainer/Vouchers/VoucherNumber
 @onready var customer_display: CustomerDisplay = $VBoxContainer/CustomerDisplay
+@onready var day_number: Label = $VBoxContainer/DayNumber
 
 var awaiting_quota_change = false
 var awaiting_score_change = false
@@ -31,6 +32,7 @@ func _ready() -> void:
 	set_score(RunEvents.get_score(), true, 0.0)
 	set_vouchers(RunEvents.get_vouchers(), true, 0.0)
 	
+	day_number.text = "Day " + str(RunEvents.run_info.quotas.size()) + " of " + str(RunEvents.run_info.max_quotas)
 	set_quota_info(RunEvents.run_info.get_current_quota_info())
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
