@@ -60,6 +60,7 @@
 [ext_resource type="Resource" uid="uid://co71rcrxq8h4k" path="res://RESOURCES/test_bracelet.tres" id="40_o0xsy"]
 [ext_resource type="Resource" uid="uid://dfnqv318f6dtl" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/lone_wolf_color_bead_ability.tres" id="41_pirwq"]
 [ext_resource type="Resource" uid="uid://b6mil5n48aoqh" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/tri_color_bonus_bead_ability.tres" id="42_3awb7"]
+[ext_resource type="Resource" uid="uid://3osvy2wcrwwb" path="res://RESOURCES/CUSTOMERS/customer_15.tres" id="42_722gi"]
 [ext_resource type="Resource" uid="uid://cdojupsya5lif" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/berserk_charm_bead_ability.tres" id="43_b2tvd"]
 [ext_resource type="Script" uid="uid://crss3ncuuw8n6" path="res://RESOURCES/ABILITIES/ability_info.gd" id="43_rn7ar"]
 [ext_resource type="Resource" uid="uid://cbtroclmkmpv1" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/same_charm_bead_ability.tres" id="44_ohaxl"]
@@ -82,6 +83,15 @@
 [ext_resource type="Resource" uid="uid://dm7mupwaal2xt" path="res://RESOURCES/CUSTOMERS/customer_4.tres" id="79_hb3b5"]
 [ext_resource type="Resource" uid="uid://d27of2se835m0" path="res://RESOURCES/CUSTOMERS/customer_5.tres" id="80_mq5cx"]
 [ext_resource type="Resource" uid="uid://dhhvdkm0g4j3" path="res://RESOURCES/CUSTOMERS/customer_6.tres" id="81_5u8yd"]
+[ext_resource type="Resource" uid="uid://ddbrqoydushvl" path="res://RESOURCES/CUSTOMERS/customer_7.tres" id="83_awrri"]
+[ext_resource type="Resource" uid="uid://dsamphaolk2ur" path="res://RESOURCES/CUSTOMERS/customer_8.tres" id="84_se6xh"]
+[ext_resource type="Resource" uid="uid://dcg14pv3ii5uj" path="res://RESOURCES/CUSTOMERS/customer_9.tres" id="85_m6chr"]
+[ext_resource type="Resource" uid="uid://dv7rkf4r74yqs" path="res://RESOURCES/CUSTOMERS/customer_10.tres" id="86_2eq5o"]
+[ext_resource type="Resource" uid="uid://ys1t0ehi5crp" path="res://RESOURCES/CUSTOMERS/customer_11.tres" id="87_frm6t"]
+[ext_resource type="Resource" uid="uid://dyv4xq1sg5t5u" path="res://RESOURCES/CUSTOMERS/customer_12.tres" id="88_fn3b4"]
+[ext_resource type="Resource" uid="uid://bmtgj3prs6i6p" path="res://RESOURCES/CUSTOMERS/customer_13.tres" id="89_eau8a"]
+[ext_resource type="Resource" uid="uid://cnvwfutydpowa" path="res://RESOURCES/CUSTOMERS/customer_14.tres" id="90_olkfd"]
+[ext_resource type="Resource" uid="uid://y86l01exxd56" path="res://RESOURCES/CUSTOMERS/customer_16.tres" id="91_c22m1"]
 
 [sub_resource type="Resource" id="Resource_oce3l"]
 script = ExtResource("37_mq5cx")
@@ -99,7 +109,7 @@ metadata/_custom_type_script = "uid://cbuh3mbii1m2m"
 
 [sub_resource type="Resource" id="Resource_ahkpx"]
 script = ExtResource("37_mq5cx")
-customer = ExtResource("38_7emab")
+customer = ExtResource("42_722gi")
 metadata/_custom_type_script = "uid://cbuh3mbii1m2m"
 
 [sub_resource type="Resource" id="Resource_jtchj"]

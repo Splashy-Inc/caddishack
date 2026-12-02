@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://clf4a2ckhid58" path="res://ASSETS/Screenshots/Deck_1.png" id="5_3njql"]
 [ext_resource type="StyleBox" uid="uid://crh5rffv5o6gu" path="res://RESOURCES/panel_image.tres" id="5_6y17j"]
 [ext_resource type="PackedScene" uid="uid://fvpsq85ge5ut" path="res://SCENES/GUI/back_button.tscn" id="5_hrpar"]
+[ext_resource type="Texture2D" uid="uid://cc738atrogbuc" path="res://ASSETS/Screenshots/Customers_1.png" id="6_on8dh"]
 [ext_resource type="Texture2D" uid="uid://dxn0lkbxqmxs0" path="res://ASSETS/Screenshots/Terrarium_1.png" id="9_7u4vj"]
 [ext_resource type="Texture2D" uid="uid://bpbgo415ik7k6" path="res://ASSETS/Screenshots/Scoring_1.png" id="10_hf6af"]
 [ext_resource type="Texture2D" uid="uid://cbempmduvaito" path="res://ASSETS/Screenshots/Combos_1.png" id="10_jtchj"]
@@ -53,114 +54,56 @@ current_tab = 0
 switch_on_drag_hover = false
 script = ExtResource("4_kt1ik")
 
-[node name="Deck" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=1802477544]
+[node name="Customers" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=1802477544]
 layout_mode = 2
 size_flags_horizontal = 3
 metadata/_tab_index = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck" unique_id=2135880375]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers" unique_id=2135880375]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="PanelContainer" type="PanelContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer" unique_id=653438829]
+[node name="PanelContainer" type="PanelContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/HBoxContainer" unique_id=653438829]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("5_6y17j")
 
-[node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer/PanelContainer" unique_id=514339041]
+[node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/HBoxContainer/PanelContainer" unique_id=514339041]
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("5_3njql")
+texture = ExtResource("6_on8dh")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="Description" type="Label" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer" unique_id=162209299]
+[node name="Description" type="Label" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/HBoxContainer" unique_id=162209299]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "The Deck is a collection of Caddisfly larvae that start as a blank slate.
+text = "Each day consists of 3 rounds where you make a bracelet a for customer.
 
-Abilities can be bought in the shop to genetically enhance larvae each round.
+Customers have a favorite material that will award bonus POINTS or MULT, as shown next to their picture.
 
-As you play, you will acquire abilities to synergize for maximum points."
+The first customer of a run is random, then you choose each customer every round."
 autowrap_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck" unique_id=195225487]
+[node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers" unique_id=195225487]
 layout_mode = 2
 size_flags_vertical = 8
 alignment = 1
 
-[node name="PreviousButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=450255204]
+[node name="PreviousButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/Buttons" unique_id=450255204]
 layout_mode = 2
 size_flags_horizontal = 2
 text = "< Previous"
 script = ExtResource("4_k8t63")
 
-[node name="BackButton" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=157157033 instance=ExtResource("5_hrpar")]
+[node name="BackButton" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/Buttons" unique_id=157157033 instance=ExtResource("5_hrpar")]
 layout_mode = 2
 size_flags_horizontal = 6
 
-[node name="NextButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=1975682844]
-layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 4
-text = "Next >"
-script = ExtResource("4_hrpar")
-
-[node name="Combo" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=353348555]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-metadata/_tab_index = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo" unique_id=2494544]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 16
-
-[node name="PanelContainer" type="PanelContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer" unique_id=257951874]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_styles/panel = ExtResource("5_6y17j")
-
-[node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer/PanelContainer" unique_id=554693349]
-custom_maximum_size = Vector2(-1, 450)
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("10_jtchj")
-expand_mode = 5
-stretch_mode = 5
-
-[node name="Description" type="Label" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer" unique_id=73336289]
-custom_minimum_size = Vector2(512, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Each larva has a \"Wombo Combo\", indicated by a color and charm on the left side of their card.
-
-A Wombo Combo is triggered when a larva collects both the color and the charm shown.
-
-Beads that trigger the Wombo Combo double their Points and Mult, and earn an extra Voucher!"
-autowrap_mode = 2
-
-[node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo" unique_id=1883314135]
-layout_mode = 2
-size_flags_vertical = 8
-alignment = 1
-
-[node name="PreviousButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1759566029]
-layout_mode = 2
-size_flags_horizontal = 2
-text = "< Previous"
-script = ExtResource("4_k8t63")
-
-[node name="BackButton" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1934450237 instance=ExtResource("5_hrpar")]
-layout_mode = 2
-size_flags_horizontal = 6
-
-[node name="NextButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1737271012]
+[node name="NextButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/Buttons" unique_id=1975682844]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 4
@@ -171,7 +114,7 @@ script = ExtResource("4_hrpar")
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-metadata/_tab_index = 2
+metadata/_tab_index = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Terrarium" unique_id=403250602]
 layout_mode = 2
@@ -227,7 +170,7 @@ script = ExtResource("4_hrpar")
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-metadata/_tab_index = 3
+metadata/_tab_index = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Scoring" unique_id=564778297]
 layout_mode = 2
@@ -282,11 +225,126 @@ size_flags_vertical = 4
 text = "Next >"
 script = ExtResource("4_hrpar")
 
-[node name="Shop" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=1310023712]
+[node name="Combo" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=353348555]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo" unique_id=2494544]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer" unique_id=257951874]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("5_6y17j")
+
+[node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer/PanelContainer" unique_id=554693349]
+custom_maximum_size = Vector2(-1, 450)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("10_jtchj")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/HBoxContainer" unique_id=73336289]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Each larva has a \"Wombo Combo\", indicated by a color and charm on the left side of their card.
+
+A Wombo Combo is triggered when a larva collects both the color and the charm shown.
+
+Beads that trigger the Wombo Combo double their Points and Mult, and earn an extra Voucher!"
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo" unique_id=1883314135]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 1
+
+[node name="PreviousButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1759566029]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "< Previous"
+script = ExtResource("4_k8t63")
+
+[node name="BackButton" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1934450237 instance=ExtResource("5_hrpar")]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="NextButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons" unique_id=1737271012]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+text = "Next >"
+script = ExtResource("4_hrpar")
+
+[node name="Deck" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=1533564523]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 metadata/_tab_index = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck" unique_id=2108469757]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer" unique_id=1122402779]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("5_6y17j")
+
+[node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer/PanelContainer" unique_id=315945033]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_3njql")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/HBoxContainer" unique_id=1150032761]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "The Deck is a collection of Caddisfly larvae that start as a blank slate.
+
+Abilities can be bought in the shop to genetically enhance larvae each round.
+
+As you play, you will acquire abilities to synergize for maximum points."
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck" unique_id=520092099]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 1
+
+[node name="PreviousButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=848475331]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "< Previous"
+script = ExtResource("4_k8t63")
+
+[node name="BackButton" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=350407497 instance=ExtResource("5_hrpar")]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="NextButton" type="Button" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons" unique_id=514878654]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+text = "Next >"
+script = ExtResource("4_hrpar")
+
+[node name="Shop" type="VBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs" unique_id=1310023712]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Shop" unique_id=2126241411]
 layout_mode = 2
@@ -345,7 +403,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 8
 alignment = 1
-metadata/_tab_index = 5
+metadata/_tab_index = 6
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Quota" unique_id=279570597]
 layout_mode = 2
@@ -406,7 +464,7 @@ theme_override_constants/separation = 8
 alignment = 1
 script = ExtResource("13_vc44l")
 ability_descriptor_scene = ExtResource("13_1ouls")
-metadata/_tab_index = 6
+metadata/_tab_index = 7
 
 [node name="ScrollContainer" type="ScrollContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Abilities" unique_id=1570756782]
 layout_mode = 2
@@ -456,14 +514,16 @@ size_flags_vertical = 4
 text = "Next >"
 script = ExtResource("4_hrpar")
 
-[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
-[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
-[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
-[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Customers/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Customers/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Terrarium/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Terrarium/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Scoring/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Scoring/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Combo/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
+[connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Deck/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Shop/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Shop/Buttons/NextButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_next_pressed"]
 [connection signal="pressed" from="ScreenRows/KeyConcepts/GameInfoTabs/Quota/Buttons/PreviousButton" to="ScreenRows/KeyConcepts/GameInfoTabs" method="_on_previous_pressed"]

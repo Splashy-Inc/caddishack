@@ -1,21 +1,13 @@
 [gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://dcg14pv3ii5uj"]
 
-[ext_resource type="Script" uid="uid://dv7obe1357845" path="res://RESOURCES/material_info.gd" id="1_mc5pe"]
-[ext_resource type="Script" uid="uid://cm33vxylxpkwp" path="res://RESOURCES/special_material_info.gd" id="2_mc5pe"]
 [ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="3_ce5yv"]
 [ext_resource type="SpriteFrames" uid="uid://bt3vykdaim5q0" path="res://RESOURCES/CUSTOMERS/customer_9_sprite_frames.tres" id="4_gptb4"]
-
-[sub_resource type="Resource" id="Resource_ylaho"]
-script = ExtResource("2_mc5pe")
-type = 2
-metadata/_custom_type_script = "uid://cm33vxylxpkwp"
 
 [resource]
 script = ExtResource("3_ce5yv")
 name = "Helen"
 sprite_frames = ExtResource("4_gptb4")
 special_material = 2
-materials = Array[ExtResource("1_mc5pe")]([SubResource("Resource_ylaho")])
 effect = Dictionary[int, int]({
 0: 0,
 1: 2,

@@ -80,6 +80,16 @@
 [ext_resource type="Resource" uid="uid://dm7mupwaal2xt" path="res://RESOURCES/CUSTOMERS/customer_4.tres" id="77_ogxiq"]
 [ext_resource type="Resource" uid="uid://d27of2se835m0" path="res://RESOURCES/CUSTOMERS/customer_5.tres" id="78_jxwq1"]
 [ext_resource type="Resource" uid="uid://dhhvdkm0g4j3" path="res://RESOURCES/CUSTOMERS/customer_6.tres" id="79_ec7xq"]
+[ext_resource type="Resource" uid="uid://ddbrqoydushvl" path="res://RESOURCES/CUSTOMERS/customer_7.tres" id="80_q485c"]
+[ext_resource type="Resource" uid="uid://dsamphaolk2ur" path="res://RESOURCES/CUSTOMERS/customer_8.tres" id="81_78j7v"]
+[ext_resource type="Resource" uid="uid://dcg14pv3ii5uj" path="res://RESOURCES/CUSTOMERS/customer_9.tres" id="82_de8cm"]
+[ext_resource type="Resource" uid="uid://dv7rkf4r74yqs" path="res://RESOURCES/CUSTOMERS/customer_10.tres" id="83_yych1"]
+[ext_resource type="Resource" uid="uid://ys1t0ehi5crp" path="res://RESOURCES/CUSTOMERS/customer_11.tres" id="84_jl662"]
+[ext_resource type="Resource" uid="uid://dyv4xq1sg5t5u" path="res://RESOURCES/CUSTOMERS/customer_12.tres" id="85_skov4"]
+[ext_resource type="Resource" uid="uid://bmtgj3prs6i6p" path="res://RESOURCES/CUSTOMERS/customer_13.tres" id="86_dpdjc"]
+[ext_resource type="Resource" uid="uid://cnvwfutydpowa" path="res://RESOURCES/CUSTOMERS/customer_14.tres" id="87_t8opx"]
+[ext_resource type="Resource" uid="uid://3osvy2wcrwwb" path="res://RESOURCES/CUSTOMERS/customer_15.tres" id="88_b6o7a"]
+[ext_resource type="Resource" uid="uid://y86l01exxd56" path="res://RESOURCES/CUSTOMERS/customer_16.tres" id="89_inyoh"]
 
 [sub_resource type="Resource" id="Resource_5mdan"]
 script = ExtResource("36_ux0m3")
