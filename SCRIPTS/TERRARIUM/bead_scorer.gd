@@ -43,6 +43,7 @@ func score_beads_animated(beads: Array[Bead]):
 
 func _on_animated_value_calculated(value: int, new_vouchers: int):
 	score = value
+	info_panel.set_value(score, 2.0, false)
 	vouchers = new_vouchers
 	beads_scored.emit(value, vouchers)
 	bracelet_panel.bracelet.animated_value_calculated.disconnect(_on_animated_value_calculated)

@@ -4,7 +4,7 @@ class_name BraceletInfoPanel
 
 @onready var points_number: Label = $VBoxContainer/HBoxContainer/ValueSection/PointsNumber
 @onready var mult_number: Label = $VBoxContainer/HBoxContainer/ValueSection/MultNumber
-@onready var value_number: Label = $VBoxContainer/HBoxContainer/VBoxContainer/ValueNumber
+@onready var value_number: NumberLabel = $VBoxContainer/HBoxContainer/VBoxContainer/ValueNumber
 @onready var vouchers_number: Label = $VBoxContainer/HBoxContainer/VBoxContainer/VouchersNumber
 
 var points := 0
@@ -29,14 +29,14 @@ func reset():
 
 # TODO: Figure out if this is used. If used, make sure it's updated with customer bonus consideration.
 func update_bracelet_info(bracelet: Bracelet):
-	set_value(bracelet.calculate_value())
+	set_value(bracelet.info.calculate_value())
 	set_points(bracelet.info.calculate_points())
 	set_mult(bracelet.info.calculate_mult())
 	set_vouchers(bracelet.info.calculate_vouchers())
 
 func change_points(change : int):
 	set_points(int(points_number.text) + change)
-	set_value(points * mult)
+	#set_value(points * mult)
 
 func set_points(new_points : int):
 	points = new_points
@@ -44,7 +44,7 @@ func set_points(new_points : int):
 	
 func change_mult(change : int):
 	set_mult(int(mult_number.text) + change)
-	set_value(points * mult)
+	#set_value(points * mult)
 
 func set_mult(new_mult : int):
 	mult = new_mult
@@ -53,8 +53,8 @@ func set_mult(new_mult : int):
 func change_value(change : int):
 	set_value(int(value_number.text) + change)
 
-func set_value(new_value : int):
-	value_number.text = str(new_value)
+func set_value(new_value : int, time : float = 0.0, is_silent: bool = true):
+	value_number.set_number(new_value, time, is_silent)
 
 func change_vouchers(change : int):
 	set_vouchers(int(vouchers_number.text) + change)
