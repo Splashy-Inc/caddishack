@@ -44,7 +44,7 @@ func increment_round() -> bool:
 		round_max_reached.emit()
 		return false
 
-func set_quota(new_quota_info: QuotaInfo, silent: bool = false):
+func set_quota(new_quota_info: QuotaInfo, silent: bool = true):
 	run_info.get_current_quota_info().load_from_info(new_quota_info)
 	quota_updated.emit(run_info.get_current_quota_number(), silent)
 	round_updated.emit(run_info.get_current_round_number(), run_info.get_current_max_rounds())
@@ -52,31 +52,31 @@ func set_quota(new_quota_info: QuotaInfo, silent: bool = false):
 func get_quota() -> int:
 	return run_info.get_current_quota_number()
 
-func set_new_quota(new_quota: QuotaInfo, silent: bool = false):
+func set_new_quota(new_quota: QuotaInfo, silent: bool = true):
 	if run_info.set_new_quota(new_quota):
 		increment_round()
 		quota_updated.emit(run_info.get_current_quota_number(), silent)
 		return true
 	return false
 
-func set_score(new_score: int, silent: bool = false):
+func set_score(new_score: int, silent: bool = true):
 	run_info.score = new_score
 	score_updated.emit(run_info.score, silent)
 
 func get_score() -> int:
 	return run_info.score
 
-func change_score(change: int, silent: bool = false):
+func change_score(change: int, silent: bool = true):
 	set_score(run_info.score + change, silent)
 
-func set_vouchers(new_vouchers: int, silent: bool = false):
+func set_vouchers(new_vouchers: int, silent: bool = true):
 	run_info.vouchers = new_vouchers
 	vouchers_updated.emit(run_info.vouchers, silent)
 
 func get_vouchers() -> int:
 	return run_info.vouchers
 
-func change_vouchers(change: int, silent: bool = false):
+func change_vouchers(change: int, silent: bool = true):
 	set_vouchers(run_info.vouchers + change, silent)
 
 func reset_run():
