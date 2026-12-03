@@ -33,3 +33,6 @@ func reset_icon():
 
 func toggle_active(is_active: bool):
 	active.visible = is_active
+
+func is_active() -> bool:
+	return active.visible

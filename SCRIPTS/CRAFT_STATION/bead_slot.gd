@@ -155,22 +155,25 @@ func calculate_value_animated(bead_array_info: BeadArrayInfo, customer_display: 
 				var bead_mult = value_breakdown["charm_mult"]
 				var bead_vouchers = value_breakdown["base_vouchers"]
 				
-				set_points(bead_points)
-				bead.toggle_color_highlight(true)
-				await get_tree().create_timer(highlight_timeout).timeout
-				bead.toggle_color_highlight(false)
+				if bead_points > 0:
+					set_points(bead_points)
+					bead.toggle_color_highlight(true)
+					await get_tree().create_timer(highlight_timeout).timeout
+					bead.toggle_color_highlight(false)
 				
-				set_mult(bead_mult)
-				bead.toggle_charm_highlight(true)
-				await get_tree().create_timer(highlight_timeout).timeout
-				bead.toggle_charm_highlight(false)
+				if bead_mult > 0:
+					set_mult(bead_mult)
+					bead.toggle_charm_highlight(true)
+					await get_tree().create_timer(highlight_timeout).timeout
+					bead.toggle_charm_highlight(false)
 				
-				set_vouchers(bead_vouchers)
-				bead.toggle_charm_highlight(true)
-				bead.toggle_color_highlight(true)
-				await get_tree().create_timer(highlight_timeout).timeout
-				bead.toggle_charm_highlight(false)
-				bead.toggle_color_highlight(false)
+				if bead_vouchers > 0:
+					set_vouchers(bead_vouchers)
+					bead.toggle_charm_highlight(true)
+					bead.toggle_color_highlight(true)
+					await get_tree().create_timer(highlight_timeout).timeout
+					bead.toggle_charm_highlight(false)
+					bead.toggle_color_highlight(false)
 				
 				# Score ability effects and wombo combo, as applicable
 				for ability_info in bead_info.abilities + bead_info.base_abilities:
@@ -178,39 +181,40 @@ func calculate_value_animated(bead_array_info: BeadArrayInfo, customer_display: 
 						if icon.info == ability_info:
 							var ability_value = 0
 							if ability_info is BeadColorAbilityInfo:
-								icon.toggle_active(true)
-								for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
-									BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, true)
 								ability_value += value_breakdown["abilities"][ability_info]["value"]
 								if ability_value > 0:
+									icon.toggle_active(true)
+									for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
+										BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, true)
 									set_points(points + ability_value)
-								else:
-									fail_sound.play()
+								#else:
+									#fail_sound.play()
 							elif ability_info is BeadCharmAbilityInfo:
-								icon.toggle_active(true)
-								for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
-									BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
 								ability_value += value_breakdown["abilities"][ability_info]["value"]
 								if ability_value > 0:
+									icon.toggle_active(true)
+									for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
+										BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
 									set_mult(mult + ability_value)
-								else:
-									fail_sound.play()
+								#else:
+									#fail_sound.play()
 							elif ability_info is BeadVoucherAbilityInfo:
-								icon.toggle_active(true)
-								for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
-									BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
 								ability_value += value_breakdown["abilities"][ability_info]["value"]
 								if ability_value > 0:
+									icon.toggle_active(true)
+									for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
+										BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
 									set_vouchers(vouchers + ability_value)
-								else:
-									fail_sound.play()
+								#else:
+									#fail_sound.play()
 							else:
 								continue
-							await get_tree().create_timer(highlight_timeout*2).timeout
-							for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
-								BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, false)
-								BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, false)
-							icon.toggle_active(false)
+							if icon.is_active():
+								await get_tree().create_timer(highlight_timeout*2).timeout
+								for affected_bead_info in value_breakdown["abilities"][ability_info]["affected_beads"]:
+									BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, false)
+									BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, false)
+								icon.toggle_active(false)
 					if ability_info is BaseAbilityInfo:
 						var bonus_base_multiplier = 1 + value_breakdown["base_abilities"][ability_info]["value"]
 						if bonus_base_multiplier > 1:
@@ -218,31 +222,30 @@ func calculate_value_animated(bead_array_info: BeadArrayInfo, customer_display: 
 							set_mult(mult * bonus_base_multiplier)
 							if ability_info is WomboComboBaseAbilityInfo:
 								set_vouchers(vouchers + 1)
-						else:
-							fail_sound.play()
+							var sand = sand_slot.get_children().front()
+							var charm = charm_slot.get_children().front()
+							for affected_bead_info in value_breakdown["base_abilities"][ability_info]["affected_beads"]:
+								BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, true)
+								BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
+								if sand is BeadMaterial:
+									sand.toggle_highlight(true)
+									if sand.info.colors.front() in bead_info.sand.colors:
+										sand_slot.modulate.a = 1
+								if charm is BeadMaterial:
+									charm.toggle_highlight(true)
+									if charm.info.type == bead_info.special.type:
+										charm_slot.modulate.a = 1
+							await get_tree().create_timer(highlight_timeout*2).timeout
+							for affected_bead_info in value_breakdown["base_abilities"][ability_info]["affected_beads"]:
+								BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, false)
+								BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, false)
+								if sand is BeadMaterial:
+									sand.toggle_highlight(false)
+								if charm is BeadMaterial:
+									charm.toggle_highlight(false)
+						#else:
+							#fail_sound.play()
 						
-						var sand = sand_slot.get_children().front()
-						var charm = charm_slot.get_children().front()
-						for affected_bead_info in value_breakdown["base_abilities"][ability_info]["affected_beads"]:
-							BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, true)
-							BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, true)
-							if sand is BeadMaterial:
-								sand.toggle_highlight(true)
-								if sand.info.colors.front() in bead_info.sand.colors:
-									sand_slot.modulate.a = 1
-							if charm is BeadMaterial:
-								charm.toggle_highlight(true)
-								if charm.info.type == bead_info.special.type:
-									charm_slot.modulate.a = 1
-						await get_tree().create_timer(highlight_timeout*2).timeout
-						for affected_bead_info in value_breakdown["base_abilities"][ability_info]["affected_beads"]:
-							BeadEvents.bead_color_highlight_toggle_requested.emit(affected_bead_info, false)
-							BeadEvents.bead_charm_highlight_toggle_requested.emit(affected_bead_info, false)
-							if sand is BeadMaterial:
-								sand.toggle_highlight(false)
-							if charm is BeadMaterial:
-								charm.toggle_highlight(false)
-				
 				# Score customer effect(s), as applicable
 				if customer_display.customer_info != null:
 					for customer_effect in CustomerInfo.EffectType.values():
@@ -261,7 +264,7 @@ func calculate_value_animated(bead_array_info: BeadArrayInfo, customer_display: 
 									set_mult(mult + customer_bonus)
 								CustomerInfo.EffectType.VOUCHERS:
 									set_vouchers(vouchers + customer_bonus)
-							await get_tree().create_timer(highlight_timeout*4).timeout
+							await get_tree().create_timer(highlight_timeout*2).timeout
 							bead.toggle_color_highlight(false)
 							bead.toggle_charm_highlight(false)
 							customer_display.toggle_highlight(false)
