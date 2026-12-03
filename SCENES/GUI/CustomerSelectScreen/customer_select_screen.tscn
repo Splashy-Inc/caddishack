@@ -70,82 +70,87 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RunProgressGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=945643595]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1198411484]
+self_modulate = Color(1, 1, 1, 0.6666667)
+layout_mode = 2
+
+[node name="RunProgressGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=945643595]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 script = ExtResource("6_m73nm")
 
-[node name="Day" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=990735359]
+[node name="Day" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=990735359]
 layout_mode = 2
 text = "Day "
 label_settings = ExtResource("5_n5sim")
+horizontal_alignment = 2
 
-[node name="DayCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=1719487255]
+[node name="DayCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=1719487255]
 layout_mode = 2
 
-[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=919980093]
+[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=919980093]
 layout_mode = 2
 mouse_filter = 2
 button_pressed = true
 button_mask = 0
 
-[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=1447492810]
+[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=1447492810]
 layout_mode = 2
 mouse_filter = 2
 button_mask = 0
 
-[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=282731587]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Checkbox4" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=1510661726]
+[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=282731587]
 layout_mode = 2
 mouse_filter = 2
 disabled = true
 button_mask = 0
 
-[node name="Checkbox5" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=2053375130]
+[node name="Checkbox4" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=1510661726]
 layout_mode = 2
 mouse_filter = 2
 disabled = true
 button_mask = 0
 
-[node name="Checkbox6" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=242201839]
+[node name="Checkbox5" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=2053375130]
 layout_mode = 2
 mouse_filter = 2
 disabled = true
 button_mask = 0
 
-[node name="Checkbox7" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/DayCheckboxes" unique_id=349023671]
+[node name="Checkbox6" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=242201839]
 layout_mode = 2
 mouse_filter = 2
 disabled = true
 button_mask = 0
 
-[node name="Customer" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=237192651]
+[node name="Checkbox7" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=349023671]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Customer" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=237192651]
 layout_mode = 2
 text = "Customer "
 label_settings = ExtResource("5_n5sim")
 
-[node name="CustomerCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid" unique_id=1688393795]
+[node name="CustomerCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=1688393795]
 layout_mode = 2
 
-[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=2035200286]
-layout_mode = 2
-mouse_filter = 2
-button_pressed = true
-button_mask = 0
-
-[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=858258189]
+[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=2035200286]
 layout_mode = 2
 mouse_filter = 2
 button_pressed = true
 button_mask = 0
 
-[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid/CustomerCheckboxes" unique_id=1401307362]
+[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=858258189]
+layout_mode = 2
+mouse_filter = 2
+button_pressed = true
+button_mask = 0
+
+[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=1401307362]
 layout_mode = 2
 mouse_filter = 2
 

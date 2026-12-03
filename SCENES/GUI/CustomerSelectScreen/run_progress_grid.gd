@@ -26,12 +26,14 @@ func load_run_info(new_run_info: RunInfo = null):
 		for i in new_run_info.quotas.size():
 			var checkbox = CheckBox.new()
 			checkbox.disabled = true
+			checkbox.button_group = ButtonGroup.new()
 			checkbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			day_checkboxes.add_child(checkbox)
 	else:
 		for i in new_run_info.max_quotas:
 			var checkbox = CheckBox.new()
 			checkbox.disabled = true
+			checkbox.button_group = ButtonGroup.new()
 			checkbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			day_checkboxes.add_child(checkbox)
 		
@@ -39,8 +41,9 @@ func load_run_info(new_run_info: RunInfo = null):
 	for i in new_run_info.quotas.size():
 		if checkboxes[i] is CheckBox:
 			checkboxes[i].disabled = false
+			checkboxes[i].button_pressed = true
 			if i < new_run_info.quotas.size() - 1:
-				checkboxes[i].button_pressed = true
+				checkboxes[i].button_group = null
 	
 	for child in customer_checkboxes.get_children():
 		child.free()
@@ -48,6 +51,7 @@ func load_run_info(new_run_info: RunInfo = null):
 	for i in new_run_info.get_current_quota_info().max_rounds:
 		var checkbox = CheckBox.new()
 		checkbox.disabled = true
+		checkbox.button_group = ButtonGroup.new()
 		checkbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		customer_checkboxes.add_child(checkbox)
 	
@@ -55,5 +59,6 @@ func load_run_info(new_run_info: RunInfo = null):
 	for i in new_run_info.get_current_quota_info().rounds.size():
 		if checkboxes[i] is CheckBox:
 			checkboxes[i].disabled = false
+			checkboxes[i].button_pressed = true
 			if new_run_info.get_current_quota_info().rounds[i].bracelet != null:
-				checkboxes[i].button_pressed = true
+				checkboxes[i].button_group = null

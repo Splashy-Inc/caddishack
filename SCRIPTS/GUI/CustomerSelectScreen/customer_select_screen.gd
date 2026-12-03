@@ -3,7 +3,7 @@ extends PanelContainer
 class_name CustomerSelectScreen
 
 @export var customer_selects : Array[CustomerSelect]
-@onready var run_progress_grid: RunProgressGrid = $PanelContainer/VBoxContainer/HBoxContainer/RunProgressGrid
+@onready var run_progress_grid: RunProgressGrid = $PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
