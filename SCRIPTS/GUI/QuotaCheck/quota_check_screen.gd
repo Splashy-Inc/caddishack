@@ -33,6 +33,8 @@ func pass_quota():
 	next_button.disabled = true
 	RunEvents.change_score(-RunEvents.get_quota())
 	next_button.disabled = false
+	for customer_display in customer_displays:
+		customer_display.set_happy()
 
 func fail_quota():
 	AudioServer.set_bus_effect_enabled(1, 0, true)
@@ -40,6 +42,8 @@ func fail_quota():
 	quota_passed = false
 	next_button.hide()
 	restart_button.show()
+	for customer_display in customer_displays:
+		customer_display.set_angry()
 
 func _on_next_button_pressed() -> void:
 	if quota_passed:

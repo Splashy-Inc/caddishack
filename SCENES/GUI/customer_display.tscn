@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://bi8pn6ih38sdo" path="res://SCRIPTS/GUI/customer_display.gd" id="1_jjvkj"]
 [ext_resource type="Texture2D" uid="uid://bek8ouauk0882" path="res://ASSETS/Art/GUI/CaddiGUI_64X64.png" id="2_lrlw6"]
 [ext_resource type="Resource" uid="uid://do45p4kwcs13k" path="res://RESOURCES/CUSTOMERS/placeholder_customer.tres" id="2_wbp0v"]
-[ext_resource type="SpriteFrames" uid="uid://nu7lvcfc2mcn" path="res://RESOURCES/CUSTOMERS/placeholder_customer_sprite_frames.tres" id="4_lrlw6"]
 [ext_resource type="PackedScene" uid="uid://c3tsqigy40bnd" path="res://SCENES/MATERIALS/sand_material.tscn" id="4_prt5q"]
 [ext_resource type="Material" uid="uid://cf3tuv5aidq14" path="res://RESOURCES/SHADERS/highlight/highlight_material.tres" id="4_wbp0v"]
 [ext_resource type="PackedScene" uid="uid://bval43aybs8wf" path="res://SCENES/MATERIALS/shell_material.tscn" id="5_45i1o"]
+[ext_resource type="SpriteFrames" uid="uid://cpg24qnne8wg8" path="res://RESOURCES/CUSTOMERS/customer_15_sprite_frames.tres" id="5_wbp0v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jjvkj"]
 atlas = ExtResource("2_lrlw6")
@@ -14,11 +14,10 @@ region = Rect2(128, 256, 128, 128)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lrlw6"]
 texture = SubResource("AtlasTexture_jjvkj")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
 region_rect = Rect2(0, 0, 128, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmx7e"]
+bg_color = Color(1, 1, 1, 1)
 
 [node name="CustomerDisplay" type="HBoxContainer" unique_id=2068681764]
 script = ExtResource("1_jjvkj")
@@ -30,14 +29,25 @@ custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_lrlw6")
 
-[node name="Center" type="Control" parent="CustomerImage" unique_id=1026717998]
+[node name="Panel" type="PanelContainer" parent="CustomerImage" unique_id=1840670108]
+clip_children = 1
+custom_minimum_size = Vector2(0, 122)
+custom_maximum_size = Vector2(-1, 122)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 6)
+theme_override_styles/panel = SubResource("StyleBoxFlat_rmx7e")
+
+[node name="Center" type="Control" parent="CustomerImage/Panel" unique_id=1026717998]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CustomerImage/Center" unique_id=342667033]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CustomerImage/Panel/Center" unique_id=342667033]
 material = ExtResource("4_wbp0v")
-sprite_frames = ExtResource("4_lrlw6")
+sprite_frames = ExtResource("5_wbp0v")
+animation = &"happy"
+frame_progress = 0.9890676
 
 [node name="MaterialEffects" type="VBoxContainer" parent="." unique_id=1417698606]
 layout_mode = 2

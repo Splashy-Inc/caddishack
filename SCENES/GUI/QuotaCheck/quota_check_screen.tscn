@@ -243,10 +243,11 @@ size_flags_vertical = 3
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=1110268413]
 layout_mode = 2
 size_flags_horizontal = 10
-text = "Target: "
+text = "Quota: "
 
 [node name="QuotaNumber" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=240977085 instance=ExtResource("13_uwx5q")]
 layout_mode = 2
+text = ""
 is_silent = true
 
 [node name="TotalScore" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=1985730791 instance=ExtResource("13_uwx5q")]

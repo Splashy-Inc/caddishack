@@ -4,7 +4,7 @@ class_name CustomerDisplay
 
 @export var customer_info : CustomerInfo
 
-@onready var animated_sprite_2d: AnimatedSprite2D = $CustomerImage/Center/AnimatedSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $CustomerImage/Panel/Center/AnimatedSprite2D
 @onready var sand_slot: Marker2D = $MaterialEffects/SandControl/SandSlot
 @onready var charm_slot: Marker2D = $MaterialEffects/CharmControl/CharmSlot
 @onready var sand_control: Control = $MaterialEffects/SandControl
@@ -66,6 +66,10 @@ func set_idle():
 func set_happy():
 	if "happy" in animated_sprite_2d.sprite_frames.get_animation_names():
 		animated_sprite_2d.play("happy")
+
+func set_angry():
+	if "angry" in animated_sprite_2d.sprite_frames.get_animation_names():
+		animated_sprite_2d.play("angry")
 
 func toggle_highlight(is_highlighted: bool):
 	animated_sprite_2d.material.set_shader_parameter("on", is_highlighted)

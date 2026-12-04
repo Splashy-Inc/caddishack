@@ -7,11 +7,13 @@ signal number_change_complete
 @export var bracelets : Array[Bracelet]
 
 @onready var round_number: Label = $VBoxContainer/RoundNumber
-@onready var quota_number: NumberLabel = $VBoxContainer/Quota/QuotaNumber
 @onready var score_number: NumberLabel = $VBoxContainer/Score/ScoreNumber
 @onready var voucher_number: NumberLabel = $VBoxContainer/Vouchers/VoucherNumber
 @onready var customer_display: CustomerDisplay = $VBoxContainer/CustomerDisplay
-@onready var day_number: Label = $VBoxContainer/DayNumber
+@onready var day_number: Label = $VBoxContainer/RotatingInfo/SlidingBox/DayNumber
+@onready var quota_number: NumberLabel = $VBoxContainer/RotatingInfo/SlidingBox/QuotaTarget/QuotaNumber
+@onready var sliding_box: VBoxContainer = $VBoxContainer/RotatingInfo/SlidingBox
+@onready var rotating_info_animation_player: AnimationPlayer = $VBoxContainer/RotatingInfo/SlidingBox/AnimationPlayer
 
 var awaiting_quota_change = false
 var awaiting_score_change = false
@@ -82,3 +84,9 @@ func _on_voucher_change_complete():
 	awaiting_voucher_change = false
 	if not (awaiting_quota_change or awaiting_score_change or awaiting_voucher_change):
 		number_change_complete.emit()
+
+func _on_rotation_timer_timeout() -> void:
+	if sliding_box.offset_transform_position.y == 0:
+		rotating_info_animation_player.play("scroll_up")
+	else:
+		rotating_info_animation_player.play_backwards("scroll_up")
