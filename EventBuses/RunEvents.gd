@@ -119,7 +119,7 @@ func is_final_round() -> bool:
 	return get_round() >= get_max_rounds()
 
 func check_quota() -> bool:
-	if get_score() < get_quota():
+	if get_score() < run_info.get_current_quota_number():
 		quota_failed.emit(run_info.duplicate(true))
 		return false
 	else:

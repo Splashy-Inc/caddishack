@@ -9,15 +9,17 @@ class_name QuotaCheck
 @onready var title: Label = $PanelContainer/VBoxContainer/HBoxContainer2/Title
 @onready var next_button: UIButton = $PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/NextButton
 @onready var restart_button: UIButton = $PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/RestartButton
-@onready var pass_particles: GPUParticles2D = $PassParticles
+@onready var pass_particles: CPUParticles2D = $PassParticles
 @onready var quota_number_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow/QuotaNumber
 @onready var total_score_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow/TotalScore
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var quota_passed := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if get_parent().get_path() == NodePath("/root"):
+		RunEvents.load_run_info(RunEvents.test_run_info)
 		load_quota_info(RunEvents.test_run_info.get_current_quota_info())
 	else:
 		load_quota_info(RunEvents.run_info.get_current_quota_info())
@@ -42,6 +44,7 @@ func fail_quota():
 	quota_passed = false
 	next_button.hide()
 	restart_button.show()
+	animation_player.play("fail")
 	for customer_display in customer_displays:
 		customer_display.set_angry()
 
