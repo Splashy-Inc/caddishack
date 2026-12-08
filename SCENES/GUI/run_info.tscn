@@ -5,7 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://cl0nus6vr1r1s" path="res://ASSETS/Font/gui_label.tres" id="2_srsse"]
 [ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="3_5mdan"]
 [ext_resource type="LabelSettings" uid="uid://tly00ucli80b" path="res://ASSETS/Font/gui_sublabel.tres" id="3_isb0c"]
-[ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/info_button.tscn" id="4_7rt1e"]
+[ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/run_info_button.tscn" id="4_7rt1e"]
 [ext_resource type="PackedScene" uid="uid://8vogira8ngwj" path="res://SCENES/CRAFT_STATION/bracelet.tscn" id="5_7rt1e"]
 [ext_resource type="LabelSettings" uid="uid://dchvyadi8gyb" path="res://ASSETS/Font/gui_sublabel_small.tres" id="5_dx0ry"]
 [ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="5_isb0c"]
@@ -54,11 +54,6 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmx7e"]
 
-[sub_resource type="Resource" id="Resource_dx0ry"]
-resource_local_to_scene = true
-script = ExtResource("7_r5kio")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
 [sub_resource type="Resource" id="Resource_7rt1e"]
 resource_local_to_scene = true
 script = ExtResource("7_r5kio")
@@ -69,8 +64,13 @@ resource_local_to_scene = true
 script = ExtResource("7_r5kio")
 metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
 
+[sub_resource type="Resource" id="Resource_r5kio"]
+resource_local_to_scene = true
+script = ExtResource("7_r5kio")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
 [node name="RunInfo" type="PanelContainer" unique_id=1126309375 node_paths=PackedStringArray("bracelets")]
-custom_minimum_size = Vector2(192, 638)
+custom_minimum_size = Vector2(202, 638)
 offset_right = 192.0
 offset_bottom = 478.0
 size_flags_horizontal = 4
@@ -85,7 +85,7 @@ layout_mode = 2
 [node name="CustomerDisplay" parent="VBoxContainer" unique_id=2068681764 instance=ExtResource("3_5mdan")]
 layout_mode = 2
 
-[node name="InfoButton" parent="VBoxContainer" unique_id=2058547974 instance=ExtResource("4_7rt1e")]
+[node name="RunInfoButton" parent="VBoxContainer" unique_id=2058547974 instance=ExtResource("4_7rt1e")]
 layout_mode = 2
 
 [node name="RoundNumber" type="Label" parent="VBoxContainer" unique_id=10061146]
@@ -154,7 +154,7 @@ offset_transform_rotation = 1.5707964
 
 [node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot1/Center" unique_id=1435362116 instance=ExtResource("5_7rt1e")]
 hide_scoring = true
-bead_array_info = SubResource("Resource_dx0ry")
+bead_array_info = SubResource("Resource_7rt1e")
 
 [node name="BraceletSlot2" type="PanelContainer" parent="VBoxContainer/Bracelets" unique_id=1081141582]
 layout_mode = 2
@@ -171,7 +171,7 @@ offset_transform_rotation = 1.5707964
 
 [node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot2/Center" unique_id=861112035 instance=ExtResource("5_7rt1e")]
 hide_scoring = true
-bead_array_info = SubResource("Resource_7rt1e")
+bead_array_info = SubResource("Resource_5mdan")
 
 [node name="BraceletSlot3" type="PanelContainer" parent="VBoxContainer/Bracelets" unique_id=246217762]
 layout_mode = 2
@@ -188,7 +188,7 @@ offset_transform_rotation = 1.5707964
 
 [node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot3/Center" unique_id=1328784023 instance=ExtResource("5_7rt1e")]
 hide_scoring = true
-bead_array_info = SubResource("Resource_5mdan")
+bead_array_info = SubResource("Resource_r5kio")
 
 [node name="Spacer" type="Control" parent="VBoxContainer" unique_id=1219021022]
 visible = false
