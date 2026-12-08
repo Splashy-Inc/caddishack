@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c1iqo021o2tec"]
+
+[node name="InfoButton" type="Button" unique_id=2058547974]
+custom_minimum_size = Vector2(168, 0)
+text = "Info"

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="6_08p4v"]
 [ext_resource type="Script" uid="uid://dxx0suutqvrfm" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_grid.gd" id="6_m73nm"]
 [ext_resource type="PackedScene" uid="uid://d1tpckigankoa" path="res://SCENES/GUI/CustomerSelectScreen/customer_select.tscn" id="7_thk4r"]
+[ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/info_button.tscn" id="8_2l218"]
 [ext_resource type="Texture2D" uid="uid://cyhd76hr4yeiy" path="res://ASSETS/Art/SHOP/Coin.png" id="16_25ehe"]
 [ext_resource type="Material" uid="uid://b4ewnxlowpn1d" path="res://pass_particle.tres" id="17_6fthh"]
 
@@ -155,8 +156,14 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Spacer2" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1555073186]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="InfoButton" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2058547974 instance=ExtResource("8_2l218")]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=483160202]
 visible = false

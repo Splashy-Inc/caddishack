@@ -5,6 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://cl0nus6vr1r1s" path="res://ASSETS/Font/gui_label.tres" id="2_srsse"]
 [ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="3_5mdan"]
 [ext_resource type="LabelSettings" uid="uid://tly00ucli80b" path="res://ASSETS/Font/gui_sublabel.tres" id="3_isb0c"]
+[ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/info_button.tscn" id="4_7rt1e"]
 [ext_resource type="PackedScene" uid="uid://8vogira8ngwj" path="res://SCENES/CRAFT_STATION/bracelet.tscn" id="5_7rt1e"]
 [ext_resource type="LabelSettings" uid="uid://dchvyadi8gyb" path="res://ASSETS/Font/gui_sublabel_small.tres" id="5_dx0ry"]
 [ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="5_isb0c"]
@@ -84,9 +85,8 @@ layout_mode = 2
 [node name="CustomerDisplay" parent="VBoxContainer" unique_id=2068681764 instance=ExtResource("3_5mdan")]
 layout_mode = 2
 
-[node name="InfoButton" type="Button" parent="VBoxContainer" unique_id=1833736680]
+[node name="InfoButton" parent="VBoxContainer" unique_id=2058547974 instance=ExtResource("4_7rt1e")]
 layout_mode = 2
-text = "Info"
 
 [node name="RoundNumber" type="Label" parent="VBoxContainer" unique_id=10061146]
 visible = false
