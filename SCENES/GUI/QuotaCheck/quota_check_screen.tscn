@@ -29,6 +29,23 @@ shadow_size = 32
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(8, 8)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln3bg"]
+
+[sub_resource type="Resource" id="Resource_ln3bg"]
+resource_local_to_scene = true
+script = ExtResource("12_bakuk")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_gyywn"]
+resource_local_to_scene = true
+script = ExtResource("12_bakuk")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_s5p61"]
+resource_local_to_scene = true
+script = ExtResource("12_bakuk")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
 [sub_resource type="Animation" id="Animation_igc6c"]
 length = 0.001
 tracks/0/type = "value"
@@ -90,23 +107,6 @@ _data = {
 &"RESET": SubResource("Animation_igc6c"),
 &"enabled": SubResource("Animation_u2cc5")
 }
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln3bg"]
-
-[sub_resource type="Resource" id="Resource_ln3bg"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
-[sub_resource type="Resource" id="Resource_gyywn"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
-[sub_resource type="Resource" id="Resource_s5p61"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
 
 [sub_resource type="Animation" id="Animation_xer5g"]
 length = 0.001
@@ -238,31 +238,6 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 6
 
-[node name="NextButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1434330463]
-custom_minimum_size = Vector2(128, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 6
-offset_transform_enabled = true
-text = "Next"
-script = ExtResource("6_toi61")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/NextButton" unique_id=339731474]
-libraries/ = SubResource("AnimationLibrary_ev1i0")
-autoplay = &"enabled"
-
-[node name="RestartButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1516624254 instance=ExtResource("9_ikw0v")]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 6
-offset_transform_enabled = true
-text = "Restart"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/RestartButton" unique_id=1462395803]
-libraries/ = SubResource("AnimationLibrary_ev1i0")
-autoplay = &"enabled"
-
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=483160202]
 visible = false
 custom_minimum_size = Vector2(0, 24)
@@ -354,23 +329,80 @@ label_settings = ExtResource("17_ln3bg")
 horizontal_alignment = 2
 is_silent = true
 
-[node name="QuotaRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=2022827736]
+[node name="BottomRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=2022827736]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=1110268413]
+[node name="Spacer" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=159851814]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1434330463]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 80
+text = "Next"
+script = ExtResource("6_toi61")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton" unique_id=339731474]
+libraries/ = SubResource("AnimationLibrary_ev1i0")
+autoplay = &"enabled"
+
+[node name="RestartButton" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1516624254 instance=ExtResource("9_ikw0v")]
+visible = false
+custom_minimum_size = Vector2(251, 20)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 80
+text = "Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/RestartButton" unique_id=1462395803]
+libraries/ = SubResource("AnimationLibrary_ev1i0")
+autoplay = &"enabled"
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1687350895]
 layout_mode = 2
 size_flags_horizontal = 10
-text = "Quota: "
 
-[node name="QuotaNumber" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=240977085 instance=ExtResource("13_uwx5q")]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer" unique_id=1982372048]
 layout_mode = 2
-text = ""
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=1834037944]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=655438463]
+layout_mode = 2
+text = "Quota"
+
+[node name="QuotaNumber" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=240977085 instance=ExtResource("13_uwx5q")]
+layout_mode = 2
+text = "00000"
+horizontal_alignment = 0
 is_silent = true
 
-[node name="TotalScore" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow" unique_id=1985730791 instance=ExtResource("13_uwx5q")]
-custom_minimum_size = Vector2(192, 0)
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=587883714]
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1110268413]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Total"
+label_settings = ExtResource("17_ln3bg")
+
+[node name="TotalScore" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1985730791 instance=ExtResource("13_uwx5q")]
+layout_mode = 2
+text = "0000000"
 label_settings = ExtResource("17_ln3bg")
 horizontal_alignment = 2
 
@@ -381,6 +413,6 @@ layout_mode = 2
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2084349224]
 libraries/ = SubResource("AnimationLibrary_u2cc5")
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton" to="." method="_on_next_button_pressed"]
 
 [editable path="SplashScreen"]

@@ -7,11 +7,11 @@ class_name QuotaCheck
 @export var scores_labels : Array[NumberLabel]
 
 @onready var title: Label = $PanelContainer/VBoxContainer/HBoxContainer2/Title
-@onready var next_button: UIButton = $PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/NextButton
-@onready var restart_button: UIButton = $PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/RestartButton
+@onready var next_button: UIButton = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton
+@onready var restart_button: UIButton = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/RestartButton
 @onready var pass_particles: CPUParticles2D = $PassParticles
-@onready var quota_number_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow/QuotaNumber
-@onready var total_score_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/QuotaRow/TotalScore
+@onready var quota_number_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer/QuotaNumber
+@onready var total_score_label: NumberLabel = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2/TotalScore
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var quota_passed := false
