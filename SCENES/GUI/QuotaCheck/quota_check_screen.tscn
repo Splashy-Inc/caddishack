@@ -236,7 +236,7 @@ size_flags_horizontal = 3
 [node name="PauseButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=374039595 instance=ExtResource("7_0qco7")]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 6
+size_flags_vertical = 2
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=483160202]
 visible = false
