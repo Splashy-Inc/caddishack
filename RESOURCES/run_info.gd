@@ -113,6 +113,13 @@ func get_current_quota_info() -> QuotaInfo:
 		return null
 	return quotas.back()
 
+func get_current_quota_score() -> int:
+	var score = 0
+	for round in get_current_quota_info().rounds:
+		if round.bracelet != null:
+			score += round.bracelet.calculate_value(round.customer)
+	return score
+
 func set_new_quota(new_quota: QuotaInfo) -> bool:
 	if max_quotas <= 0 or quotas.size() < max_quotas:
 		quotas.append(new_quota)
@@ -128,3 +135,18 @@ func get_current_customer() -> CustomerInfo:
 	if get_current_round_info():
 		return get_current_round_info().customer
 	return null
+
+func get_best_round() -> RoundInfo:
+	var best_round := RoundInfo.new()
+	for quota in quotas:
+		for round in quota.rounds:
+			if round.bracelet != null:
+				if best_round.bracelet == null or best_round.bracelet.calculate_value(best_round.customer) < round.bracelet.calculate_value(round.customer):
+					best_round = round
+	return best_round
+
+func get_abilities_count() -> int:
+	var num_abilities = 0
+	for larva in deck.larvae:
+		num_abilities += larva.abilities.size()
+	return num_abilities

@@ -5,17 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://fvqo1qe1kd3n" path="res://SCENES/GUI/main_menu/splash_screen.tscn" id="3_4aa6m"]
 [ext_resource type="FontFile" uid="uid://di1ynwh6doxnf" path="res://ASSETS/Font/m5x7.ttf" id="4_28rho"]
 [ext_resource type="Texture2D" uid="uid://bpg6s2uipgtmm" path="res://ASSETS/Art/GUI/main_menu_blending_sand.png" id="5_uwx5q"]
-[ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="6_toi61"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="7_0qco7"]
-[ext_resource type="PackedScene" uid="uid://8vogira8ngwj" path="res://SCENES/CRAFT_STATION/bracelet.tscn" id="8_ev1i0"]
+[ext_resource type="PackedScene" uid="uid://ddfdiq1eujtcx" path="res://SCENES/GUI/QuotaCheck/quota_info_panel.tscn" id="8_toi61"]
 [ext_resource type="Texture2D" uid="uid://cyhd76hr4yeiy" path="res://ASSETS/Art/SHOP/Coin.png" id="9_glxtm"]
-[ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="9_ikw0v"]
-[ext_resource type="Script" uid="uid://cf1jruerb1t6o" path="res://RESOURCES/bead_info.gd" id="9_ln3bg"]
-[ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="10_u2cc5"]
-[ext_resource type="Script" uid="uid://bsvrqvguq7pyb" path="res://RESOURCES/bead_array_info.gd" id="12_bakuk"]
-[ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="13_uwx5q"]
-[ext_resource type="Resource" uid="uid://d2uo3y4p3bm73" path="res://RESOURCES/test_bracelet_2.tres" id="15_xer5g"]
-[ext_resource type="LabelSettings" uid="uid://dpdm2gqwudm4w" path="res://ASSETS/Font/gui_value_sublabel.tres" id="17_ln3bg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1msou"]
 
@@ -28,85 +20,6 @@ outline_color = Color(0.321569, 0.172549, 0.0745098, 1)
 shadow_size = 32
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(8, 8)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln3bg"]
-
-[sub_resource type="Resource" id="Resource_igc6c"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
-[sub_resource type="Resource" id="Resource_xer5g"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
-[sub_resource type="Resource" id="Resource_uwx5q"]
-resource_local_to_scene = true
-script = ExtResource("12_bakuk")
-metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
-
-[sub_resource type="Animation" id="Animation_igc6c"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset_transform_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = false
-tracks/1/path = NodePath(".:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_u2cc5"]
-resource_name = "enabled"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset_transform_rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = false
-tracks/1/path = NodePath(".:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev1i0"]
-_data = {
-&"RESET": SubResource("Animation_igc6c"),
-&"enabled": SubResource("Animation_u2cc5")
-}
 
 [sub_resource type="Animation" id="Animation_xer5g"]
 length = 0.001
@@ -144,16 +57,13 @@ _data = {
 &"fail": SubResource("Animation_uwx5q")
 }
 
-[node name="QuotaCheckScreen" type="PanelContainer" unique_id=2107446891 node_paths=PackedStringArray("customer_displays", "bracelets", "scores_labels")]
+[node name="QuotaCheckScreen" type="PanelContainer" unique_id=2107446891]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4aa6m")
-customer_displays = [NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1/CustomerInfo"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2/CustomerInfo"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3/CustomerInfo")]
-bracelets = [NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1/Control/Bracelet"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2/Control/Bracelet"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3/Control/Bracelet")]
-scores_labels = [NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1/NumberLabel"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2/NumberLabel"), NodePath("PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3/NumberLabel")]
 
 [node name="StationBackgroun" parent="." unique_id=650297141 instance=ExtResource("1_i5igs")]
 
@@ -251,160 +161,8 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=1059096429]
+[node name="QuotaInfo" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=886838759 instance=ExtResource("8_toi61")]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_ln3bg")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer" unique_id=379347655]
-layout_mode = 2
-
-[node name="CustomerRow1" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=1086769386]
-layout_mode = 2
-size_flags_vertical = 6
-
-[node name="CustomerInfo" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1" unique_id=2068681764 instance=ExtResource("10_u2cc5")]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1" unique_id=1901397150]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-
-[node name="Bracelet" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1/Control" unique_id=1435362116 instance=ExtResource("8_ev1i0")]
-hide_scoring = true
-bead_array_info = SubResource("Resource_igc6c")
-
-[node name="NumberLabel" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow1" unique_id=2067468411 instance=ExtResource("13_uwx5q")]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-label_settings = ExtResource("17_ln3bg")
-horizontal_alignment = 2
-is_silent = true
-
-[node name="CustomerRow2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=1845536769]
-layout_mode = 2
-size_flags_vertical = 6
-
-[node name="CustomerInfo" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2" unique_id=173908603 instance=ExtResource("10_u2cc5")]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2" unique_id=740642656]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-
-[node name="Bracelet" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2/Control" unique_id=1225707326 instance=ExtResource("8_ev1i0")]
-hide_scoring = true
-bead_array_info = SubResource("Resource_xer5g")
-
-[node name="NumberLabel" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow2" unique_id=1189418897 instance=ExtResource("13_uwx5q")]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-label_settings = ExtResource("17_ln3bg")
-horizontal_alignment = 2
-is_silent = true
-
-[node name="CustomerRow3" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=236913723]
-layout_mode = 2
-size_flags_vertical = 6
-
-[node name="CustomerInfo" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3" unique_id=1496081223 instance=ExtResource("10_u2cc5")]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3" unique_id=1367691955]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-
-[node name="Bracelet" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3/Control" unique_id=1707384944 instance=ExtResource("8_ev1i0")]
-info = ExtResource("15_xer5g")
-hide_scoring = true
-bead_array_info = SubResource("Resource_uwx5q")
-
-[node name="NumberLabel" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/CustomerRow3" unique_id=6868267 instance=ExtResource("13_uwx5q")]
-custom_minimum_size = Vector2(192, 0)
-layout_mode = 2
-label_settings = ExtResource("17_ln3bg")
-horizontal_alignment = 2
-is_silent = true
-
-[node name="BottomRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer" unique_id=2022827736]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Spacer" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=159851814]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="NextButton" type="Button" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1434330463]
-custom_minimum_size = Vector2(176, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-offset_transform_enabled = true
-theme_override_font_sizes/font_size = 80
-text = "Next"
-script = ExtResource("6_toi61")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton" unique_id=339731474]
-libraries/ = SubResource("AnimationLibrary_ev1i0")
-autoplay = &"enabled"
-
-[node name="RestartButton" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1516624254 instance=ExtResource("9_ikw0v")]
-visible = false
-custom_minimum_size = Vector2(251, 20)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-offset_transform_enabled = true
-theme_override_font_sizes/font_size = 80
-text = "Restart"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/RestartButton" unique_id=1462395803]
-libraries/ = SubResource("AnimationLibrary_ev1i0")
-autoplay = &"enabled"
-
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow" unique_id=1687350895]
-layout_mode = 2
-size_flags_horizontal = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer" unique_id=1982372048]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=1834037944]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=655438463]
-layout_mode = 2
-text = "Quota"
-
-[node name="QuotaNumber" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=240977085 instance=ExtResource("13_uwx5q")]
-layout_mode = 2
-text = "00000"
-horizontal_alignment = 0
-is_silent = true
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=587883714]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-size_flags_horizontal = 8
-
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1110268413]
-layout_mode = 2
-size_flags_horizontal = 10
-text = "Total"
-label_settings = ExtResource("17_ln3bg")
-
-[node name="TotalScore" parent="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1985730791 instance=ExtResource("13_uwx5q")]
-layout_mode = 2
-text = "0000000"
-label_settings = ExtResource("17_ln3bg")
-horizontal_alignment = 2
 
 [node name="Control2" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=401362317]
 custom_minimum_size = Vector2(24, 0)
@@ -413,6 +171,6 @@ layout_mode = 2
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2084349224]
 libraries/ = SubResource("AnimationLibrary_u2cc5")
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="next_pressed" from="PanelContainer/VBoxContainer/QuotaSummary/QuotaInfo" to="." method="_on_next_button_pressed"]
 
 [editable path="SplashScreen"]

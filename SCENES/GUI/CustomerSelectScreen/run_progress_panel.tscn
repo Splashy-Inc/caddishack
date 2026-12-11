@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cb0ssp40m041l"]
+
+[ext_resource type="Script" uid="uid://dxx0suutqvrfm" path="res://SCRIPTS/GUI/CustomerSelectScreen/run_progress_panel.gd" id="1_gasg4"]
+[ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="2_p15rp"]
+
+[node name="RunProgressPanel" type="PanelContainer" unique_id=1455254046]
+self_modulate = Color(1, 1, 1, 0.6666667)
+script = ExtResource("1_gasg4")
+
+[node name="RunProgressGrid" type="GridContainer" parent="." unique_id=345636875]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+
+[node name="Day" type="Label" parent="RunProgressGrid" unique_id=714068512]
+layout_mode = 2
+text = "Day "
+label_settings = ExtResource("2_p15rp")
+horizontal_alignment = 2
+
+[node name="DayCheckboxes" type="HBoxContainer" parent="RunProgressGrid" unique_id=1617502604]
+layout_mode = 2
+
+[node name="Checkbox1" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=1957140257]
+layout_mode = 2
+mouse_filter = 2
+button_pressed = true
+button_mask = 0
+
+[node name="Checkbox2" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=1287197250]
+layout_mode = 2
+mouse_filter = 2
+button_mask = 0
+
+[node name="Checkbox3" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=413235857]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Checkbox4" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=516438744]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Checkbox5" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=1568518649]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Checkbox6" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=1873954882]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Checkbox7" type="CheckBox" parent="RunProgressGrid/DayCheckboxes" unique_id=2101255956]
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+button_mask = 0
+
+[node name="Customer" type="Label" parent="RunProgressGrid" unique_id=2144126244]
+layout_mode = 2
+text = "Customer "
+label_settings = ExtResource("2_p15rp")
+
+[node name="CustomerCheckboxes" type="HBoxContainer" parent="RunProgressGrid" unique_id=590623466]
+layout_mode = 2
+
+[node name="Checkbox1" type="CheckBox" parent="RunProgressGrid/CustomerCheckboxes" unique_id=1020979409]
+layout_mode = 2
+mouse_filter = 2
+button_pressed = true
+button_mask = 0
+
+[node name="Checkbox2" type="CheckBox" parent="RunProgressGrid/CustomerCheckboxes" unique_id=117680548]
+layout_mode = 2
+mouse_filter = 2
+button_pressed = true
+button_mask = 0
+
+[node name="Checkbox3" type="CheckBox" parent="RunProgressGrid/CustomerCheckboxes" unique_id=909179273]
+layout_mode = 2
+mouse_filter = 2

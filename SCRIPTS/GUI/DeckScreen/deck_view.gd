@@ -27,6 +27,9 @@ func add_card(larva_card: LarvaCard, force_slot: bool = false) -> bool:
 	
 	if force_slot:
 		var new_slot = deck_grid.add_slot()
-		
 	
 	return false
+
+func load_deck(deck: DeckInfo):
+	for larva in deck.larvae:
+		add_card(Globals.generate_card(larva))

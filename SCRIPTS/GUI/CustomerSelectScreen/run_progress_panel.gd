@@ -1,11 +1,11 @@
-extends GridContainer
+extends PanelContainer
 
-class_name RunProgressGrid
+class_name RunProgressPanel
 
-@onready var day_label: Label = $Day
-@onready var day_checkboxes: HBoxContainer = $DayCheckboxes
-@onready var customer_label: Label = $Customer
-@onready var customer_checkboxes: HBoxContainer = $CustomerCheckboxes
+@onready var day_label: Label = $RunProgressGrid/Day
+@onready var day_checkboxes: HBoxContainer = $RunProgressGrid/DayCheckboxes
+@onready var customer_label: Label = $RunProgressGrid/Customer
+@onready var customer_checkboxes: HBoxContainer = $RunProgressGrid/CustomerCheckboxes
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

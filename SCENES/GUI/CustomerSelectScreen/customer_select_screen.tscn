@@ -4,9 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="2_8effs"]
 [ext_resource type="Texture2D" uid="uid://feshwvqp4p1e" path="res://ASSETS/Art/GUI/main_menu_backgound_overlay.png" id="2_n5sim"]
 [ext_resource type="LabelSettings" uid="uid://bksphet7qdqp" path="res://RESOURCES/text_minor_title.tres" id="3_thk4r"]
-[ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="5_n5sim"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="6_08p4v"]
-[ext_resource type="Script" uid="uid://dxx0suutqvrfm" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_grid.gd" id="6_m73nm"]
+[ext_resource type="PackedScene" uid="uid://cb0ssp40m041l" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_panel.tscn" id="6_m73nm"]
 [ext_resource type="PackedScene" uid="uid://d1tpckigankoa" path="res://SCENES/GUI/CustomerSelectScreen/customer_select.tscn" id="7_thk4r"]
 [ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/run_info_button.tscn" id="8_2l218"]
 [ext_resource type="Texture2D" uid="uid://cyhd76hr4yeiy" path="res://ASSETS/Art/SHOP/Coin.png" id="16_25ehe"]
@@ -71,89 +70,8 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1198411484]
-self_modulate = Color(1, 1, 1, 0.6666667)
+[node name="RunProgressPanel" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1455254046 instance=ExtResource("6_m73nm")]
 layout_mode = 2
-
-[node name="RunProgressGrid" type="GridContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=945643595]
-layout_mode = 2
-size_flags_horizontal = 3
-columns = 2
-script = ExtResource("6_m73nm")
-
-[node name="Day" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=990735359]
-layout_mode = 2
-text = "Day "
-label_settings = ExtResource("5_n5sim")
-horizontal_alignment = 2
-
-[node name="DayCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=1719487255]
-layout_mode = 2
-
-[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=919980093]
-layout_mode = 2
-mouse_filter = 2
-button_pressed = true
-button_mask = 0
-
-[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=1447492810]
-layout_mode = 2
-mouse_filter = 2
-button_mask = 0
-
-[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=282731587]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Checkbox4" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=1510661726]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Checkbox5" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=2053375130]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Checkbox6" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=242201839]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Checkbox7" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/DayCheckboxes" unique_id=349023671]
-layout_mode = 2
-mouse_filter = 2
-disabled = true
-button_mask = 0
-
-[node name="Customer" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=237192651]
-layout_mode = 2
-text = "Customer "
-label_settings = ExtResource("5_n5sim")
-
-[node name="CustomerCheckboxes" type="HBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid" unique_id=1688393795]
-layout_mode = 2
-
-[node name="Checkbox1" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=2035200286]
-layout_mode = 2
-mouse_filter = 2
-button_pressed = true
-button_mask = 0
-
-[node name="Checkbox2" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=858258189]
-layout_mode = 2
-mouse_filter = 2
-button_pressed = true
-button_mask = 0
-
-[node name="Checkbox3" type="CheckBox" parent="PanelContainer/VBoxContainer/HBoxContainer/PanelContainer/RunProgressGrid/CustomerCheckboxes" unique_id=1401307362]
-layout_mode = 2
-mouse_filter = 2
 
 [node name="Spacer2" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1555073186]
 visible = false
@@ -193,3 +111,5 @@ texture = ExtResource("16_25ehe")
 lifetime = 2.0
 one_shot = true
 process_material = ExtResource("17_6fthh")
+
+[editable path="PanelContainer/VBoxContainer/HBoxContainer/RunProgressPanel"]
