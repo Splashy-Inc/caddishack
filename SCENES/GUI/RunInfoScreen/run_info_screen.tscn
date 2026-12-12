@@ -28,11 +28,11 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_rweia")
 script = ExtResource("1_2gd41")
 
 [node name="StationBackgroun" parent="." unique_id=2131916296 instance=ExtResource("2_yjka1")]
+visible = false
 
 [node name="ScreenRows" type="VBoxContainer" parent="." unique_id=395010085]
 layout_mode = 2
@@ -70,7 +70,7 @@ switch_on_drag_hover = false
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 6
 metadata/_tab_index = 0
 
 [node name="DeckView" parent="ScreenRows/RunInfoTabs/Run Summary" unique_id=1220785040 instance=ExtResource("20_ysugk")]

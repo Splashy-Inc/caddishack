@@ -6,6 +6,8 @@ signal play_pressed
 signal restart_pressed
 signal main_menu_pressed
 
+var run_info_screen_scene := preload("uid://o4fmqp7jh3el")
+
 @onready var menu_screens: Control = $MenuScreens
 @onready var menu_back_ground: ColorRect = $MenuScreens/MenuBackGround
 @onready var main_menu: Control = $MenuScreens/MainMenu
@@ -13,6 +15,7 @@ signal main_menu_pressed
 @onready var win_screen: Control = $MenuScreens/WinScreen
 @onready var loss_screen: Control = $MenuScreens/LossScreen
 @onready var pause_menu: Control = $MenuScreens/PauseMenu
+@onready var run_info_screen: RunInfoScreen = $MenuScreens/RunInfoScreen
 
 enum Menus {
 	NONE,
@@ -32,6 +35,7 @@ func _ready():
 	HUDEvents.main_menu_requested.connect(show_main_menu)
 	HUDEvents.pause_menu_requested.connect(show_pause_menu)
 	HUDEvents.how_to_requested.connect(_show_controls)
+	HUDEvents.run_info_requested.connect(_show_run_info)
 	HUDEvents.win_screen_requested.connect(show_win_screen)
 	HUDEvents.loss_screen_requested.connect(show_loss_screen)
 	HUDEvents.resume_pressed.connect(hide_menus)
@@ -44,6 +48,8 @@ func hide_menus():
 	hide_menu_screens()
 
 func _clear_menu():
+	if is_instance_valid(run_info_screen):
+		run_info_screen.queue_free()
 	for child in menu_screens.get_children():
 		if child != menu_back_ground:
 			child.hide()
@@ -66,7 +72,10 @@ func _go_back_screen():
 		Menus.PAUSE:
 			show_pause_menu()
 		Menus.NONE:
-			play_pressed.emit()
+			if cur_menu == Menus.RUN_INFO:
+				hide_menus()
+			else:
+				play_pressed.emit()
 		_:
 			show_main_menu()
 
@@ -76,6 +85,16 @@ func _show_controls():
 	_clear_menu()
 	show_menu_screens()
 	controls_screen.show()
+
+func _show_run_info():
+	prev_menu = cur_menu
+	cur_menu = Menus.RUN_INFO
+	_clear_menu()
+	if not is_instance_valid(run_info_screen):
+		run_info_screen = run_info_screen_scene.instantiate()
+		menu_screens.add_child(run_info_screen)
+	show_menu_screens()
+	run_info_screen.show()
 
 func show_main_menu():
 	cur_menu = Menus.MAIN

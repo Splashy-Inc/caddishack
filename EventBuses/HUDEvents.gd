@@ -3,6 +3,7 @@ extends Node
 signal main_menu_requested
 signal pause_menu_requested
 signal how_to_requested
+signal run_info_requested
 signal win_screen_requested
 signal loss_screen_requested
 signal hide_menus_requested

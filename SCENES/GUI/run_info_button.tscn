@@ -5,7 +5,5 @@
 [node name="RunInfoButton" type="Button" unique_id=2058547974]
 text = "Run Info"
 script = ExtResource("1_4f5ho")
-hover_sound_scene = null
-press_sound_scene = null
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

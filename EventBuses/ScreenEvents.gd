@@ -9,7 +9,6 @@ enum Screen {
 	TERRARIUM,
 	QUOTA,
 	CUSTOMER_SELECT,
-	RUN_INFO,
 }
 
 var screen_scenes := {
@@ -18,7 +17,6 @@ var screen_scenes := {
 	Screen.TERRARIUM: preload("uid://2tvle0b4ckdc"),
 	Screen.QUOTA: preload("uid://cnqifj8hy44qk"),
 	Screen.CUSTOMER_SELECT: preload("uid://10xhbpq8pg24"),
-	Screen.RUN_INFO: preload("uid://o4fmqp7jh3el"),
 }
 
 # Called when the node enters the scene tree for the first time.

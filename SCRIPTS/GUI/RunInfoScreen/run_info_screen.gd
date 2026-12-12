@@ -40,7 +40,7 @@ func load_run_info(new_run_info: RunInfo):
 	
 	for child in run_info_tabs.get_children():
 		if child is QuotaInfoPanel:
-			child.queue_free()
+			child.free()
 	
 	for i in new_run_info.quotas.size():
 		var new_quota_info_panel := quota_info_panel_scene.instantiate() as QuotaInfoPanel
@@ -48,4 +48,4 @@ func load_run_info(new_run_info: RunInfo):
 		new_quota_info_panel.is_silent = true
 		run_info_tabs.add_child(new_quota_info_panel)
 		new_quota_info_panel.load_quota_info(new_run_info.quotas[i])
-		new_quota_info_panel.name = "Day " + str(i + 1)
+		new_quota_info_panel.name = "Day " + str(i+1)
