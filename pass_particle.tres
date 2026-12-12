@@ -2,6 +2,8 @@
 
 [resource]
 particle_flag_disable_z = true
-radial_velocity_min = 333.33997
-radial_velocity_max = 999.99994
-gravity = Vector3(0, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(640, 1, 1)
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 200, 0)

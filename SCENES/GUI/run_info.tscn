@@ -1,52 +1,209 @@
 [gd_scene format=3 uid="uid://dqdm71w8s3gpc"]
 
-[ext_resource type="StyleBox" uid="uid://b26sjuefe0y7j" path="res://RESOURCES/panel_base.tres" id="1_srsse"]
+[ext_resource type="StyleBox" uid="uid://bdnqesjlad0yx" path="res://RESOURCES/panel_run_info.tres" id="1_u273e"]
 [ext_resource type="Script" uid="uid://b6xk65j55ag6c" path="res://SCRIPTS/GUI/run_info.gd" id="2_isb0c"]
 [ext_resource type="LabelSettings" uid="uid://cl0nus6vr1r1s" path="res://ASSETS/Font/gui_label.tres" id="2_srsse"]
+[ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="3_5mdan"]
 [ext_resource type="LabelSettings" uid="uid://tly00ucli80b" path="res://ASSETS/Font/gui_sublabel.tres" id="3_isb0c"]
+[ext_resource type="PackedScene" uid="uid://c1iqo021o2tec" path="res://SCENES/GUI/run_info_button.tscn" id="4_7rt1e"]
+[ext_resource type="PackedScene" uid="uid://8vogira8ngwj" path="res://SCENES/CRAFT_STATION/bracelet.tscn" id="5_7rt1e"]
+[ext_resource type="LabelSettings" uid="uid://dchvyadi8gyb" path="res://ASSETS/Font/gui_sublabel_small.tres" id="5_dx0ry"]
 [ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="5_isb0c"]
+[ext_resource type="Script" uid="uid://cf1jruerb1t6o" path="res://RESOURCES/bead_info.gd" id="6_5mdan"]
+[ext_resource type="Script" uid="uid://bsvrqvguq7pyb" path="res://RESOURCES/bead_array_info.gd" id="7_r5kio"]
 
-[node name="RunInfo" type="PanelContainer" unique_id=1126309375]
-custom_minimum_size = Vector2(192, 320)
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 1072.0
-offset_top = -344.0
-offset_right = 1264.0
-offset_bottom = -17.0
-grow_vertical = 2
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dmvo"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_dx0ry"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7rt1e"]
+resource_name = "scroll_down"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -38)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5mdan"]
+_data = {
+&"RESET": SubResource("Animation_dx0ry"),
+&"scroll_up": SubResource("Animation_7rt1e")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmx7e"]
+
+[sub_resource type="Resource" id="Resource_7rt1e"]
+resource_local_to_scene = true
+script = ExtResource("7_r5kio")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_5mdan"]
+resource_local_to_scene = true
+script = ExtResource("7_r5kio")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_r5kio"]
+resource_local_to_scene = true
+script = ExtResource("7_r5kio")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[node name="RunInfo" type="PanelContainer" unique_id=1126309375 node_paths=PackedStringArray("bracelets")]
+custom_minimum_size = Vector2(202, 638)
+offset_right = 192.0
+offset_bottom = 478.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/panel = ExtResource("1_srsse")
+theme_override_styles/panel = ExtResource("1_u273e")
 script = ExtResource("2_isb0c")
+bracelets = [NodePath("VBoxContainer/Bracelets/BraceletSlot1/Center/Bracelet"), NodePath("VBoxContainer/Bracelets/BraceletSlot2/Center/Bracelet"), NodePath("VBoxContainer/Bracelets/BraceletSlot3/Center/Bracelet")]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=634661835]
 layout_mode = 2
 
-[node name="RoundLabel" type="Label" parent="VBoxContainer" unique_id=1740134668]
+[node name="CustomerDisplay" parent="VBoxContainer" unique_id=2068681764 instance=ExtResource("3_5mdan")]
 layout_mode = 2
-text = "Round"
-label_settings = ExtResource("2_srsse")
-horizontal_alignment = 1
+
+[node name="RunInfoButton" parent="VBoxContainer" unique_id=2058547974 instance=ExtResource("4_7rt1e")]
+layout_mode = 2
 
 [node name="RoundNumber" type="Label" parent="VBoxContainer" unique_id=10061146]
+visible = false
 layout_mode = 2
 text = "#/#"
 label_settings = ExtResource("3_isb0c")
 horizontal_alignment = 1
 
+[node name="RotatingInfo" type="Panel" parent="VBoxContainer" unique_id=1743784060]
+clip_children = 1
+custom_minimum_size = Vector2(0, 38)
+custom_maximum_size = Vector2(-1, 38)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2dmvo")
+
+[node name="SlidingBox" type="VBoxContainer" parent="VBoxContainer/RotatingInfo" unique_id=529153582]
+layout_mode = 0
+offset_right = 168.0
+offset_bottom = 38.0
+offset_transform_enabled = true
+
+[node name="QuotaTarget" type="HBoxContainer" parent="VBoxContainer/RotatingInfo/SlidingBox" unique_id=428730731]
+layout_mode = 2
+alignment = 1
+
+[node name="QuotaLabel" type="Label" parent="VBoxContainer/RotatingInfo/SlidingBox/QuotaTarget" unique_id=281786338]
+layout_mode = 2
+text = "Quota:"
+label_settings = ExtResource("5_dx0ry")
+horizontal_alignment = 2
+
+[node name="QuotaNumber" parent="VBoxContainer/RotatingInfo/SlidingBox/QuotaTarget" unique_id=2067468411 instance=ExtResource("5_isb0c")]
+layout_mode = 2
+size_flags_horizontal = 3
+label_settings = ExtResource("5_dx0ry")
+
+[node name="DayNumber" type="Label" parent="VBoxContainer/RotatingInfo/SlidingBox" unique_id=793849552]
+layout_mode = 2
+text = "Day 1 of 7"
+label_settings = ExtResource("5_dx0ry")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/RotatingInfo/SlidingBox" unique_id=530446137]
+libraries/ = SubResource("AnimationLibrary_5mdan")
+
+[node name="RotationTimer" type="Timer" parent="VBoxContainer/RotatingInfo" unique_id=72105828]
+wait_time = 5.0
+autostart = true
+
+[node name="Bracelets" type="HBoxContainer" parent="VBoxContainer" unique_id=822333162]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BraceletSlot1" type="PanelContainer" parent="VBoxContainer/Bracelets" unique_id=1036735558]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Center" type="Control" parent="VBoxContainer/Bracelets/BraceletSlot1" unique_id=277104983]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_rotation = 1.5707964
+
+[node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot1/Center" unique_id=1435362116 instance=ExtResource("5_7rt1e")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_7rt1e")
+
+[node name="BraceletSlot2" type="PanelContainer" parent="VBoxContainer/Bracelets" unique_id=1081141582]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Center" type="Control" parent="VBoxContainer/Bracelets/BraceletSlot2" unique_id=484769457]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_rotation = 1.5707964
+
+[node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot2/Center" unique_id=861112035 instance=ExtResource("5_7rt1e")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_5mdan")
+
+[node name="BraceletSlot3" type="PanelContainer" parent="VBoxContainer/Bracelets" unique_id=246217762]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Center" type="Control" parent="VBoxContainer/Bracelets/BraceletSlot3" unique_id=1404351137]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_rotation = 1.5707964
+
+[node name="Bracelet" parent="VBoxContainer/Bracelets/BraceletSlot3/Center" unique_id=1328784023 instance=ExtResource("5_7rt1e")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_r5kio")
+
 [node name="Spacer" type="Control" parent="VBoxContainer" unique_id=1219021022]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="QuotaLabel" type="Label" parent="VBoxContainer" unique_id=2130928370]
+visible = false
 layout_mode = 2
 text = "Quota"
 label_settings = ExtResource("2_srsse")
 horizontal_alignment = 1
 
 [node name="Quota" type="HBoxContainer" parent="VBoxContainer" unique_id=1067380109]
+visible = false
 layout_mode = 2
 alignment = 1
 
@@ -54,20 +211,23 @@ alignment = 1
 layout_mode = 2
 text = "$"
 
-[node name="QuotaNumber" parent="VBoxContainer/Quota" unique_id=2067468411 instance=ExtResource("5_isb0c")]
+[node name="QuotaNumber" parent="VBoxContainer/Quota" unique_id=882586795 instance=ExtResource("5_isb0c")]
 layout_mode = 2
 
 [node name="Spacer2" type="Control" parent="VBoxContainer" unique_id=260567459]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="RunLabel" type="Label" parent="VBoxContainer" unique_id=1201625476]
+visible = false
 layout_mode = 2
 text = "Yours"
 label_settings = ExtResource("2_srsse")
 horizontal_alignment = 1
 
 [node name="Score" type="HBoxContainer" parent="VBoxContainer" unique_id=1926167940]
+visible = false
 layout_mode = 2
 alignment = 1
 
@@ -79,6 +239,7 @@ text = "$"
 layout_mode = 2
 
 [node name="Vouchers" type="HBoxContainer" parent="VBoxContainer" unique_id=40423095]
+visible = false
 layout_mode = 2
 alignment = 1
 
@@ -88,3 +249,5 @@ layout_mode = 2
 [node name="V" type="Label" parent="VBoxContainer/Vouchers" unique_id=766525902]
 layout_mode = 2
 text = "V"
+
+[connection signal="timeout" from="VBoxContainer/RotatingInfo/RotationTimer" to="." method="_on_rotation_timer_timeout"]

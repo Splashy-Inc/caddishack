@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d1tpckigankoa"]
+
+[ext_resource type="Script" uid="uid://cfrg1gnver408" path="res://SCENES/GUI/CustomerSelectScreen/customer_select.gd" id="1_mqwv6"]
+[ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="2_cop3x"]
+[ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="3_xp8vw"]
+
+[sub_resource type="Animation" id="Animation_mqwv6"]
+resource_name = "wiggle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cop3x"]
+_data = {
+&"wiggle": SubResource("Animation_mqwv6")
+}
+
+[node name="CustomerSelect" type="PanelContainer" unique_id=2118282199]
+self_modulate = Color(1, 1, 1, 0.7411765)
+custom_minimum_size = Vector2(0, 436)
+custom_maximum_size = Vector2(-1, 436)
+offset_right = 394.0
+offset_bottom = 412.0
+size_flags_horizontal = 3
+script = ExtResource("1_mqwv6")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=17025665]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="CustomerDisplay" parent="HBoxContainer" unique_id=2068681764 instance=ExtResource("2_cop3x")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=720346358]
+custom_maximum_size = Vector2(362, -1)
+layout_mode = 2
+text = "Jade"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="HBoxContainer" unique_id=47077807]
+custom_maximum_size = Vector2(362, -1)
+layout_mode = 2
+text = "Gives +3 mult to each bead with a spade charm."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SelectButton" type="Button" parent="HBoxContainer" unique_id=28267725]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+offset_transform_enabled = true
+offset_transform_rotation = 0.06818346
+theme_override_font_sizes/font_size = 64
+text = "Select"
+script = ExtResource("3_xp8vw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer/SelectButton" unique_id=934141378]
+libraries/ = SubResource("AnimationLibrary_cop3x")
+autoplay = &"wiggle"
+
+[connection signal="pressed" from="HBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]

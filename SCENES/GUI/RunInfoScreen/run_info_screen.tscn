@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://o4fmqp7jh3el"]
+
+[ext_resource type="Script" uid="uid://dde1g4tf84x5p" path="res://SCRIPTS/GUI/RunInfoScreen/run_info_screen.gd" id="1_2gd41"]
+[ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="2_yjka1"]
+[ext_resource type="LabelSettings" uid="uid://bksphet7qdqp" path="res://RESOURCES/text_minor_title.tres" id="3_3xauj"]
+[ext_resource type="PackedScene" uid="uid://fvpsq85ge5ut" path="res://SCENES/GUI/back_button.tscn" id="8_t5kkq"]
+[ext_resource type="PackedScene" uid="uid://ddfdiq1eujtcx" path="res://SCENES/GUI/QuotaCheck/quota_info_panel.tscn" id="10_ae7tg"]
+[ext_resource type="PackedScene" uid="uid://cb0ssp40m041l" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_panel.tscn" id="18_giswy"]
+[ext_resource type="PackedScene" uid="uid://ddeuxqlfst4ic" path="res://SCENES/LARVAE/card_handler.tscn" id="20_1gqm7"]
+[ext_resource type="PackedScene" uid="uid://ccsussvi8nfbw" path="res://SCENES/GUI/DeckScreen/deck_view.tscn" id="20_ysugk"]
+[ext_resource type="Script" uid="uid://b3vnm7aj2x3gs" path="res://SCRIPTS/GUI/DeckScreen/shakeable_camera.gd" id="21_847wt"]
+[ext_resource type="PackedScene" uid="uid://bsfk8s70au25c" path="res://SCENES/GUI/larva_info_panel.tscn" id="22_q5ffe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rweia"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="RunInfoScreen" type="PanelContainer" unique_id=1723208829]
+custom_maximum_size = Vector2(-1, 720)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rweia")
+script = ExtResource("1_2gd41")
+
+[node name="StationBackgroun" parent="." unique_id=2131916296 instance=ExtResource("2_yjka1")]
+visible = false
+
+[node name="ScreenRows" type="VBoxContainer" parent="." unique_id=395010085]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="ScreenRows" unique_id=581541116]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="ScreenRows/Header" unique_id=1292360732]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="ScreenRows/Header" unique_id=268904277]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+text = "Run Info"
+label_settings = ExtResource("3_3xauj")
+horizontal_alignment = 1
+
+[node name="BackButton" parent="ScreenRows/Header" unique_id=627567005 instance=ExtResource("8_t5kkq")]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 80
+
+[node name="RunInfoTabs" type="TabContainer" parent="ScreenRows" unique_id=1535123225]
+layout_mode = 2
+size_flags_vertical = 3
+tab_alignment = 1
+current_tab = 1
+switch_on_drag_hover = false
+
+[node name="Run Summary" type="HBoxContainer" parent="ScreenRows/RunInfoTabs" unique_id=353260943]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+metadata/_tab_index = 0
+
+[node name="DeckView" parent="ScreenRows/RunInfoTabs/Run Summary" unique_id=1220785040 instance=ExtResource("20_ysugk")]
+layout_mode = 2
+
+[node name="SummaryInfo" type="VBoxContainer" parent="ScreenRows/RunInfoTabs/Run Summary" unique_id=729618375]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RunProgressPanel" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo" unique_id=1455254046 instance=ExtResource("18_giswy")]
+layout_mode = 2
+
+[node name="Numbers" type="GridContainer" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo" unique_id=1747101632]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="DayLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1829266368]
+layout_mode = 2
+text = "Current Day: "
+
+[node name="DayNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=711600907]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2"
+horizontal_alignment = 2
+
+[node name="QuotaLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1654238146]
+layout_mode = 2
+text = "Current Quota: "
+
+[node name="QuotaNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=76520200]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1600"
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1392469865]
+layout_mode = 2
+text = "Current Score: "
+
+[node name="ScoreNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1884016031]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "953"
+horizontal_alignment = 2
+
+[node name="VouchersLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=351342609]
+layout_mode = 2
+text = "Current Vouchers: "
+
+[node name="VouchersNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=150217830]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "13"
+horizontal_alignment = 2
+
+[node name="BestLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=834614441]
+layout_mode = 2
+text = "Best Bracelet: "
+
+[node name="BestNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1490608647]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1600"
+horizontal_alignment = 2
+
+[node name="AbilitiesLabel" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1209120194]
+layout_mode = 2
+text = "Abilities: "
+
+[node name="AbilitiesNumber" type="Label" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/Numbers" unique_id=1197221999]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "20"
+horizontal_alignment = 2
+
+[node name="Day 1" parent="ScreenRows/RunInfoTabs" unique_id=886838759 instance=ExtResource("10_ae7tg")]
+layout_mode = 2
+info_only = true
+is_silent = true
+metadata/_tab_index = 1
+
+[node name="CardHandler" parent="." unique_id=1151880614 instance=ExtResource("20_1gqm7")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=994005454]
+position = Vector2(640, 360)
+script = ExtResource("21_847wt")
+
+[node name="LarvaInfoPanel" parent="." unique_id=796170008 instance=ExtResource("22_q5ffe")]
+visible = false
+z_index = 8
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

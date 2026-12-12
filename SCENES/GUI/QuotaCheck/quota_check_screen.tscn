@@ -3,142 +3,11 @@
 [ext_resource type="Script" uid="uid://bgep8w6p2mmj0" path="res://SCRIPTS/GUI/QuotaCheck/quota_check_screen.gd" id="1_4aa6m"]
 [ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="1_i5igs"]
 [ext_resource type="PackedScene" uid="uid://fvqo1qe1kd3n" path="res://SCENES/GUI/main_menu/splash_screen.tscn" id="3_4aa6m"]
-[ext_resource type="PackedScene" uid="uid://dqdm71w8s3gpc" path="res://SCENES/GUI/run_info.tscn" id="4_0qco7"]
 [ext_resource type="FontFile" uid="uid://di1ynwh6doxnf" path="res://ASSETS/Font/m5x7.ttf" id="4_28rho"]
-[ext_resource type="AudioStream" uid="uid://bongt5p370jxs" path="res://ASSETS/Audio/quota_fail_bug.ogg" id="4_pxkcn"]
-[ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="6_toi61"]
+[ext_resource type="Texture2D" uid="uid://bpg6s2uipgtmm" path="res://ASSETS/Art/GUI/main_menu_blending_sand.png" id="5_uwx5q"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="7_0qco7"]
+[ext_resource type="PackedScene" uid="uid://ddfdiq1eujtcx" path="res://SCENES/GUI/QuotaCheck/quota_info_panel.tscn" id="8_toi61"]
 [ext_resource type="Texture2D" uid="uid://cyhd76hr4yeiy" path="res://ASSETS/Art/SHOP/Coin.png" id="9_glxtm"]
-[ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="9_ikw0v"]
-[ext_resource type="Material" uid="uid://b4ewnxlowpn1d" path="res://pass_particle.tres" id="10_glxtm"]
-
-[sub_resource type="Animation" id="Animation_ikw0v"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(2, 2)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(916, 503)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../MainMenuBackgoundOverlay:modulate")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_pxkcn"]
-resource_name = "fail"
-length = 1.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(2, 2), Vector2(-2, 2)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.5, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(916, 503), Vector2(1634, 503)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../MainMenuBackgoundOverlay:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(0.9959238, 0, 0.1692765, 1)]
-}
-tracks/3/type = "method"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("BugFailSound")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [0.0],
-"method": &"play"
-}]
-}
-
-[sub_resource type="Animation" id="Animation_glxtm"]
-resource_name = "pass"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, -0.17453292519943295, 0.0, 0.17453292519943295, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_pxkcn"]
-_data = {
-&"RESET": SubResource("Animation_ikw0v"),
-&"fail": SubResource("Animation_pxkcn"),
-&"pass": SubResource("Animation_glxtm")
-}
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1msou"]
 
@@ -151,6 +20,42 @@ outline_color = Color(0.321569, 0.172549, 0.0745098, 1)
 shadow_size = 32
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(8, 8)
+
+[sub_resource type="Animation" id="Animation_xer5g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SplashScreen/MainMenuBackgoundOverlay:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uwx5q"]
+resource_name = "fail"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SplashScreen/MainMenuBackgoundOverlay:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.4436839, 0.37509546, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u2cc5"]
+_data = {
+&"RESET": SubResource("Animation_xer5g"),
+&"fail": SubResource("Animation_uwx5q")
+}
 
 [node name="QuotaCheckScreen" type="PanelContainer" unique_id=2107446891]
 anchors_preset = 15
@@ -166,24 +71,49 @@ script = ExtResource("1_4aa6m")
 position = Vector2(1280, 0)
 scale = Vector2(-1, 1)
 
-[node name="OverlordAnimations" type="AnimationPlayer" parent="SplashScreen/BugOverlord1" parent_id_path=PackedInt32Array(987948715, 388369210) index="0" unique_id=1958366856]
-libraries/ = SubResource("AnimationLibrary_pxkcn")
+[node name="MainMenuSand" parent="SplashScreen" index="1" unique_id=559515230]
+position = Vector2(640, 446)
 
-[node name="BugFailSound" type="AudioStreamPlayer" parent="SplashScreen/BugOverlord1" parent_id_path=PackedInt32Array(987948715, 388369210) index="1" unique_id=1037060094]
-stream = ExtResource("4_pxkcn")
-volume_db = 5.0
-bus = &"SFX"
-
-[node name="MainMenuAmethyst" parent="SplashScreen" index="3" unique_id=1635407962]
+[node name="BugOverlord1" parent="SplashScreen" index="2" unique_id=388369210]
 visible = false
 
+[node name="MainMenuAmethyst" parent="SplashScreen" index="3" unique_id=1635407962]
+position = Vector2(1025, 667)
+scale = Vector2(1, 1)
+
 [node name="MainMenuBlendingSand" parent="SplashScreen" index="4" unique_id=2014287890]
+visible = false
 z_index = 4
-position = Vector2(282, 684)
+position = Vector2(106, 689)
 
 [node name="MainMenuBlendingSand2" parent="SplashScreen" index="5" unique_id=1550380399]
+visible = false
 z_index = 2
-position = Vector2(481, 683)
+position = Vector2(296, 690)
+scale = Vector2(-1, 1)
+
+[node name="MainMenuBlendingSand3" type="Sprite2D" parent="SplashScreen" unique_id=342282498]
+visible = false
+z_index = 2
+position = Vector2(470, 691)
+texture = ExtResource("5_uwx5q")
+
+[node name="MainMenuBlendingSand4" type="Sprite2D" parent="SplashScreen" unique_id=311742872]
+visible = false
+z_index = 2
+position = Vector2(610, 691)
+texture = ExtResource("5_uwx5q")
+
+[node name="PassParticles" type="CPUParticles2D" parent="." unique_id=569298009]
+position = Vector2(640, 0)
+emitting = false
+amount = 100
+texture = ExtResource("9_glxtm")
+lifetime = 4.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+gravity = Vector2(0, 500)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2092239943]
 custom_minimum_size = Vector2(400, 0)
@@ -193,93 +123,54 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_1msou")
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1689385044]
 layout_mode = 2
 
-[node name="Control2" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1453581404]
-custom_minimum_size = Vector2(0, 32)
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1333181626]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1416419111]
+[node name="Spacer" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1249981532]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1416419111]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -24)
 text = "Quota Check!"
 label_settings = SubResource("LabelSettings_0qco7")
 horizontal_alignment = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=669617350]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PauseButton" parent="PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=374039595 instance=ExtResource("7_0qco7")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 2
+
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=483160202]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=359770169]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1361465334]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Control2" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1108951786]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Control4" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=73139342]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Control5" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=264512502]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="RunInfo" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1126309375 instance=ExtResource("4_0qco7")]
-custom_minimum_size = Vector2(320, 400)
-layout_mode = 2
-size_flags_horizontal = 6
-
-[node name="Spacer" parent="PanelContainer/VBoxContainer/HBoxContainer/RunInfo/VBoxContainer" parent_id_path=PackedInt32Array(1126309375, 634661835) index="2" unique_id=1219021022]
-custom_minimum_size = Vector2(0, 16)
-size_flags_vertical = 1
-
-[node name="QuotaNumber" parent="PanelContainer/VBoxContainer/HBoxContainer/RunInfo/VBoxContainer/Quota" parent_id_path=PackedInt32Array(1126309375, 1067380109) index="1" unique_id=2067468411]
-is_silent = true
-
-[node name="Spacer2" parent="PanelContainer/VBoxContainer/HBoxContainer/RunInfo/VBoxContainer" parent_id_path=PackedInt32Array(1126309375, 634661835) index="5" unique_id=260567459]
-custom_minimum_size = Vector2(0, 16)
-size_flags_vertical = 1
-
-[node name="Vouchers" parent="PanelContainer/VBoxContainer/HBoxContainer/RunInfo/VBoxContainer" parent_id_path=PackedInt32Array(1126309375, 634661835) index="8" unique_id=40423095]
 visible = false
-
-[node name="Control3" type="VBoxContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1592156889]
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 32
-alignment = 1
 
-[node name="NextButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer/Control3" unique_id=1434330463]
-custom_minimum_size = Vector2(128, 0)
+[node name="QuotaSummary" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=359770169]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-text = "Next"
-script = ExtResource("6_toi61")
+size_flags_vertical = 3
 
-[node name="RestartButton" parent="PanelContainer/VBoxContainer/HBoxContainer/Control3" unique_id=1516624254 instance=ExtResource("9_ikw0v")]
-visible = false
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=1361465334]
+custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
-size_flags_vertical = 6
-text = "Restart"
 
-[node name="PauseButton" parent="PanelContainer/VBoxContainer/HBoxContainer/Control3" unique_id=374039595 instance=ExtResource("7_0qco7")]
+[node name="QuotaInfo" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=886838759 instance=ExtResource("8_toi61")]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 10
 
-[node name="PassParticles" type="GPUParticles2D" parent="." unique_id=1318256973]
-position = Vector2(640, 207)
-emitting = false
-amount = 100
-texture = ExtResource("9_glxtm")
-lifetime = 2.0
-one_shot = true
-process_material = ExtResource("10_glxtm")
+[node name="Control2" type="Control" parent="PanelContainer/VBoxContainer/QuotaSummary" unique_id=401362317]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/Control3/NextButton" to="." method="_on_next_button_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2084349224]
+libraries/ = SubResource("AnimationLibrary_u2cc5")
+
+[connection signal="next_pressed" from="PanelContainer/VBoxContainer/QuotaSummary/QuotaInfo" to="." method="_on_next_button_pressed"]
 
 [editable path="SplashScreen"]
-[editable path="PanelContainer/VBoxContainer/HBoxContainer/RunInfo"]

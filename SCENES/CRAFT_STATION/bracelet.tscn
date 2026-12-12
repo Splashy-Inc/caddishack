@@ -1,21 +1,11 @@
 [gd_scene format=4 uid="uid://8vogira8ngwj"]
 
 [ext_resource type="Script" uid="uid://browmvojpdalw" path="res://SCRIPTS/CRAFT_STATION/bracelet.gd" id="1_exnw4"]
-[ext_resource type="Script" uid="uid://bptnw12gam2kf" path="res://RESOURCES/bracelet_info.gd" id="2_1i8yt"]
 [ext_resource type="Script" uid="uid://cf1jruerb1t6o" path="res://RESOURCES/bead_info.gd" id="2_ojmal"]
 [ext_resource type="Script" uid="uid://bsvrqvguq7pyb" path="res://RESOURCES/bead_array_info.gd" id="3_vwui2"]
 [ext_resource type="Texture2D" uid="uid://bek8ouauk0882" path="res://ASSETS/Art/GUI/CaddiGUI_64X64.png" id="5_ahedr"]
 [ext_resource type="PackedScene" uid="uid://5xn7k3avxu3y" path="res://SCENES/CRAFT_STATION/bead_slot.tscn" id="6_ahedr"]
 [ext_resource type="AudioStream" uid="uid://b7owejwec084n" path="res://ASSETS/Audio/bead_plink_1.ogg" id="7_pfo2p"]
-
-[sub_resource type="Resource" id="Resource_dmabb"]
-resource_local_to_scene = true
-script = ExtResource("3_vwui2")
-
-[sub_resource type="Resource" id="Resource_1aj4p"]
-resource_local_to_scene = true
-script = ExtResource("2_1i8yt")
-bead_array_info = SubResource("Resource_dmabb")
 
 [sub_resource type="Resource" id="Resource_ahedr"]
 resource_local_to_scene = true
@@ -38,7 +28,6 @@ size = Vector2(1394, 102)
 
 [node name="Bracelet" type="Node2D" unique_id=1435362116 node_paths=PackedStringArray("bead_container", "bead_container_shape")]
 script = ExtResource("1_exnw4")
-info = SubResource("Resource_1aj4p")
 bead_array_info = SubResource("Resource_ahedr")
 bead_container = NodePath("Beads/Container")
 bead_container_shape = NodePath("Beads/CollisionShape2D")

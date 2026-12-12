@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c1iqo021o2tec"]
+
+[ext_resource type="Script" uid="uid://c2kjno8rdryvp" path="res://SCRIPTS/GUI/run_info_button.gd" id="1_4f5ho"]
+
+[node name="RunInfoButton" type="Button" unique_id=2058547974]
+text = "Run Info"
+script = ExtResource("1_4f5ho")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

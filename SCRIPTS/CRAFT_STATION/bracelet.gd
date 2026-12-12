@@ -5,11 +5,13 @@ class_name Bracelet
 signal animated_value_calculated(value: int, vouchers: int)
 
 @export var info : BraceletInfo
+
 @onready var scoring_sound: AudioStreamPlayer = $ScoringSound
 
 var travel_target_global_position : Vector2
 var travel_target_rotation : float
 var is_travelling := false
+@export var hide_scoring := false
 
 func _process(delta: float) -> void:
 	if is_travelling:
@@ -25,6 +27,10 @@ func _process(delta: float) -> void:
 
 func _container_ready():
 	bead_slots = get_bead_slots()
+	for slot in bead_slots:
+		slot.toggle_scoring_visibility(hide_scoring)
+		if info == null:
+			info = BraceletInfo.new()
 	set_beads(info.get_bead_array_info())
 
 func position_bead(bead: Bead):
@@ -37,18 +43,18 @@ func get_open_slot_count():
 			num_open_slots += 1
 	return num_open_slots
 
-func calculate_value() -> int:
-	return info.calculate_value()
+func calculate_value(customer: CustomerInfo = null) -> int:
+	return info.calculate_value(customer)
 
-func calculate_vouchers() -> int:
-	return info.calculate_vouchers()
+func calculate_vouchers(customer: CustomerInfo = null) -> int:
+	return info.calculate_vouchers(customer)
 
-func calculate_value_animated():
+func calculate_value_animated(customer_display: CustomerDisplay = null):
 	for slot in bead_slots:
-		await slot.calculate_value_animated(info.get_bead_array_info(), scoring_sound)
+		await slot.calculate_value_animated(info.get_bead_array_info(), customer_display, scoring_sound)
 		scoring_sound.pitch_scale += .025
 	scoring_sound.pitch_scale = .5
-	animated_value_calculated.emit(info.calculate_value(), info.calculate_vouchers())
+	animated_value_calculated.emit(info.calculate_value(customer_display.customer_info), info.calculate_vouchers(customer_display.customer_info))
 
 func is_complete() -> bool:
 	return get_beads().size() >= bead_slots.size()

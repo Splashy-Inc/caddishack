@@ -5,16 +5,20 @@ class_name ShopStation
 @export var info : ShopInfo
 @export var terrariums : Array[Terrarium]
 @export var terrarium_buttons : Array[Button]
-@onready var next_button: Button = $PanelContainer/HBoxContainer/UISection/NextButton
+@onready var next_button: Button = $PanelContainer/HBoxContainer/VBoxContainer/NextButton
 @export var terrarium_zoom_point: ZoomPoint
 @onready var terrarium_select: PanelContainer = $TerrariumSelect
 @onready var terrarium_select_button: SelectButton = $TerrariumSelect/HBoxContainer/SelectButton
 @export var item_slots : Array[PanelContainer]
 @onready var reroll_button: UIButton = $PanelContainer/HBoxContainer/ItemSection/LowerSection/RerollButton
-@onready var terrariums_animation_tree: AnimationTree = $PanelContainer/HBoxContainer/TerrariumPanel/Terrariums/AnimationTree
+@onready var terrariums_animation_tree: AnimationTree = $PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/AnimationTree
+@onready var voucher_number: NumberLabel = $PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer/VoucherNumber
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	RunEvents.vouchers_updated.connect(set_vouchers)
+	set_vouchers(RunEvents.get_vouchers(), true, 0.0)
+	
 	if is_instance_valid(info):
 		load_from_info(info)
 	else:
@@ -176,3 +180,6 @@ func _on_deck_pressed() -> void:
 	var deck_screen_info := DeckScreenInfo.new()
 	deck_screen_info.shop_info = info
 	ScreenEvents.request_screen(ScreenEvents.Screen.DECK, deck_screen_info)
+
+func set_vouchers(current_vouchers: int, silent: bool = false, time : float = 2.0):
+	voucher_number.set_number(current_vouchers, time, silent)

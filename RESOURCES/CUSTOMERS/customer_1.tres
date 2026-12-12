@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://bs141hf4npn7k"]
+
+[ext_resource type="Script" uid="uid://dv7obe1357845" path="res://RESOURCES/material_info.gd" id="2_gwefc"]
+[ext_resource type="Script" uid="uid://cm33vxylxpkwp" path="res://RESOURCES/special_material_info.gd" id="2_va1d2"]
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="3_8akg0"]
+[ext_resource type="SpriteFrames" uid="uid://ply28c6pfnn7" path="res://RESOURCES/CUSTOMERS/customer_1_sprite_frames.tres" id="4_8akg0"]
+
+[sub_resource type="Resource" id="Resource_vlhjw"]
+script = ExtResource("2_va1d2")
+type = 1
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[resource]
+script = ExtResource("3_8akg0")
+name = "Thursday"
+sprite_frames = ExtResource("4_8akg0")
+special_material = 1
+materials = Array[ExtResource("2_gwefc")]([SubResource("Resource_vlhjw")])
+effect = Dictionary[int, int]({
+0: 0,
+1: 2,
+2: 0
+})
+metadata/_custom_type_script = "uid://cq1koymfkeadf"

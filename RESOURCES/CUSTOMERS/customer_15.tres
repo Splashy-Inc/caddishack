@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://3osvy2wcrwwb"]
+
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="1_4bu6n"]
+[ext_resource type="SpriteFrames" uid="uid://cpg24qnne8wg8" path="res://RESOURCES/CUSTOMERS/customer_15_sprite_frames.tres" id="2_4bu6n"]
+
+[resource]
+script = ExtResource("1_4bu6n")
+name = "Mia"
+sprite_frames = ExtResource("2_4bu6n")
+special_material = 3
+effect = Dictionary[int, int]({
+0: 0,
+1: 2,
+2: 0
+})
+metadata/_custom_type_script = "uid://cq1koymfkeadf"

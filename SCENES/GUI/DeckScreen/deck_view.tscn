@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ccsussvi8nfbw"]
+
+[ext_resource type="Script" uid="uid://dltsrgq306fue" path="res://SCRIPTS/GUI/DeckScreen/deck_view.gd" id="1_1f68c"]
+[ext_resource type="PackedScene" uid="uid://beio7qla2ty4p" path="res://SCENES/GUI/DeckScreen/card_slot.tscn" id="2_02rx1"]
+[ext_resource type="PackedScene" uid="uid://cue2ptvqn6f3r" path="res://SCENES/LARVAE/larva_card.tscn" id="3_1heqn"]
+
+[node name="DeckView" type="ScrollContainer" unique_id=1220785040 groups=["card_container"]]
+offset_right = 622.0
+offset_bottom = 597.0
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/scrollbar_h_separation = 8
+horizontal_scroll_mode = 0
+scroll_hint_mode = 1
+script = ExtResource("1_1f68c")
+card_slot_scene = ExtResource("2_02rx1")
+larva_card_scene = ExtResource("3_1heqn")
+
+[node name="DeckGrid" type="GridContainer" parent="." unique_id=88257469]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="CardSlot" parent="DeckGrid" unique_id=2021833502 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot2" parent="DeckGrid" unique_id=1031295512 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot3" parent="DeckGrid" unique_id=1649606705 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot4" parent="DeckGrid" unique_id=1220217725 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot5" parent="DeckGrid" unique_id=1023358135 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot6" parent="DeckGrid" unique_id=1589034016 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot7" parent="DeckGrid" unique_id=871671394 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot8" parent="DeckGrid" unique_id=1997782119 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot9" parent="DeckGrid" unique_id=1670881710 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot10" parent="DeckGrid" unique_id=616371766 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot11" parent="DeckGrid" unique_id=1195308558 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot12" parent="DeckGrid" unique_id=126763902 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot13" parent="DeckGrid" unique_id=1241066309 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot14" parent="DeckGrid" unique_id=1442207711 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot15" parent="DeckGrid" unique_id=303551096 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot16" parent="DeckGrid" unique_id=507160912 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot17" parent="DeckGrid" unique_id=1765467769 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot18" parent="DeckGrid" unique_id=275803488 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot19" parent="DeckGrid" unique_id=1397117508 instance=ExtResource("2_02rx1")]
+layout_mode = 2
+
+[node name="CardSlot20" parent="DeckGrid" unique_id=1104404556 instance=ExtResource("2_02rx1")]
+layout_mode = 2

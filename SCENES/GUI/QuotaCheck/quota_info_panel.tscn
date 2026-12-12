@@ -1,0 +1,276 @@
+[gd_scene format=3 uid="uid://ddfdiq1eujtcx"]
+
+[ext_resource type="Script" uid="uid://b8wwgdgoxf4sf" path="res://SCRIPTS/GUI/QuotaCheck/quota_info_panel.gd" id="1_10qna"]
+[ext_resource type="PackedScene" uid="uid://ropx1bfxcwq1" path="res://SCENES/GUI/customer_display.tscn" id="1_g62g0"]
+[ext_resource type="PackedScene" uid="uid://8vogira8ngwj" path="res://SCENES/CRAFT_STATION/bracelet.tscn" id="2_v12r4"]
+[ext_resource type="Script" uid="uid://cf1jruerb1t6o" path="res://RESOURCES/bead_info.gd" id="3_ap0e5"]
+[ext_resource type="Script" uid="uid://bsvrqvguq7pyb" path="res://RESOURCES/bead_array_info.gd" id="4_wwhc6"]
+[ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="5_n320g"]
+[ext_resource type="LabelSettings" uid="uid://dpdm2gqwudm4w" path="res://ASSETS/Font/gui_value_sublabel.tres" id="6_8aree"]
+[ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="8_xjo5h"]
+[ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="9_bqa8j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ln3bg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmx7e"]
+
+[sub_resource type="Resource" id="Resource_10qna"]
+resource_local_to_scene = true
+script = ExtResource("4_wwhc6")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_0wtjg"]
+resource_local_to_scene = true
+script = ExtResource("4_wwhc6")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Resource" id="Resource_tfgd8"]
+resource_local_to_scene = true
+script = ExtResource("4_wwhc6")
+metadata/_custom_type_script = "uid://bsvrqvguq7pyb"
+
+[sub_resource type="Animation" id="Animation_igc6c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_u2cc5"]
+resource_name = "enabled"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev1i0"]
+_data = {
+&"RESET": SubResource("Animation_igc6c"),
+&"enabled": SubResource("Animation_u2cc5")
+}
+
+[node name="QuotaInfo" type="PanelContainer" unique_id=886838759 node_paths=PackedStringArray("customer_displays", "bracelets", "scores_labels")]
+offset_right = 1052.0
+offset_bottom = 508.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ln3bg")
+script = ExtResource("1_10qna")
+customer_displays = [NodePath("VBoxContainer/CustomerRow1/CustomerInfo"), NodePath("VBoxContainer/CustomerRow2/CustomerInfo"), NodePath("VBoxContainer/CustomerRow3/CustomerInfo")]
+bracelets = [NodePath("VBoxContainer/CustomerRow1/PanelContainer/Control/Bracelet"), NodePath("VBoxContainer/CustomerRow2/PanelContainer/Control/Bracelet"), NodePath("VBoxContainer/CustomerRow3/PanelContainer/Control/Bracelet")]
+scores_labels = [NodePath("VBoxContainer/CustomerRow1/NumberLabel"), NodePath("VBoxContainer/CustomerRow2/NumberLabel"), NodePath("VBoxContainer/CustomerRow3/NumberLabel")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=875070550]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="CustomerRow1" type="HBoxContainer" parent="VBoxContainer" unique_id=1282568868]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="CustomerInfo" parent="VBoxContainer/CustomerRow1" unique_id=2068681764 instance=ExtResource("1_g62g0")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/CustomerRow1" unique_id=573635678]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Control" type="Control" parent="VBoxContainer/CustomerRow1/PanelContainer" unique_id=1082965612]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="Bracelet" parent="VBoxContainer/CustomerRow1/PanelContainer/Control" unique_id=1435362116 instance=ExtResource("2_v12r4")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_10qna")
+
+[node name="NumberLabel" parent="VBoxContainer/CustomerRow1" unique_id=2067468411 instance=ExtResource("5_n320g")]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100000"
+label_settings = ExtResource("6_8aree")
+horizontal_alignment = 2
+is_silent = true
+
+[node name="CustomerRow2" type="HBoxContainer" parent="VBoxContainer" unique_id=1627315693]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="CustomerInfo" parent="VBoxContainer/CustomerRow2" unique_id=361399765 instance=ExtResource("1_g62g0")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/CustomerRow2" unique_id=863817487]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Control" type="Control" parent="VBoxContainer/CustomerRow2/PanelContainer" unique_id=694001003]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="Bracelet" parent="VBoxContainer/CustomerRow2/PanelContainer/Control" unique_id=1321138640 instance=ExtResource("2_v12r4")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_0wtjg")
+
+[node name="NumberLabel" parent="VBoxContainer/CustomerRow2" unique_id=766027293 instance=ExtResource("5_n320g")]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100000"
+label_settings = ExtResource("6_8aree")
+horizontal_alignment = 2
+is_silent = true
+
+[node name="CustomerRow3" type="HBoxContainer" parent="VBoxContainer" unique_id=18397614]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="CustomerInfo" parent="VBoxContainer/CustomerRow3" unique_id=2092045985 instance=ExtResource("1_g62g0")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/CustomerRow3" unique_id=132389325]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
+
+[node name="Control" type="Control" parent="VBoxContainer/CustomerRow3/PanelContainer" unique_id=138566839]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="Bracelet" parent="VBoxContainer/CustomerRow3/PanelContainer/Control" unique_id=2100287759 instance=ExtResource("2_v12r4")]
+hide_scoring = true
+bead_array_info = SubResource("Resource_tfgd8")
+
+[node name="NumberLabel" parent="VBoxContainer/CustomerRow3" unique_id=67071988 instance=ExtResource("5_n320g")]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100000"
+label_settings = ExtResource("6_8aree")
+horizontal_alignment = 2
+is_silent = true
+
+[node name="BottomRow" type="HBoxContainer" parent="VBoxContainer" unique_id=110335950]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Spacer" type="Control" parent="VBoxContainer/BottomRow" unique_id=484004709]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextButton" type="Button" parent="VBoxContainer/BottomRow" unique_id=1520880951]
+custom_minimum_size = Vector2(176, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 80
+text = "Next"
+script = ExtResource("8_xjo5h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/BottomRow/NextButton" unique_id=1577627592]
+libraries/ = SubResource("AnimationLibrary_ev1i0")
+autoplay = &"enabled"
+
+[node name="RestartButton" parent="VBoxContainer/BottomRow" unique_id=1516624254 instance=ExtResource("9_bqa8j")]
+visible = false
+custom_minimum_size = Vector2(251, 20)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 80
+text = "Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/BottomRow/RestartButton" unique_id=2013243055]
+libraries/ = SubResource("AnimationLibrary_ev1i0")
+autoplay = &"enabled"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/BottomRow" unique_id=806503869]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomRow/PanelContainer" unique_id=364219031]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=1568373279]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=2075526029]
+layout_mode = 2
+text = "Quota"
+
+[node name="QuotaNumber" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1650576993 instance=ExtResource("5_n320g")]
+layout_mode = 2
+text = "00000"
+horizontal_alignment = 0
+is_silent = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer" unique_id=486971160]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1656930699]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Total"
+label_settings = ExtResource("6_8aree")
+
+[node name="TotalScore" parent="VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1489966179 instance=ExtResource("5_n320g")]
+layout_mode = 2
+text = "0000000"
+label_settings = ExtResource("6_8aree")
+horizontal_alignment = 2
+
+[connection signal="pressed" from="VBoxContainer/BottomRow/NextButton" to="." method="_on_next_button_pressed"]

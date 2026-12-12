@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CustomerInfo" format=3 uid="uid://do45p4kwcs13k"]
+
+[ext_resource type="Script" uid="uid://cq1koymfkeadf" path="res://RESOURCES/CUSTOMERS/customer_info.gd" id="3_qs8l7"]
+[ext_resource type="SpriteFrames" uid="uid://nu7lvcfc2mcn" path="res://RESOURCES/CUSTOMERS/placeholder_customer_sprite_frames.tres" id="4_k78t0"]
+
+[resource]
+script = ExtResource("3_qs8l7")
+name = "Holden"
+sprite_frames = ExtResource("4_k78t0")
+metadata/_custom_type_script = "uid://cq1koymfkeadf"

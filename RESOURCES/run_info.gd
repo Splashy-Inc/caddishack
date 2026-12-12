@@ -2,9 +2,6 @@ extends Resource
 
 class_name RunInfo
 
-@export var cur_round := 0
-@export var max_rounds := 3
-@export var cur_quota := 100
 @export var score := 0
 @export var vouchers := 0
 @export var deck : DeckInfo
@@ -41,8 +38,7 @@ class_name RunInfo
 										preload("uid://dfog0206isydh"), 
 										preload("uid://b1jk7j6nefy7u"), 
 										preload("uid://b5ys4k572bhad"), 
-										preload("uid://cymlsq4gi3s1c"),
-										] as Array[ShopAbilityInfo]
+										preload("uid://cymlsq4gi3s1c"),] as Array[ShopAbilityInfo]
 @export var unlocked_abilities := [preload("uid://bh14q3x27s0si"),
 									preload("uid://dcynpenj2s130"),
 									preload("uid://8cdcook8lkoo"),
@@ -75,6 +71,82 @@ class_name RunInfo
 									preload("uid://dm7x4flieu6r6"), 
 									preload("uid://delk3mfckbdh5"), 
 									preload("uid://d3k2847karyb5"), 
-									preload("uid://cicaa6td8pnq"),
-]
-@export var wombo_combo_base := preload("uid://2nv6ye62w0df")
+									preload("uid://cicaa6td8pnq"),] as Array[AbilityInfo]
+@export var wombo_combo_base := preload("uid://2nv6ye62w0df") as WomboComboBaseAbilityInfo
+@export var unlocked_customers := [preload("uid://bs141hf4npn7k"),
+									preload("uid://wiyxns6722ku"),
+									preload("uid://dxion03rhi3bp"), 
+									preload("uid://dm7mupwaal2xt"), 
+									preload("uid://d27of2se835m0"), 
+									preload("uid://dhhvdkm0g4j3"),
+									preload("uid://ddbrqoydushvl"), 
+									preload("uid://dsamphaolk2ur"), 
+									preload("uid://dcg14pv3ii5uj"), 
+									preload("uid://dv7rkf4r74yqs"), 
+									preload("uid://ys1t0ehi5crp"), 
+									preload("uid://dyv4xq1sg5t5u"),
+									preload("uid://bmtgj3prs6i6p"), 
+									preload("uid://cnvwfutydpowa"), 
+									preload("uid://3osvy2wcrwwb"), 
+									preload("uid://y86l01exxd56")] as Array[CustomerInfo]
+@export var quotas := [QuotaInfo.new()]
+## Max number of quotas that can be played. 0 or lower is infinite play.
+@export var max_quotas := 0
+
+func get_current_round_number() -> int:
+	if quotas.is_empty():
+		return 0
+	return quotas.back().get_current_round_number()
+
+func get_current_round_info() -> RoundInfo:
+	if quotas.is_empty():
+		return null
+	return quotas.back().get_current_round_info()
+
+func get_current_quota_number() -> int:
+	if quotas.is_empty():
+		return 0
+	return quotas.back().quota
+
+func get_current_quota_info() -> QuotaInfo:
+	if quotas.is_empty():
+		return null
+	return quotas.back()
+
+func get_current_quota_score() -> int:
+	var score = 0
+	for round in get_current_quota_info().rounds:
+		if round.bracelet != null:
+			score += round.bracelet.calculate_value(round.customer)
+	return score
+
+func set_new_quota(new_quota: QuotaInfo) -> bool:
+	if max_quotas <= 0 or quotas.size() < max_quotas:
+		quotas.append(new_quota)
+		return true
+	return false
+
+func get_current_max_rounds() -> int:
+	if quotas.is_empty():
+		return 0
+	return quotas.back().max_rounds
+
+func get_current_customer() -> CustomerInfo:
+	if get_current_round_info():
+		return get_current_round_info().customer
+	return null
+
+func get_best_round() -> RoundInfo:
+	var best_round := RoundInfo.new()
+	for quota in quotas:
+		for round in quota.rounds:
+			if round.bracelet != null:
+				if best_round.bracelet == null or best_round.bracelet.calculate_value(best_round.customer) < round.bracelet.calculate_value(round.customer):
+					best_round = round
+	return best_round
+
+func get_abilities_count() -> int:
+	var num_abilities = 0
+	for larva in deck.larvae:
+		num_abilities += larva.abilities.size()
+	return num_abilities

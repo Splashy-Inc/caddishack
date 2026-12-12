@@ -6,62 +6,48 @@
 [ext_resource type="PackedScene" uid="uid://c3sldi7g5fcg6" path="res://SCENES/GUI/pause_menu.tscn" id="6_k66bl"]
 [ext_resource type="PackedScene" uid="uid://v65h1k4msxhb" path="res://SCENES/GUI/win_screen.tscn" id="6_s7jfo"]
 [ext_resource type="PackedScene" uid="uid://temjlvcxcb3r" path="res://SCENES/GUI/loss_screen.tscn" id="7_8h0it"]
+[ext_resource type="PackedScene" uid="uid://o4fmqp7jh3el" path="res://SCENES/GUI/RunInfoScreen/run_info_screen.tscn" id="7_u0llk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmx7e"]
 
 [node name="HUD" type="CanvasLayer" unique_id=2145933357]
 layer = 2
 script = ExtResource("1_w38b1")
 
-[node name="MenuScreens" type="Control" parent="." unique_id=1627526831]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="MenuScreens" type="PanelContainer" parent="." unique_id=46441247]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 focus_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rmx7e")
 
 [node name="MenuBackGround" type="ColorRect" parent="MenuScreens" unique_id=1278701508]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+layout_mode = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 0.662745)
 
 [node name="MainMenu" parent="MenuScreens" unique_id=786029975 instance=ExtResource("4_f58rm")]
-layout_mode = 1
-offset_right = 640.0
-offset_bottom = 360.0
+layout_mode = 2
 
 [node name="ControlsScreen" parent="MenuScreens" unique_id=1678435254 instance=ExtResource("4_sgjn6")]
 visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 1280.0
-offset_bottom = 720.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 2
 
 [node name="WinScreen" parent="MenuScreens" unique_id=2007799528 instance=ExtResource("6_s7jfo")]
 visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 2
 
 [node name="LossScreen" parent="MenuScreens" unique_id=1291039899 instance=ExtResource("7_8h0it")]
 visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 640.0
-offset_bottom = 360.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 2
 
 [node name="PauseMenu" parent="MenuScreens" unique_id=226899817 instance=ExtResource("6_k66bl")]
 visible = false
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 360.0
+layout_mode = 2
+
+[node name="RunInfoScreen" parent="MenuScreens" unique_id=1723208829 instance=ExtResource("7_u0llk")]
+visible = false
+layout_mode = 2

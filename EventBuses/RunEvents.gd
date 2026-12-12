@@ -32,60 +32,62 @@ func _process(delta: float) -> void:
 	pass
 
 func get_max_rounds() -> int:
-	return run_info.max_rounds
-
-func set_round(new_current_round: int, new_max_rounds: int = get_max_rounds()):
-	run_info.cur_round = new_current_round
-	run_info.max_rounds = new_max_rounds
-	round_updated.emit(run_info.cur_round, run_info.max_rounds)
+	return run_info.get_current_max_rounds()
 
 func get_round() -> int:
-	return run_info.cur_round
+	return run_info.get_current_round_number()
 
 func increment_round() -> bool:
-	if run_info.cur_round < run_info.max_rounds:
-		set_round(run_info.cur_round + 1, run_info.max_rounds)
+	if run_info.get_current_quota_info().increment_round():
 		return true
 	else:
 		round_max_reached.emit()
 		return false
 
-func set_quota(new_quota: int, silent: bool = false):
-	run_info.cur_quota = new_quota
-	quota_updated.emit(run_info.cur_quota, silent)
+func set_quota(new_quota_info: QuotaInfo, silent: bool = true):
+	run_info.get_current_quota_info().load_from_info(new_quota_info)
+	quota_updated.emit(run_info.get_current_quota_number(), silent)
+	round_updated.emit(run_info.get_current_round_number(), run_info.get_current_max_rounds())
 
 func get_quota() -> int:
-	return run_info.cur_quota
+	return run_info.get_current_quota_number()
 
-func change_quota(change: int, silent: bool = false):
-	set_quota(run_info.cur_quota + change, silent)
+func set_new_quota(new_quota: QuotaInfo, silent: bool = true):
+	if run_info.set_new_quota(new_quota):
+		increment_round()
+		quota_updated.emit(run_info.get_current_quota_number(), silent)
+		return true
+	return false
 
-func set_score(new_score: int, silent: bool = false):
+func set_score(new_score: int, silent: bool = true):
 	run_info.score = new_score
 	score_updated.emit(run_info.score, silent)
 
 func get_score() -> int:
 	return run_info.score
 
-func change_score(change: int, silent: bool = false):
+func change_score(change: int, silent: bool = true):
 	set_score(run_info.score + change, silent)
 
-func set_vouchers(new_vouchers: int, silent: bool = false):
+func set_vouchers(new_vouchers: int, silent: bool = true):
 	run_info.vouchers = new_vouchers
 	vouchers_updated.emit(run_info.vouchers, silent)
 
 func get_vouchers() -> int:
 	return run_info.vouchers
 
-func change_vouchers(change: int, silent: bool = false):
+func change_vouchers(change: int, silent: bool = true):
 	set_vouchers(run_info.vouchers + change, silent)
 
 func reset_run():
 	load_run_info(new_run_info.duplicate(true))
+	if run_info.get_current_round_number() <= 0:
+		RunEvents.increment_round()
+		run_info.get_current_round_info().customer = run_info.unlocked_customers.pick_random()
 
 func load_run_info(loaded_run_info: RunInfo):
-	set_round(loaded_run_info.cur_round, loaded_run_info.max_rounds)
-	set_quota(loaded_run_info.cur_quota, true)
+	run_info = loaded_run_info.duplicate(true)
+	set_quota(loaded_run_info.get_current_quota_info(), true)
 	set_score(loaded_run_info.score, true)
 	set_vouchers(loaded_run_info.vouchers, true)
 	set_deck_info(loaded_run_info.deck)
@@ -117,7 +119,7 @@ func is_final_round() -> bool:
 	return get_round() >= get_max_rounds()
 
 func check_quota() -> bool:
-	if get_score() < get_quota():
+	if run_info.get_current_quota_score() < run_info.get_current_quota_number():
 		quota_failed.emit(run_info.duplicate(true))
 		return false
 	else:

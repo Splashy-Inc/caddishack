@@ -7,6 +7,7 @@
 [ext_resource type="LabelSettings" uid="uid://c6jawqp8323jt" path="res://ASSETS/Font/gui_mult_sublabel.tres" id="5_271bc"]
 [ext_resource type="LabelSettings" uid="uid://dpdm2gqwudm4w" path="res://ASSETS/Font/gui_value_sublabel.tres" id="6_271bc"]
 [ext_resource type="LabelSettings" uid="uid://tly00ucli80b" path="res://ASSETS/Font/gui_sublabel.tres" id="7_e165q"]
+[ext_resource type="PackedScene" uid="uid://cxwi6x08rgjhh" path="res://SCENES/GUI/number_label.tscn" id="7_ixbk6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_goyfq"]
 atlas = ExtResource("1_125mw")
@@ -101,15 +102,10 @@ text = "Value"
 label_settings = ExtResource("6_271bc")
 horizontal_alignment = 1
 
-[node name="ValueNumber" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1820600488]
+[node name="ValueNumber" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2067468411 instance=ExtResource("7_ixbk6")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 48
 text = "0"
 label_settings = ExtResource("6_271bc")
-horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=855299465]
 custom_minimum_size = Vector2(0, 32)
