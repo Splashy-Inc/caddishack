@@ -92,6 +92,18 @@ class_name RunInfo
 @export var quotas := [QuotaInfo.new()]
 ## Max number of quotas that can be played. 0 or lower is infinite play.
 @export var max_quotas := 0
+@export var sand_weights : Dictionary[SandMaterialInfo.SandColor, int] = {
+	SandMaterialInfo.SandColor.CYAN: 50,
+	SandMaterialInfo.SandColor.MAGENTA: 50,
+	SandMaterialInfo.SandColor.YELLOW: 50,
+}
+@export var charm_weights : Dictionary[SpecialMaterialInfo.SpecialType, int] = {
+	SpecialMaterialInfo.SpecialType.PEARL: 50,
+	SpecialMaterialInfo.SpecialType.SHELL: 50,
+	SpecialMaterialInfo.SpecialType.JIMMIE: 50,
+	SpecialMaterialInfo.SpecialType.HEART: 30,
+	SpecialMaterialInfo.SpecialType.SPADE: 30,
+}
 
 func get_current_round_number() -> int:
 	if quotas.is_empty():

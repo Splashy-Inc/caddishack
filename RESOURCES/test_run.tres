@@ -125,3 +125,8 @@ vouchers = 1000
 deck = ExtResource("1_oirf4")
 quotas = Array[ExtResource("36_hb3b5")]([SubResource("Resource_jtchj")])
 max_quotas = 7
+sand_weights = Dictionary[int, int]({
+1: 100,
+2: 0,
+3: 0
+})

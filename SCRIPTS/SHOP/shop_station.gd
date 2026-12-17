@@ -5,14 +5,14 @@ class_name ShopStation
 @export var info : ShopInfo
 @export var terrariums : Array[Terrarium]
 @export var terrarium_buttons : Array[Button]
-@onready var next_button: Button = $PanelContainer/HBoxContainer/VBoxContainer/NextButton
+@onready var next_button: UIButton = $PanelContainer/HBoxContainer/ShopSection/Bottom/NextButton
 @export var terrarium_zoom_point: ZoomPoint
 @onready var terrarium_select: PanelContainer = $TerrariumSelect
-@onready var terrarium_select_button: SelectButton = $TerrariumSelect/HBoxContainer/SelectButton
+#@onready var terrarium_select_button: SelectButton = $TerrariumSelect/HBoxContainer/SelectButton
 @export var item_slots : Array[PanelContainer]
-@onready var reroll_button: UIButton = $PanelContainer/HBoxContainer/ItemSection/LowerSection/RerollButton
-@onready var terrariums_animation_tree: AnimationTree = $PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/AnimationTree
-@onready var voucher_number: NumberLabel = $PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer/VoucherNumber
+@onready var reroll_button: VoucherButton = $PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton
+#@onready var terrariums_animation_tree: AnimationTree = $PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/AnimationTree
+@onready var voucher_number: NumberLabel = $PanelContainer/HBoxContainer/ShopSection/Bottom/VoucherPanel/HBoxContainer/VoucherNumber
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -129,35 +129,22 @@ func _on_reroll_button_pressed() -> void:
 func _on_terrarium_button_pressed(source_button: Button) -> void:
 	for button in terrarium_buttons:
 		var terrarium = terrariums[terrarium_buttons.find(button)]
-		if button != source_button:
-			terrarium.toggle_travel(true)
-			terrarium_zoom_point.dezoom_node(terrarium)
-		else:
-			if button.toggle_mode == true:
-				button.button_pressed = false
-				button.toggle_mode = false
-				next_button.disabled = true
-			else:
-				button.button_pressed = true
-				terrarium_select.show()
-				terrarium.toggle_travel(false)
-				terrarium_zoom_point.zoom_node(terrarium)
-				terrarium_select_button.set_select_target(terrarium)
-				terrariums_animation_tree.set("parameters/conditions/reset", true)
-
-func _on_terrarium_select_button_pressed() -> void:
-	terrarium_select.hide()
-	next_button.disabled = false
-	for button in terrarium_buttons:
-		var terrarium = terrariums[terrarium_buttons.find(button)]
-		terrarium.toggle_travel(true)
-		terrarium_zoom_point.dezoom_node(terrarium)
-		if terrarium != terrarium_select_button.get_select_target():
-			button.button_pressed = false
-			button.toggle_mode = false
-		else:
-			button.toggle_mode = true
-			button.button_pressed = true
+		#if button != source_button:
+			#terrarium.toggle_travel(true)
+			#terrarium_zoom_point.dezoom_node(terrarium)
+		#else:
+		if button == source_button:
+			#if button.toggle_mode == true:
+				#button.button_pressed = false
+				#button.toggle_mode = false
+				#next_button.disabled = true
+			#else:
+				#button.button_pressed = true
+			terrarium_select.show()
+			terrarium.toggle_travel(false)
+			terrarium_zoom_point.zoom_node(terrarium)
+				#terrarium_select_button.set_select_target(terrarium)
+				#terrariums_animation_tree.set("parameters/conditions/reset", true)
 
 func _on_terrarium_back_button_pressed() -> void:
 	terrarium_select.hide()
@@ -175,11 +162,6 @@ func _on_item_chosen(item : ShopItem):
 		ScreenEvents.request_screen(ScreenEvents.Screen.DECK, deck_screen_info)
 	else:
 		ShopEvents.purchase_item(item.info)
-
-func _on_deck_pressed() -> void:
-	var deck_screen_info := DeckScreenInfo.new()
-	deck_screen_info.shop_info = info
-	ScreenEvents.request_screen(ScreenEvents.Screen.DECK, deck_screen_info)
 
 func set_vouchers(current_vouchers: int, silent: bool = false, time : float = 2.0):
 	voucher_number.set_number(current_vouchers, time, silent)

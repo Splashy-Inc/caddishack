@@ -22,6 +22,9 @@ const MAX_NUM_MATERIALS := 20
 @export var materials : Array[MaterialInfo]
 
 func randomize_materials(num_sand : int = base_min_sand, num_charm : int = base_min_charm) -> Array[MaterialInfo]:
+	if RunEvents.run_info != null:
+		sand_weights = RunEvents.run_info.sand_weights
+		charm_weights = RunEvents.run_info.charm_weights
 	var rng := RandomNumberGenerator.new()
 	var new_materials : Array[MaterialInfo]
 	num_sand += randi_range(0, MAX_NUM_MATERIALS - num_sand - num_charm)
