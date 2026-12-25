@@ -3,8 +3,6 @@ extends PanelContainer
 class_name QuotaCheck
 
 @onready var title: Label = $PanelContainer/VBoxContainer/HBoxContainer2/Title
-@onready var next_button: UIButton = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/NextButton
-@onready var restart_button: UIButton = $PanelContainer/VBoxContainer/QuotaSummary/PanelContainer/VBoxContainer/BottomRow/RestartButton
 @onready var pass_particles: CPUParticles2D = $PassParticles
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var quota_info: QuotaInfoPanel = $PanelContainer/VBoxContainer/QuotaSummary/QuotaInfo
