@@ -13,6 +13,6 @@ func _on_vouchers_updated(new_vouchers: int, silent: bool = true):
 
 func spend_vouchers() -> bool:
 	if cost <= RunEvents.get_vouchers():
-		RunEvents.change_vouchers(-cost)
+		RunEvents.change_vouchers(-cost, false)
 		return true
 	return false
