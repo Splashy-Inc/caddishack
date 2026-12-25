@@ -17,6 +17,7 @@ class_name ShopStation
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	RunEvents.vouchers_updated.connect(set_vouchers)
+	RunEvents.material_weight_updated.connect(_on_material_weights_updated)
 	set_vouchers(RunEvents.get_vouchers(), true, 0.0)
 	
 	if is_instance_valid(info):
@@ -100,9 +101,7 @@ func sync_info():
 			info.selected_terrarium = terrarium_buttons.find(button)
 
 func _on_next_button_pressed() -> void:
-	for button in terrarium_buttons:
-		if button.button_pressed:
-			RunEvents.set_current_terrarium_info(terrariums[terrarium_buttons.find(button)].info)
+	RunEvents.set_current_terrarium_info(terrariums.front().info)
 	ScreenEvents.request_screen(ScreenEvents.Screen.TERRARIUM)
 
 func randomize_terrariums():
@@ -165,3 +164,6 @@ func _on_item_chosen(item : ShopItem):
 
 func set_vouchers(current_vouchers: int, silent: bool = false, time : float = 2.0):
 	voucher_number.set_number(current_vouchers, time, silent)
+
+func _on_material_weights_updated(material_info: MaterialInfo, new_weight: int):
+	randomize_terrariums()

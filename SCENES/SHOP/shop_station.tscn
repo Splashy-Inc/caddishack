@@ -29,7 +29,7 @@
 [ext_resource type="Resource" uid="uid://cr1v4818qsbg4" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/speedy_larva_shop_ability.tres" id="18_yqt8j"]
 [ext_resource type="PackedScene" uid="uid://bc6xbb4kxxw6q" path="res://SCENES/zoom_point.tscn" id="20_jvskc"]
 [ext_resource type="Script" uid="uid://bejgf2gtk182" path="res://SCRIPTS/SHOP/material_row.gd" id="23_2fqp4"]
-[ext_resource type="PackedScene" uid="uid://cw6q1etgw4bow" path="res://SCENES/SHOP/voucher_button.tscn" id="23_td8h1"]
+[ext_resource type="PackedScene" uid="uid://cw6q1etgw4bow" path="res://SCENES/SHOP/material_rarity_button.tscn" id="23_td8h1"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="23_xn1ka"]
 [ext_resource type="Script" uid="uid://c5lgelir0meoy" path="res://SCENES/SHOP/reroll_button.gd" id="24_imspv"]
 [ext_resource type="Texture2D" uid="uid://jdyt4rpsbkvs" path="res://ASSETS/Art/TERRARIUM/CaddiShackAtlas.png" id="28_2fqp4"]
@@ -119,7 +119,7 @@ script = ExtResource("9_iea1b")
 type = 2
 metadata/_custom_type_script = "uid://cm33vxylxpkwp"
 
-[sub_resource type="Resource" id="Resource_aq40q"]
+[sub_resource type="Resource" id="Resource_2fqp4"]
 resource_local_to_scene = true
 script = ExtResource("10_klhbm")
 materials = Array[ExtResource("7_ncq4r")]([SubResource("Resource_d1wso"), SubResource("Resource_jh2q2"), SubResource("Resource_lu261"), SubResource("Resource_06vpu"), SubResource("Resource_aypll"), SubResource("Resource_ct105"), SubResource("Resource_fnkbk"), SubResource("Resource_a2n2k"), SubResource("Resource_f7u7g"), SubResource("Resource_0cd06"), SubResource("Resource_8ls7a"), SubResource("Resource_2bpk4"), SubResource("Resource_g2uq7"), SubResource("Resource_ybw82"), SubResource("Resource_xq384"), SubResource("Resource_qn30w"), SubResource("Resource_nqhej"), SubResource("Resource_ttxry"), SubResource("Resource_ka58w"), SubResource("Resource_j45q7")])
@@ -151,7 +151,7 @@ region = Rect2(384, 320, 320, 64)
 
 [sub_resource type="Resource" id="Resource_of7f0"]
 script = ExtResource("8_eyyre")
-colors = Array[int]([3])
+colors = Array[int]([2])
 metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cmxyr"]
@@ -449,7 +449,7 @@ mouse_filter = 1
 
 [node name="Terrarium1" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/TerrariumPosition" unique_id=1014177116 instance=ExtResource("6_4d8e5")]
 scale = Vector2(0.4, 0.4)
-info = SubResource("Resource_aq40q")
+info = SubResource("Resource_2fqp4")
 
 [node name="MaterialChances" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection" unique_id=1469188581]
 layout_mode = 2
@@ -475,9 +475,13 @@ material_type = SubResource("Resource_td8h1")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_td8h1")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow" unique_id=717347705 instance=ExtResource("23_td8h1")]
 layout_mode = 2
+material_info = SubResource("Resource_td8h1")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow" unique_id=1865311042]
 layout_mode = 2
@@ -505,11 +509,15 @@ material_type = SubResource("Resource_rmx7e")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_rmx7e")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow" unique_id=360225253 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_rmx7e")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow" unique_id=1030384442]
 layout_mode = 2
@@ -537,11 +545,15 @@ material_type = SubResource("Resource_of7f0")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_of7f0")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow" unique_id=1043149351 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_of7f0")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow" unique_id=1605156593]
 layout_mode = 2
@@ -569,11 +581,15 @@ material_type = SubResource("Resource_7rfqe")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_7rfqe")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow" unique_id=89233942 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_7rfqe")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow" unique_id=755257040]
 layout_mode = 2
@@ -601,11 +617,15 @@ material_type = SubResource("Resource_2dmvo")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_2dmvo")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow" unique_id=1134991673 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_2dmvo")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow" unique_id=1091512411]
 layout_mode = 2
@@ -633,11 +653,15 @@ material_type = SubResource("Resource_ksvyu")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_ksvyu")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow" unique_id=1135963701 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_ksvyu")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow" unique_id=54084861]
 layout_mode = 2
@@ -665,11 +689,15 @@ material_type = SubResource("Resource_7ykhq")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_7ykhq")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow" unique_id=798723757 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_7ykhq")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow" unique_id=158774505]
 layout_mode = 2
@@ -697,11 +725,15 @@ material_type = SubResource("Resource_flkus")
 layout_mode = 2
 text = "-
 "
+material_info = SubResource("Resource_flkus")
+weight_effect = -10
 
 [node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow" unique_id=1626373714 instance=ExtResource("23_td8h1")]
 layout_mode = 2
 text = "+
 "
+material_info = SubResource("Resource_flkus")
+weight_effect = 10
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow" unique_id=65031546]
 layout_mode = 2
