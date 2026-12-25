@@ -14,6 +14,8 @@ signal vouchers_updated(new_vouchers: int, silent: bool)
 
 signal terrarium_info_updated(info: TerrariumInfo)
 
+signal material_weight_updated(material_info: MaterialInfo, new_weight: int)
+
 var run_info := RunInfo.new()
 var cur_terrarium_info := preload("res://RESOURCES/new_terrarium.tres")
 
@@ -148,3 +150,7 @@ func get_ability_weights() -> Array[int]:
 
 func get_unlocked_abilities():
 	return run_info.unlocked_abilities
+
+func change_material_weight(material_info: MaterialInfo, weight_effect: int):
+	var new_weight := run_info.change_material_weight(material_info, weight_effect)
+	material_weight_updated.emit(material_info, new_weight)

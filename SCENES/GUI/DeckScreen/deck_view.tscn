@@ -8,7 +8,6 @@
 offset_right = 622.0
 offset_bottom = 597.0
 size_flags_vertical = 3
-mouse_filter = 2
 theme_override_constants/scrollbar_h_separation = 8
 horizontal_scroll_mode = 0
 scroll_hint_mode = 1

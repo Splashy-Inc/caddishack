@@ -92,6 +92,20 @@ class_name RunInfo
 @export var quotas := [QuotaInfo.new()]
 ## Max number of quotas that can be played. 0 or lower is infinite play.
 @export var max_quotas := 0
+const MIN_WEIGHT = 0
+const MAX_WEIGHT = 100
+@export var sand_weights : Dictionary[SandMaterialInfo.SandColor, int] = {
+	SandMaterialInfo.SandColor.CYAN: 50,
+	SandMaterialInfo.SandColor.MAGENTA: 50,
+	SandMaterialInfo.SandColor.YELLOW: 50,
+}
+@export var charm_weights : Dictionary[SpecialMaterialInfo.SpecialType, int] = {
+	SpecialMaterialInfo.SpecialType.PEARL: 50,
+	SpecialMaterialInfo.SpecialType.SHELL: 50,
+	SpecialMaterialInfo.SpecialType.JIMMIE: 50,
+	SpecialMaterialInfo.SpecialType.HEART: 30,
+	SpecialMaterialInfo.SpecialType.SPADE: 30,
+}
 
 func get_current_round_number() -> int:
 	if quotas.is_empty():
@@ -150,3 +164,13 @@ func get_abilities_count() -> int:
 	for larva in deck.larvae:
 		num_abilities += larva.abilities.size()
 	return num_abilities
+
+func change_material_weight(material_info: MaterialInfo, weight_effect: int) -> int:
+	var new_weight := 0
+	if material_info is SandMaterialInfo:
+		sand_weights[material_info.colors.front()] = clamp(sand_weights[material_info.colors.front()] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
+		new_weight = sand_weights[material_info.colors.front()]
+	elif material_info is SpecialMaterialInfo:
+		charm_weights[material_info.type] = clamp(charm_weights[material_info.type] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
+		new_weight = charm_weights[material_info.type]
+	return new_weight

@@ -63,18 +63,19 @@ theme_override_font_sizes/font_size = 80
 layout_mode = 2
 size_flags_vertical = 3
 tab_alignment = 1
-current_tab = 1
+current_tab = 0
 switch_on_drag_hover = false
 
 [node name="Run Summary" type="HBoxContainer" parent="ScreenRows/RunInfoTabs" unique_id=353260943]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/separation = 6
 metadata/_tab_index = 0
 
 [node name="DeckView" parent="ScreenRows/RunInfoTabs/Run Summary" unique_id=1220785040 instance=ExtResource("20_ysugk")]
 layout_mode = 2
+mouse_behavior_recursive = 2
 
 [node name="SummaryInfo" type="VBoxContainer" parent="ScreenRows/RunInfoTabs/Run Summary" unique_id=729618375]
 layout_mode = 2
@@ -150,6 +151,7 @@ text = "20"
 horizontal_alignment = 2
 
 [node name="Day 1" parent="ScreenRows/RunInfoTabs" unique_id=886838759 instance=ExtResource("10_ae7tg")]
+visible = false
 layout_mode = 2
 info_only = true
 is_silent = true

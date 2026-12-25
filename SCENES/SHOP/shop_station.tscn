@@ -27,13 +27,12 @@
 [ext_resource type="PackedScene" uid="uid://dsvnebt4fje6g" path="res://SCENES/AUDIO/reroll_sound.tscn" id="17_td8h1"]
 [ext_resource type="Resource" uid="uid://d24uyn8orn65n" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/too_charming_shop_ability.tres" id="17_yqt8j"]
 [ext_resource type="Resource" uid="uid://cr1v4818qsbg4" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/speedy_larva_shop_ability.tres" id="18_yqt8j"]
-[ext_resource type="PackedScene" uid="uid://cbemq6u2ind3k" path="res://SCENES/GUI/select_button.tscn" id="20_6bml6"]
 [ext_resource type="PackedScene" uid="uid://bc6xbb4kxxw6q" path="res://SCENES/zoom_point.tscn" id="20_jvskc"]
+[ext_resource type="Script" uid="uid://bejgf2gtk182" path="res://SCRIPTS/SHOP/material_row.gd" id="23_2fqp4"]
+[ext_resource type="PackedScene" uid="uid://cw6q1etgw4bow" path="res://SCENES/SHOP/material_rarity_button.tscn" id="23_td8h1"]
 [ext_resource type="PackedScene" uid="uid://l63bub3q0j7s" path="res://SCENES/GUI/pause_button.tscn" id="23_xn1ka"]
 [ext_resource type="Script" uid="uid://c5lgelir0meoy" path="res://SCENES/SHOP/reroll_button.gd" id="24_imspv"]
-[ext_resource type="AnimationNodeStateMachine" uid="uid://dckr5fknm50se" path="res://terrarium_button_state_machine.tres" id="25_qbksl"]
-[ext_resource type="PackedScene" uid="uid://cjrwl6e72vl8q" path="res://SCENES/DECK/deck.tscn" id="28_1qkbm"]
-[ext_resource type="AnimationNodeStateMachine" uid="uid://m0qa02yugxmd" path="res://next_button_state_machine.tres" id="29_aq40q"]
+[ext_resource type="Texture2D" uid="uid://jdyt4rpsbkvs" path="res://ASSETS/Art/TERRARIUM/CaddiShackAtlas.png" id="28_2fqp4"]
 [ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="29_td8h1"]
 
 [sub_resource type="Resource" id="Resource_1qkbm"]
@@ -46,7 +45,7 @@ content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4g004"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_of7f0"]
 
 [sub_resource type="Resource" id="Resource_d1wso"]
 script = ExtResource("8_eyyre")
@@ -120,22 +119,133 @@ script = ExtResource("9_iea1b")
 type = 2
 metadata/_custom_type_script = "uid://cm33vxylxpkwp"
 
-[sub_resource type="Resource" id="Resource_td8h1"]
-resource_local_to_scene = true
-script = ExtResource("10_klhbm")
-materials = Array[ExtResource("7_ncq4r")]([SubResource("Resource_d1wso"), SubResource("Resource_jh2q2"), SubResource("Resource_lu261"), SubResource("Resource_06vpu"), SubResource("Resource_aypll"), SubResource("Resource_ct105"), SubResource("Resource_fnkbk"), SubResource("Resource_a2n2k"), SubResource("Resource_f7u7g"), SubResource("Resource_0cd06"), SubResource("Resource_8ls7a"), SubResource("Resource_2bpk4"), SubResource("Resource_g2uq7"), SubResource("Resource_ybw82"), SubResource("Resource_xq384"), SubResource("Resource_qn30w"), SubResource("Resource_nqhej"), SubResource("Resource_ttxry"), SubResource("Resource_ka58w"), SubResource("Resource_j45q7")])
-
 [sub_resource type="Resource" id="Resource_2fqp4"]
 resource_local_to_scene = true
 script = ExtResource("10_klhbm")
 materials = Array[ExtResource("7_ncq4r")]([SubResource("Resource_d1wso"), SubResource("Resource_jh2q2"), SubResource("Resource_lu261"), SubResource("Resource_06vpu"), SubResource("Resource_aypll"), SubResource("Resource_ct105"), SubResource("Resource_fnkbk"), SubResource("Resource_a2n2k"), SubResource("Resource_f7u7g"), SubResource("Resource_0cd06"), SubResource("Resource_8ls7a"), SubResource("Resource_2bpk4"), SubResource("Resource_g2uq7"), SubResource("Resource_ybw82"), SubResource("Resource_xq384"), SubResource("Resource_qn30w"), SubResource("Resource_nqhej"), SubResource("Resource_ttxry"), SubResource("Resource_ka58w"), SubResource("Resource_j45q7")])
 
-[sub_resource type="Resource" id="Resource_162m6"]
-resource_local_to_scene = true
-script = ExtResource("10_klhbm")
-materials = Array[ExtResource("7_ncq4r")]([SubResource("Resource_d1wso"), SubResource("Resource_jh2q2"), SubResource("Resource_lu261"), SubResource("Resource_06vpu"), SubResource("Resource_aypll"), SubResource("Resource_ct105"), SubResource("Resource_fnkbk"), SubResource("Resource_a2n2k"), SubResource("Resource_f7u7g"), SubResource("Resource_0cd06"), SubResource("Resource_8ls7a"), SubResource("Resource_2bpk4"), SubResource("Resource_g2uq7"), SubResource("Resource_ybw82"), SubResource("Resource_xq384"), SubResource("Resource_qn30w"), SubResource("Resource_nqhej"), SubResource("Resource_ttxry"), SubResource("Resource_ka58w"), SubResource("Resource_j45q7")])
+[sub_resource type="Resource" id="Resource_td8h1"]
+script = ExtResource("8_eyyre")
+colors = Array[int]([3])
+metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0jj4"]
+atlas = ExtResource("28_2fqp4")
+region = Rect2(384, 256, 320, 64)
+
+[sub_resource type="Resource" id="Resource_rmx7e"]
+script = ExtResource("8_eyyre")
+colors = Array[int]([1])
+metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xtdn2"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybnee"]
+atlas = SubResource("CompressedTexture2D_xtdn2")
+region = Rect2(384, 320, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a2ys"]
+atlas = SubResource("CompressedTexture2D_xtdn2")
+region = Rect2(384, 320, 320, 64)
+
+[sub_resource type="Resource" id="Resource_of7f0"]
+script = ExtResource("8_eyyre")
+colors = Array[int]([2])
+metadata/_custom_type_script = "uid://cy8jm1sqi6nnc"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cmxyr"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x5ny"]
+atlas = SubResource("CompressedTexture2D_cmxyr")
+region = Rect2(384, 384, 320, 64)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h8dqh"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtbyv"]
+atlas = SubResource("CompressedTexture2D_h8dqh")
+region = Rect2(384, 384, 320, 64)
+
+[sub_resource type="Resource" id="Resource_7rfqe"]
+script = ExtResource("9_iea1b")
+type = 1
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5eoxh"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbgd3"]
+atlas = SubResource("CompressedTexture2D_5eoxh")
+region = Rect2(384, 448, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv1sb"]
+atlas = SubResource("CompressedTexture2D_5eoxh")
+region = Rect2(384, 448, 320, 64)
+
+[sub_resource type="Resource" id="Resource_2dmvo"]
+script = ExtResource("9_iea1b")
+type = 3
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cntar"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pf8b"]
+atlas = SubResource("CompressedTexture2D_cntar")
+region = Rect2(384, 512, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kwty"]
+atlas = SubResource("CompressedTexture2D_cntar")
+region = Rect2(384, 512, 320, 64)
+
+[sub_resource type="Resource" id="Resource_ksvyu"]
+script = ExtResource("9_iea1b")
+type = 2
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q6g0j"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a721k"]
+atlas = SubResource("CompressedTexture2D_q6g0j")
+region = Rect2(384, 576, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax5mm"]
+atlas = SubResource("CompressedTexture2D_q6g0j")
+region = Rect2(384, 576, 320, 64)
+
+[sub_resource type="Resource" id="Resource_7ykhq"]
+script = ExtResource("9_iea1b")
+type = 5
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g58g7"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aet2m"]
+atlas = SubResource("CompressedTexture2D_g58g7")
+region = Rect2(384, 640, 320, 64)
+
+[sub_resource type="Resource" id="Resource_flkus"]
+script = ExtResource("9_iea1b")
+type = 4
+metadata/_custom_type_script = "uid://cm33vxylxpkwp"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2fqp4"]
+load_path = "res://.godot/imported/CaddiShackAtlas.png-333f58d86dc4880a374e5d2208cdd44d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_162m6"]
+atlas = SubResource("CompressedTexture2D_2fqp4")
+region = Rect2(384, 704, 320, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtdn2"]
+atlas = SubResource("CompressedTexture2D_2fqp4")
+region = Rect2(384, 704, 320, 64)
 
 [sub_resource type="Animation" id="Animation_qbksl"]
+resource_name = "RESET"
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -149,35 +259,10 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../TerrariumSlot2:offset_transform_rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../TerrariumSlot3:offset_transform_rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
 
 [sub_resource type="Animation" id="Animation_aq40q"]
-resource_name = "enabled"
+resource_name = "wiggle"
 length = 2.0
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -190,35 +275,11 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../TerrariumSlot2:offset_transform_rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../TerrariumSlot3:offset_transform_rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.08726646259971647, 0.0, -0.08726646259971647, 0.0]
-}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_qbksl"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2fqp4"]
 _data = {
 &"RESET": SubResource("Animation_qbksl"),
-&"enabled": SubResource("Animation_aq40q")
+&"wiggle": SubResource("Animation_aq40q")
 }
 
 [sub_resource type="Animation" id="Animation_50hya"]
@@ -267,10 +328,10 @@ border_color = Color(0, 0, 0, 0.4745098)
 [node name="Shop" type="Node" unique_id=1118303584 node_paths=PackedStringArray("terrariums", "terrarium_buttons", "terrarium_zoom_point", "item_slots")]
 script = ExtResource("1_n8e4a")
 info = SubResource("Resource_1qkbm")
-terrariums = [NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1/TerrariumPosition/Terrarium1"), NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2/TerrariumPosition/Terrarium2"), NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3/TerrariumPosition/Terrarium3")]
-terrarium_buttons = [NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1/Button"), NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2/Button"), NodePath("PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3/Button")]
+terrariums = [NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/TerrariumPosition/Terrarium1")]
+terrarium_buttons = [NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/Button")]
 terrarium_zoom_point = NodePath("TerrariumSelect/TerrariumZoomPoint")
-item_slots = [NodePath("PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot1"), NodePath("PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot2"), NodePath("PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot3"), NodePath("PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot4")]
+item_slots = [NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot1"), NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot2"), NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot3"), NodePath("PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot4")]
 
 [node name="Craft_station_background" parent="." unique_id=282271410 instance=ExtResource("2_ndlt6")]
 scroll_offset = Vector2(103, 73)
@@ -286,228 +347,465 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_1t5sf")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1058263003]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
-[node name="ItemSection" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=67695762]
+[node name="ShopSection" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1622807709]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/ItemSection" unique_id=1709690206]
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/ShopSection" unique_id=1709690206]
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-size_flags_vertical = 6
-text = "Buy things and choose a terrarium"
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Buy abilities and change material chances"
 label_settings = ExtResource("13_klhbm")
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="ItemPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection" unique_id=591457517]
-custom_minimum_size = Vector2(560, 560)
+[node name="Middle" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection" unique_id=1054808176]
+layout_mode = 2
+
+[node name="ItemSection" type="VBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle" unique_id=67695762]
+layout_mode = 2
+
+[node name="ItemPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection" unique_id=591457517]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 10
 theme_override_styles/panel = ExtResource("7_uayd7")
 
-[node name="ItemGrid" type="GridContainer" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel" unique_id=1384013566]
+[node name="ItemGrid" type="GridContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel" unique_id=1384013566]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 columns = 2
 
-[node name="Slot1" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid" unique_id=1216421018]
+[node name="Slot1" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid" unique_id=1216421018]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("5_v2i7w")
 
-[node name="Item1" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot1" unique_id=2046025908 instance=ExtResource("12_klhbm")]
+[node name="Item1" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot1" unique_id=2046025908 instance=ExtResource("12_klhbm")]
 layout_mode = 2
 info = ExtResource("16_yqt8j")
 
-[node name="Slot2" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid" unique_id=718960739]
+[node name="Slot2" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid" unique_id=718960739]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("5_v2i7w")
 
-[node name="Item2" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot2" unique_id=1112847703 instance=ExtResource("12_klhbm")]
+[node name="Item2" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot2" unique_id=1112847703 instance=ExtResource("12_klhbm")]
 layout_mode = 2
 info = ExtResource("17_yqt8j")
 
-[node name="Slot3" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid" unique_id=171395493]
+[node name="Slot3" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid" unique_id=171395493]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("5_v2i7w")
 
-[node name="Item3" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot3" unique_id=2131303173 instance=ExtResource("12_klhbm")]
+[node name="Item3" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot3" unique_id=2131303173 instance=ExtResource("12_klhbm")]
 layout_mode = 2
 info = ExtResource("18_yqt8j")
 
-[node name="Slot4" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid" unique_id=1608021216]
+[node name="Slot4" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid" unique_id=1608021216]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("5_v2i7w")
 
-[node name="Item4" parent="PanelContainer/HBoxContainer/ItemSection/ItemPanel/ItemGrid/Slot4" unique_id=371760213 instance=ExtResource("12_klhbm")]
+[node name="Item4" parent="PanelContainer/HBoxContainer/ShopSection/Middle/ItemSection/ItemPanel/ItemGrid/Slot4" unique_id=371760213 instance=ExtResource("12_klhbm")]
 layout_mode = 2
 info = ExtResource("15_gkgmp")
 
-[node name="LowerSection" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ItemSection" unique_id=39539959]
-layout_mode = 2
-alignment = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection" unique_id=1739488245]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer" unique_id=1017083185]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-
-[node name="VoucherLabel" type="Label" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer" unique_id=352553200]
-layout_mode = 2
-text = "Vouchers:"
-
-[node name="VoucherNumber" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection/PanelContainer/HBoxContainer" unique_id=2067468411 instance=ExtResource("14_2fqp4")]
-layout_mode = 2
-size_flags_horizontal = 3
-horizontal_alignment = 2
-
-[node name="RerollButton" type="Button" parent="PanelContainer/HBoxContainer/ItemSection/LowerSection" unique_id=1897749597]
-custom_minimum_size = Vector2(128, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = ExtResource("4_wresu")
-theme_override_styles/hover = ExtResource("5_r8xvt")
-disabled = true
-text = "Reroll Shop - 1V"
-script = ExtResource("24_imspv")
-press_sound_scene = ExtResource("17_td8h1")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=2094733678]
+[node name="TerrariumSection" type="VBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle" unique_id=2094733678]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TerrariumPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1112454209]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 3
-theme_override_styles/panel = ExtResource("7_uayd7")
-
-[node name="Terrariums" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel" unique_id=158248695]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="TerrariumSlot1" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums" unique_id=1127637775]
-layout_mode = 2
-size_flags_vertical = 3
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4g004")
-
-[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1" unique_id=1662353209]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = ExtResource("13_uayd7")
-theme_override_styles/pressed = ExtResource("14_1t5sf")
-theme_override_styles/hover = ExtResource("15_xn1ka")
-theme_override_styles/hover_pressed = ExtResource("15_xn1ka")
-theme_override_styles/disabled = ExtResource("16_v2i7w")
-script = ExtResource("29_td8h1")
-
-[node name="TerrariumPosition" type="Control" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1" unique_id=1655385902]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 1
-
-[node name="Terrarium1" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1/TerrariumPosition" unique_id=1014177116 instance=ExtResource("6_4d8e5")]
-scale = Vector2(0.333, 0.333)
-info = SubResource("Resource_td8h1")
-
-[node name="TerrariumSlot2" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums" unique_id=1021539569]
-layout_mode = 2
-size_flags_vertical = 3
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4g004")
-
-[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2" unique_id=1409220129]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = ExtResource("13_uayd7")
-theme_override_styles/pressed = ExtResource("14_1t5sf")
-theme_override_styles/hover = ExtResource("15_xn1ka")
-theme_override_styles/hover_pressed = ExtResource("15_xn1ka")
-theme_override_styles/disabled = ExtResource("16_v2i7w")
-script = ExtResource("29_td8h1")
-
-[node name="TerrariumPosition" type="Control" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2" unique_id=2081847728]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 1
-
-[node name="Terrarium2" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2/TerrariumPosition" unique_id=2133777414 instance=ExtResource("6_4d8e5")]
-scale = Vector2(0.333, 0.333)
-info = SubResource("Resource_2fqp4")
-
-[node name="TerrariumSlot3" type="PanelContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums" unique_id=477348113]
-layout_mode = 2
-size_flags_vertical = 3
-offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxEmpty_4g004")
-
-[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3" unique_id=1601225434]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = ExtResource("13_uayd7")
-theme_override_styles/pressed = ExtResource("14_1t5sf")
-theme_override_styles/hover = ExtResource("15_xn1ka")
-theme_override_styles/hover_pressed = ExtResource("15_xn1ka")
-theme_override_styles/disabled = ExtResource("16_v2i7w")
-script = ExtResource("29_td8h1")
-
-[node name="TerrariumPosition" type="Control" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3" unique_id=573714691]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 1
-
-[node name="Terrarium3" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3/TerrariumPosition" unique_id=1048169566 instance=ExtResource("6_4d8e5")]
-scale = Vector2(0.333, 0.333)
-info = SubResource("Resource_162m6")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums" unique_id=1290510025]
-root_node = NodePath("../TerrariumSlot1")
-libraries/ = SubResource("AnimationLibrary_qbksl")
-
-[node name="AnimationTree" type="AnimationTree" parent="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums" unique_id=467667985]
-root_node = NodePath("../TerrariumSlot1")
-tree_root = ExtResource("25_qbksl")
-advance_expression_base_node = NodePath("../../../../../..")
-anim_player = NodePath("../AnimationPlayer")
-parameters/conditions/reset = true
-
-[node name="NextButton" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1027374767]
-custom_minimum_size = Vector2(128, 0)
+[node name="TerrariumSlot1" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection" unique_id=1127637775]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_of7f0")
+
+[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1" unique_id=1662353209]
+custom_minimum_size = Vector2(436, 226)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("13_uayd7")
+theme_override_styles/pressed = ExtResource("14_1t5sf")
+theme_override_styles/hover = ExtResource("15_xn1ka")
+theme_override_styles/hover_pressed = ExtResource("15_xn1ka")
+theme_override_styles/disabled = ExtResource("16_v2i7w")
+script = ExtResource("29_td8h1")
+
+[node name="TerrariumPosition" type="Control" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1" unique_id=1655385902]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+
+[node name="Terrarium1" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/TerrariumPosition" unique_id=1014177116 instance=ExtResource("6_4d8e5")]
+scale = Vector2(0.4, 0.4)
+info = SubResource("Resource_2fqp4")
+
+[node name="MaterialChances" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection" unique_id=1469188581]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances" unique_id=1142854275]
+layout_mode = 2
+scroll_hint_mode = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer" unique_id=1232788701]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="YellowRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=1336876740]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_td8h1")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow" unique_id=953402508 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_td8h1")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow" unique_id=717347705 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+material_info = SubResource("Resource_td8h1")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow" unique_id=1865311042]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/YellowRow/AspectRatioContainer" unique_id=107187435]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_n0jj4")
+texture_progress = SubResource("AtlasTexture_n0jj4")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="CyanRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=1975258116]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_rmx7e")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow" unique_id=1793240031 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_rmx7e")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow" unique_id=360225253 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_rmx7e")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow" unique_id=1030384442]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/CyanRow/AspectRatioContainer" unique_id=1163099412]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_ybnee")
+texture_progress = SubResource("AtlasTexture_7a2ys")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="MagentaRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=1058522610]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_of7f0")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow" unique_id=1118430575 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_of7f0")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow" unique_id=1043149351 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_of7f0")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow" unique_id=1605156593]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/MagentaRow/AspectRatioContainer" unique_id=1596038668]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_8x5ny")
+texture_progress = SubResource("AtlasTexture_vtbyv")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="PearlRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=1462397520]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_7rfqe")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow" unique_id=672656972 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_7rfqe")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow" unique_id=89233942 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_7rfqe")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow" unique_id=755257040]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/PearlRow/AspectRatioContainer" unique_id=1074528956]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_sbgd3")
+texture_progress = SubResource("AtlasTexture_jv1sb")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="JimmieRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=2035203924]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_2dmvo")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow" unique_id=4853225 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_2dmvo")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow" unique_id=1134991673 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_2dmvo")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow" unique_id=1091512411]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/JimmieRow/AspectRatioContainer" unique_id=850044058]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_4pf8b")
+texture_progress = SubResource("AtlasTexture_5kwty")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="ShellRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=475267450]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_ksvyu")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow" unique_id=1729348330 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_ksvyu")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow" unique_id=1135963701 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_ksvyu")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow" unique_id=54084861]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/ShellRow/AspectRatioContainer" unique_id=1200885132]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_a721k")
+texture_progress = SubResource("AtlasTexture_ax5mm")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="SpadeRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=419296497]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_7ykhq")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow" unique_id=1571472655 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_7ykhq")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow" unique_id=798723757 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_7ykhq")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow" unique_id=158774505]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/SpadeRow/AspectRatioContainer" unique_id=1051498610]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_aet2m")
+texture_progress = SubResource("AtlasTexture_aet2m")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="HeartRow" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer" unique_id=862547484]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("23_2fqp4")
+material_type = SubResource("Resource_flkus")
+
+[node name="Minus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow" unique_id=907656837 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "-
+"
+material_info = SubResource("Resource_flkus")
+weight_effect = -10
+
+[node name="Plus" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow" unique_id=1626373714 instance=ExtResource("23_td8h1")]
+layout_mode = 2
+text = "+
+"
+material_info = SubResource("Resource_flkus")
+weight_effect = 10
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow" unique_id=65031546]
+layout_mode = 2
+size_flags_horizontal = 3
+ratio = 5.0
+stretch_mode = 1
+alignment_horizontal = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/MaterialChances/ScrollContainer/HBoxContainer/HeartRow/AspectRatioContainer" unique_id=188665811]
+layout_mode = 2
+step = 10.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_162m6")
+texture_progress = SubResource("AtlasTexture_xtdn2")
+tint_under = Color(1, 1, 1, 0.24705882)
+
+[node name="Bottom" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection" unique_id=1393582412]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="RerollButton" type="Button" parent="PanelContainer/HBoxContainer/ShopSection/Bottom" unique_id=1897749597]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 6
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = ExtResource("4_wresu")
 theme_override_styles/hover = ExtResource("5_r8xvt")
-theme_override_styles/disabled = ExtResource("6_4g004")
 disabled = true
+text = "Reroll - 1V"
+script = ExtResource("24_imspv")
+press_sound_scene = ExtResource("17_td8h1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" unique_id=1129164605]
+libraries/ = SubResource("AnimationLibrary_2fqp4")
+
+[node name="VoucherPanel" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Bottom" unique_id=1739488245]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/ShopSection/Bottom/VoucherPanel" unique_id=1017083185]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="VoucherLabel" type="Label" parent="PanelContainer/HBoxContainer/ShopSection/Bottom/VoucherPanel/HBoxContainer" unique_id=352553200]
+layout_mode = 2
+text = "Vouchers:"
+
+[node name="VoucherNumber" parent="PanelContainer/HBoxContainer/ShopSection/Bottom/VoucherPanel/HBoxContainer" unique_id=2067468411 instance=ExtResource("14_2fqp4")]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="NextButton" type="Button" parent="PanelContainer/HBoxContainer/ShopSection/Bottom" unique_id=1027374767]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("4_wresu")
+theme_override_styles/hover = ExtResource("5_r8xvt")
+theme_override_styles/disabled = ExtResource("6_4g004")
 text = "Next"
 script = ExtResource("29_td8h1")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/HBoxContainer/VBoxContainer/NextButton" unique_id=63378486]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/HBoxContainer/ShopSection/Bottom/NextButton" unique_id=63378486]
 libraries/ = SubResource("AnimationLibrary_td8h1")
-
-[node name="AnimationTree" type="AnimationTree" parent="PanelContainer/HBoxContainer/VBoxContainer/NextButton" unique_id=541110453]
-tree_root = ExtResource("29_aq40q")
-advance_expression_base_node = NodePath("..")
-anim_player = NodePath("../AnimationPlayer")
+autoplay = &"enabled"
 
 [node name="UISection" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1679442781]
 layout_mode = 2
@@ -521,11 +819,6 @@ size_flags_horizontal = 4
 [node name="RunInfo" parent="PanelContainer/HBoxContainer/UISection" unique_id=1126309375 instance=ExtResource("3_x1p5w")]
 layout_mode = 2
 size_flags_vertical = 6
-
-[node name="Deck" parent="PanelContainer/HBoxContainer/UISection" unique_id=1656390780 instance=ExtResource("28_1qkbm")]
-visible = false
-layout_mode = 2
-clickable = true
 
 [node name="TerrariumSelect" type="PanelContainer" parent="." unique_id=1431695911]
 visible = false
@@ -547,18 +840,11 @@ layout_mode = 2
 text = "Back"
 script = ExtResource("29_td8h1")
 
-[node name="SelectButton" parent="TerrariumSelect/HBoxContainer" unique_id=987792378 instance=ExtResource("20_6bml6")]
-layout_mode = 2
-
 [node name="TerrariumZoomPoint" parent="TerrariumSelect" unique_id=319731991 instance=ExtResource("20_jvskc")]
 position = Vector2(640, 315)
 
-[connection signal="pressed" from="PanelContainer/HBoxContainer/ItemSection/LowerSection/RerollButton" to="." method="_on_reroll_button_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/ItemSection/LowerSection/RerollButton" to="PanelContainer/HBoxContainer/ItemSection/LowerSection/RerollButton" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot1/Button" to="." method="_on_terrarium_button_pressed" flags=18]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot2/Button" to="." method="_on_terrarium_button_pressed" flags=18]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/TerrariumPanel/Terrariums/TerrariumSlot3/Button" to="." method="_on_terrarium_button_pressed" flags=18]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/UISection/Deck" to="." method="_on_deck_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/Button" to="." method="_on_terrarium_button_pressed" flags=18]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" to="." method="_on_reroll_button_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" to="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Bottom/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="TerrariumSelect/HBoxContainer/BackButton" to="." method="_on_terrarium_back_button_pressed"]
-[connection signal="pressed" from="TerrariumSelect/HBoxContainer/SelectButton" to="." method="_on_terrarium_select_button_pressed"]
