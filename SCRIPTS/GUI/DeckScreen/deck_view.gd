@@ -13,6 +13,9 @@ func _ready() -> void:
 	if test_mode:
 		while add_card(larva_card_scene.instantiate()):
 			pass
+	
+	if Globals.is_mobile:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
