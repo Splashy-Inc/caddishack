@@ -121,7 +121,7 @@ metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 [resource]
 script = ExtResource("3_41am5")
 score = 400
-vouchers = 1000
+vouchers = 100
 deck = ExtResource("1_oirf4")
 quotas = Array[ExtResource("36_hb3b5")]([SubResource("Resource_jtchj")])
 max_quotas = 7
