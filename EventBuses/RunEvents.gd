@@ -150,7 +150,3 @@ func get_ability_weights() -> Array[int]:
 
 func get_unlocked_abilities():
 	return run_info.unlocked_abilities
-
-func change_material_weight(material_info: MaterialInfo, weight_effect: int):
-	var new_weight := run_info.change_material_weight(material_info, weight_effect)
-	material_weight_updated.emit(material_info, new_weight)

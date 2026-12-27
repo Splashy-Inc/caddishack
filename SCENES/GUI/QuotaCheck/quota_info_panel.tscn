@@ -272,5 +272,6 @@ layout_mode = 2
 text = "0000000"
 label_settings = ExtResource("6_8aree")
 horizontal_alignment = 2
+is_silent = true
 
 [connection signal="pressed" from="VBoxContainer/BottomRow/NextButton" to="." method="_on_next_button_pressed"]

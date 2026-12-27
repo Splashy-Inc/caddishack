@@ -166,11 +166,43 @@ func get_abilities_count() -> int:
 	return num_abilities
 
 func change_material_weight(material_info: MaterialInfo, weight_effect: int) -> int:
-	var new_weight := 0
-	if material_info is SandMaterialInfo:
-		sand_weights[material_info.colors.front()] = clamp(sand_weights[material_info.colors.front()] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
-		new_weight = sand_weights[material_info.colors.front()]
-	elif material_info is SpecialMaterialInfo:
-		charm_weights[material_info.type] = clamp(charm_weights[material_info.type] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
-		new_weight = charm_weights[material_info.type]
+	var new_weight = null
+	if check_material_weight_change(material_info, weight_effect):
+		if material_info is SandMaterialInfo:
+			sand_weights[material_info.colors.front()] = clamp(sand_weights[material_info.colors.front()] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
+			new_weight = sand_weights[material_info.colors.front()]
+		elif material_info is SpecialMaterialInfo:
+			charm_weights[material_info.type] = clamp(charm_weights[material_info.type] + weight_effect, MIN_WEIGHT, MAX_WEIGHT)
+			new_weight = charm_weights[material_info.type]
+	
+	if new_weight != null:
+		RunEvents.material_weight_updated.emit(material_info, new_weight)
+	
 	return new_weight
+
+## Checks if a weight effect is allowed on a material. There are a few cases where it is not.
+## With a positive [param weight_effect], if that material already has a weight of 100.
+## With a negative [param weight_effect], if that material already has a weight of 0.
+## With a negative [param weight_effect], if that would make all sand or all charm have a weight of 0.
+func check_material_weight_change(material_info, weight_effect) -> bool:
+	var is_valid := false
+	var weight = null
+	var weights_above_zero := 0
+	if material_info is SandMaterialInfo:
+		weight = sand_weights[material_info.colors.front()]
+		for sand_weight in sand_weights.values():
+			if sand_weight > 0:
+				weights_above_zero += 1
+	elif material_info is SpecialMaterialInfo:
+		weight = charm_weights[material_info.type]
+		for charm_weight in charm_weights.values():
+			if charm_weight > 0:
+				weights_above_zero += 1
+	
+	if weight_effect > 0 and weight < 100:
+		is_valid = true
+	elif weight_effect < 0 and weight > 0:
+		if weight + weight_effect > 0 or weights_above_zero > 1:
+			is_valid = true
+	
+	return is_valid

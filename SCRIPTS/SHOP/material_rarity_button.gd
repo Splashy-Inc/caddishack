@@ -11,8 +11,9 @@ func _button_ready() -> void:
 	RunEvents.material_weight_updated.connect(check_material_weights)
 
 func _on_pressed() -> void:
-	if spend_vouchers():
-		RunEvents.change_material_weight(material_info, weight_effect)
+	if RunEvents.run_info.check_material_weight_change(material_info, weight_effect):
+		if spend_vouchers():
+			RunEvents.run_info.change_material_weight(material_info, weight_effect)
 
 func check_material_weights(check_material_info: MaterialInfo, new_weight: int):
 	var is_match := false
