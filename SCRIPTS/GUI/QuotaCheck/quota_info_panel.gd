@@ -17,9 +17,9 @@ signal next_pressed
 @onready var total_score_label: NumberLabel = $VBoxContainer/BottomRow/PanelContainer/HBoxContainer/VBoxContainer2/TotalScore
 
 func _ready() -> void:
-	if info_only:
-		next_button.hide()
-		restart_button.hide()
+	next_button.hide()
+	restart_button.hide()
+
 
 func load_quota_info(new_info: QuotaInfo):
 	var total_score := 0
@@ -36,6 +36,8 @@ func load_quota_info(new_info: QuotaInfo):
 	
 	quota_number_label.set_number(new_info.quota, 0.0, true)
 	total_score_label.set_number(total_score, 2.0, is_silent)
+	await total_score_label.change_complete
+	next_button.show()
 
 func set_customers_happy():
 	for customer_display in customer_displays:
