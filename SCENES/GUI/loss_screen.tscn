@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://temjlvcxcb3r"]
 
+[ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="1_7pohn"]
 [ext_resource type="PackedScene" uid="uid://bu764lhxpdxck" path="res://SCENES/GUI/main_menu_button.tscn" id="2_jegr4"]
-[ext_resource type="LabelSettings" uid="uid://bnqjqtejx428p" path="res://RESOURCES/text_title.tres" id="2_p521t"]
+[ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="2_ujq3i"]
 [ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="3_mvbsj"]
+[ext_resource type="PackedScene" uid="uid://yr4ygd0di6c2" path="res://SCENES/GUI/RunInfoScreen/run_info_tabs.tscn" id="3_p3pyn"]
+[ext_resource type="Theme" uid="uid://x3hcgv6o4dat" path="res://RESOURCES/brown_text.tres" id="4_s8myi"]
 
 [node name="LossScreen" type="PanelContainer" unique_id=13317229]
 anchors_preset = 15
@@ -11,26 +14,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuContent" type="VBoxContainer" parent="." unique_id=1518162393]
-custom_minimum_size = Vector2(640, 360)
-layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
+[node name="StationBackgroun" parent="." unique_id=613808534 instance=ExtResource("1_7pohn")]
+modulate = Color(1, 0.44313726, 0.3764706, 1)
 
-[node name="Title" type="Label" parent="MenuContent" unique_id=1033274928]
+[node name="MenuContent" type="VBoxContainer" parent="." unique_id=135503365]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MenuContent" unique_id=1042303086]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "You lose..."
-label_settings = ExtResource("2_p521t")
+text = "You didn't make it 7 days..."
+label_settings = ExtResource("2_ujq3i")
 horizontal_alignment = 1
 
-[node name="MenuButtons" type="VBoxContainer" parent="MenuContent" unique_id=318630410]
+[node name="RunInfoTabs" parent="MenuContent" unique_id=736050423 instance=ExtResource("3_p3pyn")]
+layout_mode = 2
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="DayLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="0" unique_id=1939489339]
+visible = false
+
+[node name="DayNumber" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="1" unique_id=2140905578]
+visible = false
+
+[node name="QuotaLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="2" unique_id=1284423167]
+text = "Final Quota: "
+
+[node name="ScoreLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="4" unique_id=1107176902]
+text = "Final Score: "
+
+[node name="VouchersLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="6" unique_id=24021199]
+text = "Leftover Vouchers: "
+
+[node name="MenuButtons" type="HBoxContainer" parent="MenuContent" unique_id=1868889424]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 20
+theme = ExtResource("4_s8myi")
+theme_override_constants/separation = 64
 
 [node name="MainMenuButton" parent="MenuContent/MenuButtons" unique_id=116977437 instance=ExtResource("2_jegr4")]
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 
 [node name="RestartButton" parent="MenuContent/MenuButtons" unique_id=1516624254 instance=ExtResource("3_mvbsj")]
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "New Run"
+
+[editable path="MenuContent/RunInfoTabs"]

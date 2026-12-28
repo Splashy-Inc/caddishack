@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://v65h1k4msxhb"]
 
-[ext_resource type="LabelSettings" uid="uid://bnqjqtejx428p" path="res://RESOURCES/text_title.tres" id="2_xnvnr"]
+[ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="1_60vw1"]
+[ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="1_ft2ix"]
+[ext_resource type="PackedScene" uid="uid://yr4ygd0di6c2" path="res://SCENES/GUI/RunInfoScreen/run_info_tabs.tscn" id="2_60vw1"]
 [ext_resource type="Theme" uid="uid://x3hcgv6o4dat" path="res://RESOURCES/brown_text.tres" id="3_alb4w"]
 [ext_resource type="PackedScene" uid="uid://bu764lhxpdxck" path="res://SCENES/GUI/main_menu_button.tscn" id="4_jcxdq"]
 [ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="5_60vw1"]
+[ext_resource type="Script" uid="uid://chhysxx3i1kxm" path="res://SCRIPTS/GUI/endless_button.gd" id="5_ft2ix"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rg4ug"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wpmon"]
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+region_rect = Rect2(0, 0, 128, 128)
 
 [node name="WinScreen" type="PanelContainer" unique_id=2063087149]
 anchors_preset = 15
@@ -13,28 +21,61 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_rg4ug")
+theme_override_styles/panel = SubResource("StyleBoxTexture_wpmon")
+
+[node name="StationBackgroun" parent="." unique_id=1300905707 instance=ExtResource("1_ft2ix")]
 
 [node name="MenuContent" type="VBoxContainer" parent="." unique_id=1427573881]
 layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
 
 [node name="Title" type="Label" parent="MenuContent" unique_id=1807908313]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "You win!"
-label_settings = ExtResource("2_xnvnr")
+text = "You made it 7 days!"
+label_settings = ExtResource("1_60vw1")
 horizontal_alignment = 1
 
-[node name="MenuButtons" type="VBoxContainer" parent="MenuContent" unique_id=588616915]
+[node name="RunInfoTabs" parent="MenuContent" unique_id=736050423 instance=ExtResource("2_60vw1")]
+layout_mode = 2
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="DayLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="0" unique_id=1939489339]
+visible = false
+
+[node name="DayNumber" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="1" unique_id=2140905578]
+visible = false
+
+[node name="QuotaLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="2" unique_id=1284423167]
+text = "Final Quota: "
+
+[node name="ScoreLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="4" unique_id=1107176902]
+text = "Final Score: "
+
+[node name="VouchersLabel" parent="MenuContent/RunInfoTabs/Run Summary/SummaryInfo/Numbers" parent_id_path=PackedInt32Array(736050423, 103537609) index="6" unique_id=24021199]
+text = "Leftover Vouchers: "
+
+[node name="MenuButtons" type="HBoxContainer" parent="MenuContent" unique_id=580490940]
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("3_alb4w")
-theme_override_constants/separation = 20
+theme_override_constants/separation = 64
 
 [node name="MainMenuButton" parent="MenuContent/MenuButtons" unique_id=116977437 instance=ExtResource("4_jcxdq")]
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 
 [node name="RestartButton" parent="MenuContent/MenuButtons" unique_id=1516624254 instance=ExtResource("5_60vw1")]
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "New Run"
+
+[node name="EndlessButton" type="Button" parent="MenuContent/MenuButtons" unique_id=452583319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Go Endless"
+script = ExtResource("5_ft2ix")
+metadata/_custom_type_script = "uid://bht4bf1m4rfc3"
+
+[connection signal="pressed" from="MenuContent/MenuButtons/EndlessButton" to="MenuContent/MenuButtons/EndlessButton" method="_on_pressed"]
+
+[editable path="MenuContent/RunInfoTabs"]

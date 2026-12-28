@@ -83,6 +83,8 @@ func change_vouchers(change: int, silent: bool = true):
 
 func reset_run():
 	load_run_info(new_run_info.duplicate(true))
+	#load_run_info(test_run_info.duplicate(true))
+	#load_run_info(preload("uid://bxqtmuisoa05h").duplicate(true))
 	if run_info.get_current_round_number() <= 0:
 		RunEvents.increment_round()
 		run_info.get_current_round_info().customer = run_info.unlocked_customers.pick_random()
