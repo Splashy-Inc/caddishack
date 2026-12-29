@@ -25,6 +25,7 @@ mouse_behavior_recursive = 2
 
 [node name="SummaryInfo" type="VBoxContainer" parent="Run Summary" unique_id=1156572493]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
 [node name="RunProgressPanel" parent="Run Summary/SummaryInfo" unique_id=1455254046 instance=ExtResource("2_7efg1")]

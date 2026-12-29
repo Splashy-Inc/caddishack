@@ -58,4 +58,4 @@ func _on_restart_pressed():
 func _on_endless_pressed():
 	AudioServer.set_bus_effect_enabled(1, 0, false)
 	RunEvents.run_info.max_quotas = 0
-	ScreenEvents.request_screen(ScreenEvents.Screen.CUSTOMER_SELECT)
+	ScreenEvents.request_screen(ScreenEvents.Screen.QUOTA)

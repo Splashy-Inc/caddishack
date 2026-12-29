@@ -60,6 +60,12 @@ theme_override_font_sizes/font_size = 80
 [node name="RunInfoTabs" parent="ScreenRows" unique_id=736050423 instance=ExtResource("5_o6djq")]
 layout_mode = 2
 
+[node name="DayCheckboxes" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/RunProgressPanel/RunProgressGrid" parent_id_path=PackedInt32Array(736050423, 1455254046, 345636875) index="1" unique_id=1617502604]
+visible = false
+
+[node name="Number" parent="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/RunProgressPanel/RunProgressGrid" parent_id_path=PackedInt32Array(736050423, 1455254046, 345636875) index="2" unique_id=1738763069]
+visible = true
+
 [node name="CardHandler" parent="." unique_id=1151880614 instance=ExtResource("20_1gqm7")]
 
 [node name="Camera" type="Camera2D" parent="." unique_id=994005454]
@@ -72,3 +78,6 @@ z_index = 8
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+
+[editable path="ScreenRows/RunInfoTabs"]
+[editable path="ScreenRows/RunInfoTabs/Run Summary/SummaryInfo/RunProgressPanel"]
