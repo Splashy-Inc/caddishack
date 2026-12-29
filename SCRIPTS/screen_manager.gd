@@ -15,6 +15,7 @@ func _ready():
 	ScreenEvents.screen_requested.connect(_on_screen_requested)
 	RunEvents.round_max_reached.connect(_on_round_max_reached)
 	HUDEvents.restart_pressed.connect(_on_restart_pressed)
+	HUDEvents.endless_pressed.connect(_on_endless_pressed)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -53,3 +54,8 @@ func _on_restart_pressed():
 	random_terrarium.randomize_materials()
 	RunEvents.set_current_terrarium_info(random_terrarium)
 	ScreenEvents.request_screen(ScreenEvents.Screen.TERRARIUM)
+
+func _on_endless_pressed():
+	AudioServer.set_bus_effect_enabled(1, 0, false)
+	RunEvents.run_info.max_quotas = 0
+	ScreenEvents.request_screen(ScreenEvents.Screen.CUSTOMER_SELECT)
