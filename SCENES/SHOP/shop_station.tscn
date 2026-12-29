@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://c5lgelir0meoy" path="res://SCENES/SHOP/reroll_button.gd" id="24_imspv"]
 [ext_resource type="Texture2D" uid="uid://jdyt4rpsbkvs" path="res://ASSETS/Art/TERRARIUM/CaddiShackAtlas.png" id="28_2fqp4"]
 [ext_resource type="Script" uid="uid://bht4bf1m4rfc3" path="res://SCRIPTS/GUI/ui_button.gd" id="29_td8h1"]
+[ext_resource type="PackedScene" uid="uid://cbemq6u2ind3k" path="res://SCENES/GUI/select_button.tscn" id="34_2fqp4"]
 
 [sub_resource type="Resource" id="Resource_1qkbm"]
 script = ExtResource("3_1qkbm")
@@ -119,7 +120,7 @@ script = ExtResource("9_iea1b")
 type = 2
 metadata/_custom_type_script = "uid://cm33vxylxpkwp"
 
-[sub_resource type="Resource" id="Resource_2fqp4"]
+[sub_resource type="Resource" id="Resource_162m6"]
 resource_local_to_scene = true
 script = ExtResource("10_klhbm")
 materials = Array[ExtResource("7_ncq4r")]([SubResource("Resource_d1wso"), SubResource("Resource_jh2q2"), SubResource("Resource_lu261"), SubResource("Resource_06vpu"), SubResource("Resource_aypll"), SubResource("Resource_ct105"), SubResource("Resource_fnkbk"), SubResource("Resource_a2n2k"), SubResource("Resource_f7u7g"), SubResource("Resource_0cd06"), SubResource("Resource_8ls7a"), SubResource("Resource_2bpk4"), SubResource("Resource_g2uq7"), SubResource("Resource_ybw82"), SubResource("Resource_xq384"), SubResource("Resource_qn30w"), SubResource("Resource_nqhej"), SubResource("Resource_ttxry"), SubResource("Resource_ka58w"), SubResource("Resource_j45q7")])
@@ -439,6 +440,7 @@ theme_override_styles/pressed = ExtResource("14_1t5sf")
 theme_override_styles/hover = ExtResource("15_xn1ka")
 theme_override_styles/hover_pressed = ExtResource("15_xn1ka")
 theme_override_styles/disabled = ExtResource("16_v2i7w")
+toggle_mode = true
 script = ExtResource("29_td8h1")
 
 [node name="TerrariumPosition" type="Control" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1" unique_id=1655385902]
@@ -449,7 +451,7 @@ mouse_filter = 1
 
 [node name="Terrarium1" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection/TerrariumSlot1/TerrariumPosition" unique_id=1014177116 instance=ExtResource("6_4d8e5")]
 scale = Vector2(0.4, 0.4)
-info = SubResource("Resource_2fqp4")
+info = SubResource("Resource_162m6")
 
 [node name="MaterialChances" type="PanelContainer" parent="PanelContainer/HBoxContainer/ShopSection/Middle/TerrariumSection" unique_id=1469188581]
 layout_mode = 2
@@ -840,6 +842,10 @@ layout_mode = 2
 text = "Back"
 script = ExtResource("29_td8h1")
 
+[node name="SelectButton" parent="TerrariumSelect/HBoxContainer" unique_id=987792378 instance=ExtResource("34_2fqp4")]
+layout_mode = 2
+text = "Freeze"
+
 [node name="TerrariumZoomPoint" parent="TerrariumSelect" unique_id=319731991 instance=ExtResource("20_jvskc")]
 position = Vector2(640, 315)
 
@@ -848,3 +854,4 @@ position = Vector2(640, 315)
 [connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" to="PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/ShopSection/Bottom/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="TerrariumSelect/HBoxContainer/BackButton" to="." method="_on_terrarium_back_button_pressed"]
+[connection signal="pressed" from="TerrariumSelect/HBoxContainer/SelectButton" to="." method="_on_terrarium_select_button_pressed"]

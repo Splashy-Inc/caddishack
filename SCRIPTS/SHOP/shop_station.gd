@@ -8,6 +8,7 @@ class_name ShopStation
 @onready var next_button: UIButton = $PanelContainer/HBoxContainer/ShopSection/Bottom/NextButton
 @export var terrarium_zoom_point: ZoomPoint
 @onready var terrarium_select: PanelContainer = $TerrariumSelect
+@onready var terrarium_select_button: SelectButton = $TerrariumSelect/HBoxContainer/SelectButton
 @export var item_slots : Array[PanelContainer]
 @onready var reroll_button: VoucherButton = $PanelContainer/HBoxContainer/ShopSection/Bottom/RerollButton
 @onready var voucher_number: NumberLabel = $PanelContainer/HBoxContainer/ShopSection/Bottom/VoucherPanel/HBoxContainer/VoucherNumber
@@ -72,9 +73,7 @@ func load_from_info(new_info: ShopInfo):
 		var button = terrarium_buttons[i]
 		if i != info.selected_terrarium:
 			button.button_pressed = false
-			button.toggle_mode = false
 		else:
-			button.toggle_mode = true
 			button.button_pressed = true
 			next_button.disabled = false
 	
@@ -128,12 +127,27 @@ func _on_terrarium_button_pressed(source_button: Button) -> void:
 		var terrarium = terrariums[terrarium_buttons.find(button)]
 		
 		if button == source_button:
+			if button.button_pressed:
+				terrarium_select_button.text = "Freeze"
+			else:
+				terrarium_select_button.text = "Un-Freeze"
 			terrarium_select.show()
+			terrarium_select_button.set_select_target(terrarium)
 			terrarium.toggle_travel(false)
 			terrarium_zoom_point.zoom_node(terrarium)
 
 func _on_terrarium_back_button_pressed() -> void:
 	terrarium_select.hide()
+	for button in terrarium_buttons:
+		var terrarium = terrariums[terrarium_buttons.find(button)]
+		terrarium.toggle_travel(true)
+		terrarium_zoom_point.dezoom_node(terrarium)
+		if terrarium == terrarium_select_button.get_select_target():
+			button.button_pressed = not button.button_pressed
+
+func _on_terrarium_select_button_pressed() -> void:
+	terrarium_select.hide()
+	next_button.disabled = false
 	for button in terrarium_buttons:
 		var terrarium = terrariums[terrarium_buttons.find(button)]
 		terrarium.toggle_travel(true)
