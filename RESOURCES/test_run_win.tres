@@ -5196,6 +5196,7 @@ metadata/_custom_type_script = "uid://cbuh3mbii1m2m"
 [sub_resource type="Resource" id="Resource_6fp2w"]
 script = ExtResource("36_xn8fq")
 rounds = Array[ExtResource("37_dpfse")]([SubResource("Resource_c2ejs"), SubResource("Resource_d4wee"), SubResource("Resource_o3lmx")])
+quota = 300
 metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 
 [resource]

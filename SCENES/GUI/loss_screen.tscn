@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://temjlvcxcb3r"]
 
 [ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="1_7pohn"]
+[ext_resource type="Script" uid="uid://80oemfieo1se" path="res://SCRIPTS/GUI/win_loss_screen.gd" id="1_ujq3i"]
 [ext_resource type="PackedScene" uid="uid://bu764lhxpdxck" path="res://SCENES/GUI/main_menu_button.tscn" id="2_jegr4"]
 [ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="2_ujq3i"]
 [ext_resource type="PackedScene" uid="uid://067en6je8uvm" path="res://SCENES/GUI/restart_button.tscn" id="3_mvbsj"]
@@ -13,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ujq3i")
 
 [node name="StationBackgroun" parent="." unique_id=613808534 instance=ExtResource("1_7pohn")]
 modulate = Color(1, 0.44313726, 0.3764706, 1)

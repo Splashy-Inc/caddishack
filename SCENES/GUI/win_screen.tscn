@@ -2,6 +2,7 @@
 
 [ext_resource type="LabelSettings" uid="uid://utia0ir401fs" path="res://RESOURCES/text_subtitle.tres" id="1_60vw1"]
 [ext_resource type="PackedScene" uid="uid://bf66yigpmnvq4" path="res://SCENES/station_background.tscn" id="1_ft2ix"]
+[ext_resource type="Script" uid="uid://80oemfieo1se" path="res://SCRIPTS/GUI/win_loss_screen.gd" id="1_wpmon"]
 [ext_resource type="PackedScene" uid="uid://yr4ygd0di6c2" path="res://SCENES/GUI/RunInfoScreen/run_info_tabs.tscn" id="2_60vw1"]
 [ext_resource type="Theme" uid="uid://x3hcgv6o4dat" path="res://RESOURCES/brown_text.tres" id="3_alb4w"]
 [ext_resource type="PackedScene" uid="uid://bu764lhxpdxck" path="res://SCENES/GUI/main_menu_button.tscn" id="4_jcxdq"]
@@ -22,6 +23,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_wpmon")
+script = ExtResource("1_wpmon")
 
 [node name="StationBackgroun" parent="." unique_id=1300905707 instance=ExtResource("1_ft2ix")]
 
