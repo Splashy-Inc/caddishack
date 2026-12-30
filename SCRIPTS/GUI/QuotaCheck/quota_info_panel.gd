@@ -20,7 +20,6 @@ func _ready() -> void:
 	next_button.hide()
 	restart_button.hide()
 
-
 func load_quota_info(new_info: QuotaInfo):
 	var total_score := 0
 	for i in new_info.rounds.size():
@@ -37,7 +36,8 @@ func load_quota_info(new_info: QuotaInfo):
 	quota_number_label.set_number(new_info.quota, 0.0, true)
 	total_score_label.set_number(total_score, 2.0, is_silent)
 	await total_score_label.change_complete
-	next_button.show()
+	if not info_only:
+		next_button.show()
 
 func set_customers_happy():
 	for customer_display in customer_displays:
@@ -46,6 +46,7 @@ func set_customers_happy():
 func set_customers_angry():
 	for customer_display in customer_displays:
 		customer_display.set_angry()
+	next_button.text = "Run Summary"
 
 func _on_next_button_pressed() -> void:
 	next_button.hide()

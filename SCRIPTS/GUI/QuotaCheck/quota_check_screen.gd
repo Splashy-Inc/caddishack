@@ -31,7 +31,6 @@ func fail_quota():
 	AudioServer.set_bus_effect_enabled(1, 0, true)
 	title.text = "Quota Failed!"
 	quota_passed = false
-	quota_info.show_restart()
 	animation_player.play("fail")
 	quota_info.set_customers_angry()
 
@@ -43,8 +42,10 @@ func _on_next_button_pressed() -> void:
 			await quota_info.set_quota(new_quota.quota)
 			ScreenEvents.request_screen(ScreenEvents.Screen.CUSTOMER_SELECT)
 		else:
-			print("Non-infinite game won!")
+			HUDEvents.win_screen_requested.emit()
 	elif RunEvents.check_quota():
 		pass_quota()
+	elif animation_player.assigned_animation == "fail":
+		HUDEvents.loss_screen_requested.emit()
 	else:
 		fail_quota()

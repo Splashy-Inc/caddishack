@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://yr4ygd0di6c2"]
+
+[ext_resource type="Script" uid="uid://glj1hpinagb2" path="res://SCRIPTS/GUI/RunInfoScreen/run_info_tabs.gd" id="1_7efg1"]
+[ext_resource type="PackedScene" uid="uid://ccsussvi8nfbw" path="res://SCENES/GUI/DeckScreen/deck_view.tscn" id="1_u4ylp"]
+[ext_resource type="PackedScene" uid="uid://cb0ssp40m041l" path="res://SCENES/GUI/CustomerSelectScreen/run_progress_panel.tscn" id="2_7efg1"]
+[ext_resource type="PackedScene" uid="uid://ddfdiq1eujtcx" path="res://SCENES/GUI/QuotaCheck/quota_info_panel.tscn" id="3_7krrg"]
+
+[node name="RunInfoTabs" type="TabContainer" unique_id=736050423]
+size_flags_vertical = 3
+tab_alignment = 1
+current_tab = 0
+switch_on_drag_hover = false
+script = ExtResource("1_7efg1")
+
+[node name="Run Summary" type="HBoxContainer" parent="." unique_id=15653582]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+metadata/_tab_index = 0
+
+[node name="DeckView" parent="Run Summary" unique_id=1220785040 instance=ExtResource("1_u4ylp")]
+layout_mode = 2
+mouse_behavior_recursive = 2
+
+[node name="SummaryInfo" type="VBoxContainer" parent="Run Summary" unique_id=1156572493]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="RunProgressPanel" parent="Run Summary/SummaryInfo" unique_id=1455254046 instance=ExtResource("2_7efg1")]
+layout_mode = 2
+
+[node name="Numbers" type="GridContainer" parent="Run Summary/SummaryInfo" unique_id=103537609]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="DayLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1939489339]
+layout_mode = 2
+text = "Current Day: "
+
+[node name="DayNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=2140905578]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2"
+horizontal_alignment = 2
+
+[node name="QuotaLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1284423167]
+layout_mode = 2
+text = "Current Quota: "
+
+[node name="QuotaNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=2041179748]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1600"
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1107176902]
+layout_mode = 2
+text = "Current Score: "
+
+[node name="ScoreNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1274634180]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "953"
+horizontal_alignment = 2
+
+[node name="VouchersLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=24021199]
+layout_mode = 2
+text = "Current Vouchers: "
+
+[node name="VouchersNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1256681083]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "13"
+horizontal_alignment = 2
+
+[node name="BestLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=254123336]
+layout_mode = 2
+text = "Best Bracelet: "
+
+[node name="BestNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=1800597553]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1600"
+horizontal_alignment = 2
+
+[node name="AbilitiesLabel" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=913413276]
+layout_mode = 2
+text = "Abilities: "
+
+[node name="AbilitiesNumber" type="Label" parent="Run Summary/SummaryInfo/Numbers" unique_id=496243121]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "20"
+horizontal_alignment = 2
+
+[node name="Day 1" parent="." unique_id=886838759 instance=ExtResource("3_7krrg")]
+visible = false
+layout_mode = 2
+info_only = true
+is_silent = true
+metadata/_tab_index = 1

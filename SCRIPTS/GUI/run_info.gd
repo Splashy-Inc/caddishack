@@ -34,7 +34,9 @@ func _ready() -> void:
 	set_score(RunEvents.get_score(), true, 0.0)
 	set_vouchers(RunEvents.get_vouchers(), true, 0.0)
 	
-	day_number.text = "Day " + str(RunEvents.run_info.quotas.size()) + " of " + str(RunEvents.run_info.max_quotas)
+	day_number.text = "Day " + str(RunEvents.run_info.quotas.size())
+	if RunEvents.run_info.max_quotas > 0:
+		day_number.text += " of " + str(RunEvents.run_info.max_quotas)
 	set_quota_info(RunEvents.run_info.get_current_quota_info())
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

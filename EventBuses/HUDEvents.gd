@@ -11,6 +11,7 @@ signal hide_menus_requested
 signal start_pressed(scene: PackedScene)
 signal resume_pressed
 signal restart_pressed
+signal endless_pressed
 signal back_pressed
 
 # Called when the node enters the scene tree for the first time.

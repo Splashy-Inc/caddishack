@@ -7,6 +7,8 @@ signal restart_pressed
 signal main_menu_pressed
 
 var run_info_screen_scene := preload("uid://o4fmqp7jh3el")
+var win_screen_scene := preload("uid://v65h1k4msxhb")
+var loss_screen_scene := preload("uid://temjlvcxcb3r")
 
 @onready var menu_screens: Control = $MenuScreens
 @onready var menu_back_ground: ColorRect = $MenuScreens/MenuBackGround
@@ -50,6 +52,10 @@ func hide_menus():
 func _clear_menu():
 	if is_instance_valid(run_info_screen):
 		run_info_screen.queue_free()
+	if is_instance_valid(win_screen):
+		win_screen.queue_free()
+	if is_instance_valid(loss_screen):
+		loss_screen.queue_free()
 	for child in menu_screens.get_children():
 		if child != menu_back_ground:
 			child.hide()
@@ -97,6 +103,7 @@ func _show_run_info():
 	run_info_screen.show()
 
 func show_main_menu():
+	AudioServer.set_bus_effect_enabled(1, 0, false)
 	cur_menu = Menus.MAIN
 	_clear_menu()
 	show_menu_screens()
@@ -109,13 +116,21 @@ func show_pause_menu():
 	pause_menu.show()
 
 func show_win_screen():
+	prev_menu = cur_menu
 	cur_menu = Menus.WIN
 	_clear_menu()
+	if not is_instance_valid(win_screen):
+		win_screen = win_screen_scene.instantiate()
+		menu_screens.add_child(win_screen)
 	show_menu_screens()
 	win_screen.show()
 
 func show_loss_screen():
+	prev_menu = cur_menu
 	cur_menu = Menus.LOSS
 	_clear_menu()
+	if not is_instance_valid(loss_screen):
+		loss_screen = loss_screen_scene.instantiate()
+		menu_screens.add_child(loss_screen)
 	show_menu_screens()
 	loss_screen.show()
