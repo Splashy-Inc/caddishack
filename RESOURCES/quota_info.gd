@@ -4,7 +4,7 @@ class_name QuotaInfo
 
 @export var max_rounds := 3
 @export var rounds : Array[RoundInfo]
-@export var quota := 1000
+@export var quota := 500
 
 func get_current_round_number() -> int:
 	return rounds.size()

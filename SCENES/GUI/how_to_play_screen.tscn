@@ -71,8 +71,8 @@ size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("5_6y17j")
 
 [node name="TextureRect" type="TextureRect" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers/HBoxContainer/PanelContainer" unique_id=514339041]
+custom_maximum_size = Vector2(-1, 448)
 layout_mode = 2
-size_flags_horizontal = 3
 texture = ExtResource("6_on8dh")
 expand_mode = 5
 stretch_mode = 5
@@ -81,11 +81,11 @@ stretch_mode = 5
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Each day consists of 3 rounds where you make a bracelet a for customer.
+text = "Each day consists of 3 rounds where you make a bracelet for a Customer.
 
 Customers have a favorite material that will award bonus POINTS or MULT, as shown next to their picture.
 
-The first customer of a run is random, then you choose each customer every round."
+The first Customer of a run is random, then you choose each Customer every round."
 autowrap_mode = 2
 
 [node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Customers" unique_id=195225487]
@@ -258,7 +258,7 @@ text = "Each larva has a \"Wombo Combo\", indicated by a color and charm on the 
 
 A Wombo Combo is triggered when a larva collects both the color and the charm shown.
 
-Beads that trigger the Wombo Combo double their Points and Mult, and earn an extra Voucher!"
+Beads that trigger the Wombo Combo double their points and mult, and earn an extra voucher!"
 autowrap_mode = 2
 
 [node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Combo" unique_id=1883314135]
@@ -311,11 +311,11 @@ stretch_mode = 5
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "The Deck is a collection of Caddisfly larvae that start as a blank slate.
+text = "The Deck is a collection of caddisfly larvae that start as a blank slate.
 
 Abilities can be bought in the shop to genetically enhance larvae each round.
 
-As you play, you will acquire abilities to synergize for maximum points."
+As you play, you will acquire abilities to synergize for maximum point and mult generation."
 autowrap_mode = 2
 
 [node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Deck" unique_id=520092099]
@@ -368,11 +368,11 @@ stretch_mode = 5
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "In the Shop, you spend vouchers on genetic abilities to enhance your larva cards.
+text = "In the Shop, you spend vouchers (V) on genetic abilities to enhance your larva cards. 
 
-You also have to choose 1 of 3 randomized Terrariums for the next round.
+Vouchers can also be spent affect the chances of each material type in the Terrarium.
 
-Choose the optimal Terrarium for your deck to maximize score."
+Pair sets of abilities with the optimal terrarium for higher scores!"
 autowrap_mode = 2
 
 [node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Shop" unique_id=504147745]
@@ -427,11 +427,11 @@ stretch_mode = 5
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "A Quota check is performed every 3 rounds.
+text = "A Quota check is performed at the end of every day.
 
-The Larva Queen will collect the quota, or else you fail.
+You need to meet the Quota for 7 days to stay in business!
 
-Success only means a higher quota and higher shop prices, so make sure to plan your deck synergies wisely!"
+Success only means a higher Quota, so make sure to plan your Deck and Terrarium synergies wisely!"
 autowrap_mode = 2
 
 [node name="Buttons" type="HBoxContainer" parent="ScreenRows/KeyConcepts/GameInfoTabs/Quota" unique_id=417384867]
