@@ -46,7 +46,6 @@
 [ext_resource type="Resource" uid="uid://dygxageaewodg" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/resourceful_larva_ability.tres" id="34_f7jle"]
 [ext_resource type="Resource" uid="uid://cymlsq4gi3s1c" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/charm_excavator_spade_shop_ability.tres" id="34_yxgww"]
 [ext_resource type="Resource" uid="uid://5bx2xh3vbjqi" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/speedy_larva_ability.tres" id="35_l185p"]
-[ext_resource type="Resource" uid="uid://c2b24aqm8ksg6" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/wealthy_larva_ability.tres" id="36_27rr5"]
 [ext_resource type="Script" uid="uid://dcjd4nelwo0hq" path="res://RESOURCES/quota_info.gd" id="36_ux0m3"]
 [ext_resource type="Resource" uid="uid://c4hv0ggmu1bwy" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/long_lived_larva_ability.tres" id="37_d58e5"]
 [ext_resource type="Script" uid="uid://cbuh3mbii1m2m" path="res://RESOURCES/round_info.gd" id="37_npgts"]
@@ -98,5 +97,6 @@ metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 [resource]
 script = ExtResource("2_c0gfi")
 deck = ExtResource("1_ldded")
+unlocked_abilities = Array[ExtResource("39_kgshp")]([ExtResource("26_t4rqp"), ExtResource("27_mqbkp"), ExtResource("28_5jvup"), ExtResource("29_nfw5e"), ExtResource("30_jikhb"), ExtResource("31_hmglj"), ExtResource("32_r045r"), ExtResource("33_mf26r"), ExtResource("34_f7jle"), ExtResource("35_l185p"), ExtResource("37_d58e5"), ExtResource("38_oce3l"), ExtResource("39_v5ylv"), ExtResource("40_ahkpx"), ExtResource("41_1yt1a"), ExtResource("42_nstrn"), ExtResource("43_de022"), ExtResource("44_mnfay"), ExtResource("45_wxod5"), ExtResource("46_kgshp"), ExtResource("47_5cfvm"), ExtResource("61_ogxiq"), ExtResource("62_jxwq1"), ExtResource("63_ec7xq"), ExtResource("64_k5r2y"), ExtResource("65_bhu5u"), ExtResource("66_q485c"), ExtResource("67_78j7v"), ExtResource("68_de8cm"), ExtResource("69_yych1"), ExtResource("70_jl662"), ExtResource("71_skov4")])
 quotas = Array[ExtResource("36_ux0m3")]([SubResource("Resource_5mdan")])
 max_quotas = 7
