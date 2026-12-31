@@ -41,7 +41,6 @@
 [ext_resource type="Resource" uid="uid://c5c5r2pxvl66l" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/charm_affinity_pearl_shop_ability.tres" id="27_4kawv"]
 [ext_resource type="Resource" uid="uid://dld8tayv5f1ki" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/charm_affinity_shell_shop_ability.tres" id="28_o61dl"]
 [ext_resource type="Resource" uid="uid://8teidxtsbf18" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/charm_affinity_spade_shop_ability.tres" id="29_2h4ns"]
-[ext_resource type="Resource" uid="uid://c2b24aqm8ksg6" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/wealthy_larva_ability.tres" id="29_xgpw2"]
 [ext_resource type="Resource" uid="uid://dnjlppxggw1ge" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/charm_excavator_pearl_shop_ability.tres" id="30_3owob"]
 [ext_resource type="Resource" uid="uid://c4hv0ggmu1bwy" path="res://RESOURCES/ABILITIES/LARVA_ABILITIES/long_lived_larva_ability.tres" id="30_xpny1"]
 [ext_resource type="Resource" uid="uid://c7u24lvgdwck" path="res://RESOURCES/ABILITIES/BEAD_ABILITIES/points_please_bead_ability.tres" id="31_cf512"]
@@ -115,13 +114,12 @@ metadata/_custom_type_script = "uid://cbuh3mbii1m2m"
 [sub_resource type="Resource" id="Resource_jtchj"]
 script = ExtResource("36_hb3b5")
 rounds = Array[ExtResource("37_mq5cx")]([SubResource("Resource_oce3l"), SubResource("Resource_v5ylv"), SubResource("Resource_722gi")])
-quota = 300
 metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 
 [resource]
 script = ExtResource("3_41am5")
 score = 400
-vouchers = 100
+vouchers = 20
 deck = ExtResource("1_oirf4")
 quotas = Array[ExtResource("36_hb3b5")]([SubResource("Resource_jtchj")])
 max_quotas = 7

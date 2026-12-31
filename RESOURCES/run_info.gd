@@ -49,7 +49,6 @@ class_name RunInfo
 									preload("uid://dtprlafpcjuvc"),
 									preload("uid://dygxageaewodg"),
 									preload("uid://5bx2xh3vbjqi"),
-									preload("uid://c2b24aqm8ksg6"),
 									preload("uid://c4hv0ggmu1bwy"),
 									preload("uid://c7u24lvgdwck"),
 									preload("uid://5878tyywqm83"),
