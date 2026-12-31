@@ -13,7 +13,6 @@
 [ext_resource type="Resource" uid="uid://csk0mcs73aud0" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/always_citrine_shop_ability.tres" id="9_iusw5"]
 [ext_resource type="Resource" uid="uid://dq85imxfshxej" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/resourceful_larva_shop_ability.tres" id="10_c7nal"]
 [ext_resource type="Resource" uid="uid://cu2a7esxr4q2v" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/sand_synergy_shop_ability.tres" id="11_gl531"]
-[ext_resource type="Resource" uid="uid://blcrvgu1rxyv4" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/wealthy_larva_shop_ability.tres" id="12_dxvto"]
 [ext_resource type="Resource" uid="uid://bacpw2uu31kbt" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/long_lived_larva_shop_ability.tres" id="13_klfu1"]
 [ext_resource type="Resource" uid="uid://5yo28sf7i477" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/points_please_shop_ability.tres" id="14_yk5o0"]
 [ext_resource type="Resource" uid="uid://b7ntscw1laowj" path="res://RESOURCES/ABILITIES/SHOP/ABILITIES/even_steven_shop_ability.tres" id="15_wahjc"]
@@ -97,6 +96,6 @@ metadata/_custom_type_script = "uid://dcjd4nelwo0hq"
 [resource]
 script = ExtResource("2_c0gfi")
 deck = ExtResource("1_ldded")
-unlocked_abilities = Array[ExtResource("39_kgshp")]([ExtResource("26_t4rqp"), ExtResource("27_mqbkp"), ExtResource("28_5jvup"), ExtResource("29_nfw5e"), ExtResource("30_jikhb"), ExtResource("31_hmglj"), ExtResource("32_r045r"), ExtResource("33_mf26r"), ExtResource("34_f7jle"), ExtResource("35_l185p"), ExtResource("37_d58e5"), ExtResource("38_oce3l"), ExtResource("39_v5ylv"), ExtResource("40_ahkpx"), ExtResource("41_1yt1a"), ExtResource("42_nstrn"), ExtResource("43_de022"), ExtResource("44_mnfay"), ExtResource("45_wxod5"), ExtResource("46_kgshp"), ExtResource("47_5cfvm"), ExtResource("61_ogxiq"), ExtResource("62_jxwq1"), ExtResource("63_ec7xq"), ExtResource("64_k5r2y"), ExtResource("65_bhu5u"), ExtResource("66_q485c"), ExtResource("67_78j7v"), ExtResource("68_de8cm"), ExtResource("69_yych1"), ExtResource("70_jl662"), ExtResource("71_skov4")])
+available_shop_abilities = Array[ExtResource("1_xipyr")]([ExtResource("1_kbnpi"), ExtResource("2_lgqcu"), ExtResource("3_xipyr"), ExtResource("5_teau6"), ExtResource("6_mqmjv"), ExtResource("7_7cyeq"), ExtResource("8_ogqgp"), ExtResource("9_iusw5"), ExtResource("10_c7nal"), ExtResource("11_gl531"), ExtResource("13_klfu1"), ExtResource("14_yk5o0"), ExtResource("15_wahjc"), ExtResource("16_fjmb3"), ExtResource("17_lkqi1"), ExtResource("18_3b3e2"), ExtResource("19_2e5ct"), ExtResource("20_qg251"), ExtResource("21_4og3c"), ExtResource("22_vedpu"), ExtResource("23_smo3i"), ExtResource("24_oce3l"), ExtResource("25_v5ylv"), ExtResource("26_ahkpx"), ExtResource("27_1yt1a"), ExtResource("28_nstrn"), ExtResource("29_de022"), ExtResource("30_mnfay"), ExtResource("31_wxod5"), ExtResource("32_kgshp"), ExtResource("33_5cfvm"), ExtResource("34_yxgww")])
 quotas = Array[ExtResource("36_ux0m3")]([SubResource("Resource_5mdan")])
 max_quotas = 7
